@@ -71,12 +71,12 @@ object Games
 			"dre'quan" to Person(false, "ar-TN-HediNeural"), "wyman" to Person(false, "ar-DZ-IsmaelNeural"),
 			"linda" to Person(true, "ar-JO-SanaNeural"),
 			// a man or a woman, the voice chosen when they first speak
-			"chester" to Person(false), "shanese" to Person(true)),
+			"chester" to Person(false), "shanese" to Person(true), "dj tipdollaz" to Person(false), "sam the bookie" to Person(false)),
 		crowd = mapOf("local" to null, "locals" to null, "stranger" to null, "staff member" to null, "vagrants" to null,
 			"cop" to null, "kolt & associates" to null, "driver" to null, "drivers" to null, "tourists" to null,
 			"resident" to null, "worker" to null, "workers" to null, "stylist" to null, "addict" to null, "clerk" to null,
 			"hostage" to null, "shop owner" to null, "food vendor" to null, "tractor driver" to null, "vagrant" to null, "cops" to null,
-			"tourist" to null, "security guard" to null),
+			"tourist" to null, "security guard" to null, "guard" to null, "guards" to null, "ptt youngins" to null, "dj" to null),
 		names = linkedMapOf(
 			"vice city" to "فايس سيتي", "leonida keys" to "جزر ليونيدا", "leonida" to "ليونيدا", "port gellhorn" to "بورت جيلهورن",
 			"gellhorn" to "جيلهورن", "vice-dale county" to "مقاطعة فايس-ديل", "grassrivers" to "غراس ريفرز", "ambrosia" to "أمبروسيا", "mount kalaga" to "جبل كالاغا",
@@ -96,7 +96,9 @@ object Games
 			"buckskin swamp" to "مستنقع باكسكين", "pelican river" to "نهر بيليكان", "wild hog point" to "وايلد هوغ بوينت",
 			"hank's waffles" to "هانكس وافلز", "rooster's rentals" to "روسترز رنتالز", "scooter bros" to "سكوتر بروز",
 			"wyatt motors" to "وايت موتورز", "chester" to "تشيستر", "shanese" to "شانيز", "security guard" to "حارس الأمن",
-			"starlet" to "ستارليت", "delight's" to "ديلايتس", "borrachero sound" to "بوراتشيرو ساوند", "dominator" to "دومينيتور",
+			"starlet" to "ستارليت", "guard" to "حارس", "guards" to "حراس", "ptt youngins" to "شباب PTT", "dj" to "الدي جي",
+			"dj tipdollaz" to "دي جي تيب دولاز", "sam the bookie" to "سام المراهن", "vc" to "فايس سيتي", "jack of hearts" to "جاك أوف هارتس",
+			"taco bomb" to "تاكو بومب", "mia" to "ميا", "delight's" to "ديلايتس", "borrachero sound" to "بوراتشيرو ساوند", "dominator" to "دومينيتور",
 			"ammu-nation" to "أمونيشن", "ammu-nations" to "أمونيشن", "los santos" to "لوس سانتوس", "liberty city" to "ليبرتي سيتي"),
 		lines = linkedMapOf(
 			// «Hey» is a greeting, not «wait»
@@ -401,6 +403,84 @@ object Games
 			"uhfivefigureseachatleast" to Fix("آه، عشرات الآلاف لكل واحد... على الأقل!"),
 			"youguystoo" to Fix("وأنتما أيضًا!"),
 			"butimtellingyouthisisourwayoutofstarlet" to Fix("لكن صدّقاني، هذا طريقنا للخروج من ستارليت."),
+			// from the log of 28–29 Nov (Vice City, Dre'Quan's club, the motel fight)
+			"arentyouahappycamper" to Fix("ما أسعدك!", "ما أسعدكِ!", 'f'),
+			"firstweneedafreshridepulloverupthere" to Fix("أولًا، نحتاج سيارة جديدة. توقفي هناك."),
+			"goongetoutofthereillcatchup" to Fix("هيا! اخرجي من هناك! سألحق بكِ!"),
+			"aguyhedidtimewith" to Fix("رجل قضى معه فترة في السجن."),
+			"aquyhedidtimewith" to Fix("رجل قضى معه فترة في السجن."),
+			"cantbemany" to Fix("لا يمكن أن يكونوا كثيرين!"),
+			"lookingchill" to Fix("تبدو مرتاحًا.", "تبدين مرتاحة.", 'f'),
+			"okaythinkwereclear" to Fix("حسنًا، أظن أننا بأمان."),
+			"okaywerecool" to Fix("حسنًا، كل شيء تمام."),
+			"othersidetheyrecomingfromtacobomb" to Fix("الجهة الأخرى. إنهم قادمون من تاكو بومب."),
+			"stayherewellholdemoff" to Fix("ابقي هنا، سنصدّهم."),
+			"stayandholdemofffromhere" to Fix("ابقَ وصدّهم من هنا!", "ابقي وصدّيهم من هنا!", 'f'),
+			"letswaitthisoutitllbreak" to Fix("لننتظر حتى يهدأ الوضع."),
+			"whatyoudontwannapartynow" to Fix("ماذا، ألا تريد الاحتفال الآن؟", "ماذا، ألا تريدين الاحتفال الآن؟", 'f'),
+			"yousaysomething" to Fix("هل قلت شيئًا؟", "هل قلتِ شيئًا؟", 'f'),
+			"alrightbabe" to Fix("حسنًا يا حبيبي.", "حسنًا يا حبيبتي.", 'f'),
+			"letsgetembabe" to Fix("لنقضِ عليهم يا حبيبي.", "لنقضِ عليهم يا حبيبتي."),
+			"gasitjaystayonme" to Fix("انطلق يا جاي! ابقَ خلفي!"),
+			"hurryupjumpin" to Fix("أسرع. اقفز!", "أسرعي. اقفزي!"),
+			"moveoutofthefuckingcar" to Fix("تحرك! اخرج من السيارة اللعينة!", "تحركي! اخرجي من السيارة اللعينة!"),
+			"staydown" to Fix("ابقَ منخفضًا!", "ابقي منخفضة!"),
+			"shitcaughtupwithus" to Fix("لحقت بنا المصائب."),
+			"sowildbeingbackinvice" to Fix("غريب جدًا أن نعود إلى فايس."),
+			"sowegonnacrashathisplace" to Fix("إذن، سنبيت عنده؟"),
+			"theyrecomingfromstreetlookright" to Fix("إنهم قادمون من الشارع. انظر يمينًا.", "إنهم قادمون من الشارع. انظري يمينًا."),
+			"imsotirediwouldntcareiftherewasbedbugs" to Fix("أنا متعبة جدًا، لن أهتم حتى لو كان فيه بق."),
+			"yeahyouknowimgood" to Fix("أجل، أتعرف، أنا بخير."),
+			"ready" to Fix("جاهزة."),
+			"lemmein" to Fix("دعوني أدخل!"),
+			"youpromise" to Fix("تعدني؟", "تعدينني؟"),
+			"yougoodimgoinout" to Fix("أنت بخير؟ أنا خارجة."),
+			"areyoufuckingkiddingmecomebackhere" to Fix("هل تمزح معي؟ ارجع إلى هنا!", "هل تمزحين معي؟ ارجعي إلى هنا!", 'f'),
+			"gofuckyourself" to Fix("تبًا لك!", "تبًا لكِ!", 'f'),
+			"getajobyoubrokebitch" to Fix("ابحث عن عمل يا مفلس!", "ابحثي عن عمل يا مفلسة!", 'f'),
+			"decenteryourselfpleaseandthankyou" to Fix("لا تجعل نفسك محور الكون، من فضلك وشكرًا.", "لا تجعلي نفسكِ محور الكون، من فضلكِ وشكرًا.", 'f'),
+			"freedomhatinglobalistdipshit" to Fix("أحمق عولمي يكره الحرية.", "حمقاء عولمية تكره الحرية.", 'f'),
+			"whoacanyouwatchthehellout" to Fix("هيه، ألا تنتبه؟", "هيه، ألا تنتبهين؟", 'f'),
+			"youareactualshit" to Fix("أنت حقير فعلًا!", "أنتِ حقيرة فعلًا!", 'f'),
+			"pshsuckmydick" to Fix("بف، تبًا لك.", "بف، تبًا لكِ.", 'f'),
+			"holleratme" to Fix("كلّمني.", "كلّميني."),
+			"homeboyfromwaybackhejustmovedtothecity" to Fix("صديق قديم. انتقل للمدينة للتو."),
+			"waxtheengineerheagoodguy" to Fix("واكس هو المهندس. رجل طيب."),
+			"yotip" to Fix("هيه، تيب!"),
+			"yougoinsee" to Fix("سترى.", "سترين."),
+			"eyyohitmeupwheneveryouwannacometotheclubaight" to Fix("هيه، كلّمني متى أردت أن تأتي إلى النادي، اتفقنا؟", "هيه، كلّميني متى أردتِ أن تأتي إلى النادي، اتفقنا؟"),
+			"heyyohitmeupwheneveryouwannacometotheclubaight" to Fix("هيه، كلّمني متى أردت أن تأتي إلى النادي، اتفقنا؟", "هيه، كلّميني متى أردتِ أن تأتي إلى النادي، اتفقنا؟"),
+			"aightigotyou" to Fix("حسنًا، أتكفل بالأمر."),
+			"yeahbackthatupigotyoudogigotyou" to Fix("أجل. اعتمد عليّ يا صاحبي. أنا معك."),
+			"notjustanyclubbruhmyclub" to Fix("ليس أي نادٍ يا أخي، ناديي أنا!"),
+			"yallfinnashowouttonight" to Fix("ستستعرضون الليلة؟"),
+			"looksoonasigetyousomethingtoreallydanceto" to Fix("اسمع، حالما أجيب لك شيئًا يستحق الرقص،", "اسمعي، حالما أجيب لكِ شيئًا يستحق الرقص،", 'f'),
+			"dontjustlookatthepussy" to Fix("لا تكتفِ بالنظر."),
+			"walkuptothepussytakecareofthepussyoohwee" to Fix("اقترب منها. اهتم بها. أوه!"),
+			"wejackitthefuckupletsgetit" to Fix("نشعلها نارًا، هيا بنا."),
+			"alrightifyousaysopapi" to Fix("حسنًا، إذا كنت تقول ذلك يا عزيزي."),
+			"getitgirl" to Fix("هيا يا بنت."),
+			"youbetterknowwhattodo" to Fix("من الأفضل أن تعرف ماذا تفعل.", "من الأفضل أن تعرفي ماذا تفعلين."),
+			"manyourefucked" to Fix("يا رجل، انتهى أمرك!"),
+			"watchwherehesfuckinggoing" to Fix("راقبوا إلى أين يذهب!"),
+			"igotthisoneyougetthatone" to Fix("أنا لهذا! وأنت لذاك!"),
+			"keephimthissidetelltheothers" to Fix("أبقوه في هذه الجهة! أخبروا الآخرين!"),
+			"letsendthisalready" to Fix("لننهِ هذا الآن!"),
+			"nowwehaveyou" to Fix("الآن أمسكنا بك!", "الآن أمسكنا بكِ!"),
+			"splitthemup" to Fix("فرّقوهما!"),
+			"theyreinsidetogether" to Fix("إنهما في الداخل معًا!"),
+			"youstayonthatone" to Fix("أنت، ركّز على ذاك!"),
+			"iwantyourbitch" to Fix("أريد امرأتك!"),
+			"youdiewithyourfuckingbitch" to Fix("ستموت مع امرأتك اللعينة!"),
+			"notlongnowbeautiful" to Fix("لم يبقَ الكثير يا جميلة!"),
+			"letsgoletsgofuckingpussy" to Fix("هيا، هيا، أيها الجبان اللعين!"),
+			"itisyourbedtime" to Fix("حان وقت نومك!"),
+			"enterthejackofhearts" to Fix("ادخل جاك أوف هارتس"),
+			"gotothebackofthejackofhearts" to Fix("اذهب إلى خلف جاك أوف هارتس"),
+			"parkattheapartment" to Fix("اركن عند الشقة"),
+			"jumptothecar" to Fix("اقفز إلى السيارة"),
+			"escapewithlucia" to Fix("اهرب مع لوسيا"),
+			"followdrequan" to Fix("اتبع دريكوان"),
 			// tasks
 			"gotodelights" to Fix("اذهب إلى ديلايتس"),
 			"gotodunkstrailer" to Fix("اذهب إلى مقطورة دنك"),
@@ -416,6 +496,8 @@ object Games
 			// «I» read as «l» or «|»
 			Regex("\\bl'(m|ll|d|ve)\\b") to "I'$1", Regex("(?<=^|\\s)\\|(?=\\s)") to "I",
 			Regex("(?<=\\s)l(?=\\s)") to "I", Regex("\\bI'l(?=\\s|$)") to "I'll", Regex("\\bAIl\\b") to "All",
+			// «Youngin$» (the gang's name) read with «$» or «S», sometimes apart
+			Regex("Youngin ?[${'$'}S](?=:)") to "Youngins",
 			// the first letter of a name lost: «lan:», «ucia:»
 			Regex("^lan(?=:)") to "Ian", Regex("^ucia(?=:)") to "Lucia",
 			// a letter lost at the end of a name
@@ -424,10 +506,16 @@ object Games
 			// «tip out» (pay the staff their share) is «tip»: Google read it as «guide», «inform», «take out»
 			Regex("\\b(tip|tipping|tipped|tips)\\s+(him|her|them|me|you|us)\\s+out\\b", RegexOption.IGNORE_CASE) to "$1 $2",
 			Regex("\\b(tip|tipping|tipped|tips)\\s+out\\b", RegexOption.IGNORE_CASE) to "$1",
+			// the subtitle's note that it is said in another language: not words said (Google: «غير معروف اللغة:»)
+			Regex("(?<=: )(?:Unknown Language|In [A-Z][a-z]+):\\s*") to "",
+			// «'Ey» and a shouted «Ay!» are always «Hey» (Google: «'إي», «نعم!»); not «ay, ay» sung
+			Regex("'Ey\\b") to "Hey", Regex("'ey\\b") to "hey", Regex("(?<=^|: )Ay(?=!|,\\s+[A-Z])") to "Hey",
+			// «The fuck…?» at the start is «What the fuck…?» (Google: «حدثت اللعنة؟»)
+			Regex("(?<=^|: |[.!?] )The fuck\\b") to "What the fuck",
 			// «'Kay» is always «okay» (Google: «'كاي»)
 			Regex("(?<![A-Za-z])'[Kk]ay\\b") to "Okay",
 			// «Sup» is always «what's up» (Google: «سوب», «أتناول العشاء»)
-			Regex("(?<![A-Za-z'])\\s*'?[Ss]up\\b(?!')") to " What's up",
+			Regex("(?<![A-Za-z'])\\s*(?:'?[Ss]|S')up\\b(?!')") to " What's up",
 			// «your ride», «a ride that…» is a car (Google: «رحلة», 4 lines); «take a little ride», «need a ride»,
 			// «give me a ride» are a trip or a lift and stay
 			Regex("(?<!\\b(?:give|gave|need|needs|want|get|got|offer|catch|hitch|for|take|took)\\s(?:\\w{1,8}\\s)?)\\b(your|my|his|her|their|the|a|that|this)\\s+ride\\b",
@@ -461,6 +549,12 @@ object Games
 			Word(Regex("\\bfuck off\\b", RegexOption.IGNORE_CASE), Regex("اللعنة قبالة|(?<![\\u0621-\\u064A\\u064B-\\u0652\\u0670\\u0640])اخرس(?![\\u0621-\\u064A\\u064B-\\u0652\\u0670\\u0640])"), "اغرب عن وجهي"),
 			// «Bye» as «الوداع» (2 lines): a parting for ever
 			Word(Regex("\\bbye\\b", RegexOption.IGNORE_CASE), Regex("(?<![\\u0621-\\u064A\\u064B-\\u0652\\u0670\\u0640])(?:الوداع|وداعًا|وداعا)(?![\\u0621-\\u064A\\u064B-\\u0652\\u0670\\u0640])"), "مع السلامة"),
+			// «crib» (home) as «سرير» (2 lines), «, dog» (a friend) as «كلب» (2 lines), «Hell yeah» as «الجحيم نعم»,
+			// «shut the fuck up» as «اصمت اللعنة»
+			Word(Regex("\\bcrib\\b", RegexOption.IGNORE_CASE), Regex("سرير"), "بيت"),
+			Word(Regex(",\\s*dog\\b", RegexOption.IGNORE_CASE), Regex("(?:يا |أيها )?(?:ال)?كلب(?![\\u0621-\\u064A\\u064B-\\u0652\\u0670\\u0640])"), "يا صاحبي"),
+			Word(Regex("\\bhell yeah\\b", RegexOption.IGNORE_CASE), Regex("الجحيم،? نعم"), "طبعًا"),
+			Word(Regex("\\bshut the fuck up\\b", RegexOption.IGNORE_CASE), Regex("(?:اصمت|اخرس)،? اللعنة"), "اخرس"),
 			Word(REGISTER, Regex("السجلات"), "الصناديق"), Word(REGISTER, Regex("السجل(?![\\u0621-\\u064A\\u064B-\\u0652\\u0670\\u0640])"), "الصندوق")),
 		voice = mapOf(
 			"دنك" to "دَنْك", "فيكي" to "فِيكِي", "لوسيا" to "لُوسِيَا", "جيسون" to "جَيْسُون", "فرانكي" to "فْرانْكِي",
@@ -492,10 +586,16 @@ object Games
 		val g = active ?: return name
 		val n = name.lowercase()
 		if(n in g.people || n in g.crowd || n in g.names) return name
-		// the words before it in capitals (a sign, a plate read with it), not a title («Uncle Raul»)
-		val last = name.substringAfterLast(' ')
-		val before = name.substringBeforeLast(' ', "")
-		return if(before.isNotEmpty() && before == before.uppercase() && last.lowercase() in g.people) last else name
+		// the words before it in capitals (a sign, a plate read with it: «H5676R PTT Youngins»), not a title
+		// («Uncle Raul»): the longest name the game knows at its end
+		val words = name.split(' ')
+		for(i in 1 until words.size)
+		{
+			val before = words.take(i).joinToString(" ")
+			val rest = words.drop(i).joinToString(" ")
+			if(before == before.uppercase() && rest.lowercase().let { it in g.people || it in g.crowd }) return rest
+		}
+		return name
 	}
 
 	/** the person [name] (lowercase), if the game knows them */

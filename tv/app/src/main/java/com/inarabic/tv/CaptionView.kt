@@ -118,6 +118,8 @@ class CaptionView @JvmOverloads constructor(context: Context, attrs: android.uti
 	private val hidePanel = Runnable { panelText = null }
 	private val hideSide = Runnable { sides = emptyList() }
 	private val hideLens = Runnable { lens = emptyList() }
+	/** the phone's clock (empty: turned off in its settings): small and light, top left, no box over the game */
+	private var clockText: String? = null
 	private val hideZone = Runnable { zoneList = emptyList() }
 
 	/** "#RRGGBB" or "#AARRGGBB" from the phone */
@@ -188,6 +190,7 @@ class CaptionView @JvmOverloads constructor(context: Context, attrs: android.uti
 				timers.removeCallbacks(hideLens); timers.postDelayed(hideLens, 15000)
 			}
 			"lensclear" -> { timers.removeCallbacks(hideLens); lens = emptyList() }
+			"clock" -> { clockText = o.optString("text").ifBlank { null }; invalidate() }
 			"lensmove" ->
 			{
 				lensMove = floatArrayOf(o.optDouble("dx").toFloat(), o.optDouble("dy").toFloat(), o.optDouble("a", 0.0).toFloat(),
@@ -308,6 +311,16 @@ class CaptionView @JvmOverloads constructor(context: Context, attrs: android.uti
 			textPaint.textSize = h * 0.024f; textPaint.color = c
 			val l = layout((if(dialog) "حوار" else "نص جانبي") + " ${i + 1}", (w * 0.3f).toInt())
 			canvas.save(); canvas.translate(r.centerX() - w * 0.15f, (r.top - l.height - h * 0.005f).coerceAtLeast(0f)); l.draw(canvas); canvas.restore()
+			textPaint.color = Color.WHITE
+		}
+
+		// the phone's clock: top left, like on the LG screen
+		clockText?.let { ck ->
+			textPaint.textSize = h * 0.028f
+			textPaint.color = Color.argb(230, 255, 255, 255)
+			textPaint.typeface = android.graphics.Typeface.DEFAULT
+			canvas.drawText(ck, w * 0.023f, h * 0.028f + textPaint.textSize, textPaint)
+			textPaint.typeface = fontBold
 			textPaint.color = Color.WHITE
 		}
 

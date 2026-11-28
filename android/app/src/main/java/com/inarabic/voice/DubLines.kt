@@ -15,7 +15,8 @@ object DubLines
 
 	fun speaker(english: String): String?
 	{
-		val m = NAME.find(english) ?: return null
+		// as read right («PTT Youngin$:» is «PTT Youngins:»)
+		val m = NAME.find(com.inarabic.translate.Games.ocr(english)) ?: return null
 		val n = com.inarabic.translate.Games.speakerName(m.groupValues[1].trim())
 		return n.takeUnless { it.lowercase() in NOT_PEOPLE || m.groupValues[2].isBlank() }
 	}

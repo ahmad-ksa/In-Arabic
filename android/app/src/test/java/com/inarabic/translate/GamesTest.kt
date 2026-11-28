@@ -64,6 +64,75 @@ class GamesTest
 			"Jason: 'Kay, all good." to "Jason: Okay, all good.",
 			"Stylist: 'Kay, well go around back." to "Stylist: Okay, well go around back.",
 			"Vicki: but l'm telling you, this is our way out of Starlet." to "Vicki: but I'm telling you, this is our way out of Starlet.",
+			"Boobie: 'Ey, lil' mama, what's your name?" to "Boobie: Hey, lil' mama, what's your name?",
+			"Dancer: Because l got my girls taking care of them." to "Dancer: Because I got my girls taking care of them.",
+			"Dre'Quan: 'Ey yo, hit me up whenever you wanna come to the club, a'ight?" to "Dre'Quan: Hey yo, hit me up whenever you wanna come to the club, a'ight?",
+			"Dre'Quan: 'Ey, 'ey, 'ey, Sam, look, you got a good one here, man. Trust me." to "Dre'Quan: Hey, hey, hey, Sam, look, you got a good one here, man. Trust me.",
+			"Dre'Quan: 'Ey, I know Lucia ain't gonna miss out on seeing my spot 'cause" to "Dre'Quan: Hey, I know Lucia ain't gonna miss out on seeing my spot 'cause",
+			"Dre'Quan: 'Ey, listen, you see 'em round, they my people, a'ight?" to "Dre'Quan: Hey, listen, you see 'em round, they my people, a'ight?",
+			"Dre'Quan: 'Ey, look, let's slide real quick, I'mma show you around.." to "Dre'Quan: Hey, look, let's slide real quick, I'mma show you around..",
+			"Dre'Quan: 'Ey, look, let's slide real quick, I'mma show you around..." to "Dre'Quan: Hey, look, let's slide real quick, I'mma show you around...",
+			"Dre'Quan: 'Ey, what up?" to "Dre'Quan: Hey, what up?",
+			"Dre'Quan: Ay, I been working, dog. When you coming through?" to "Dre'Quan: Hey, I been working, dog. When you coming through?",
+			"Dre'Quan: But these the friends | was talking about stayin' at the crib, man." to "Dre'Quan: But these the friends I was talking about stayin' at the crib, man.",
+			"Guard: Unknown Language: And this fucking bitch, man. Fuck!" to "Guard: And this fucking bitch, man. Fuck!",
+			"Guard: Unknown Language: Call everybody!" to "Guard: Call everybody!",
+			"Guard: Unknown Language: Came a long way for you!" to "Guard: Came a long way for you!",
+			"Guard: Unknown Language: Die!" to "Guard: Die!",
+			"Guard: Unknown Language: Fuck you!" to "Guard: Fuck you!",
+			"Guard: Unknown Language: God... I'm sweating.." to "Guard: God... I'm sweating..",
+			"Guard: Unknown Language: Hold still!" to "Guard: Hold still!",
+			"Guard: Unknown Language: In here! In here!" to "Guard: In here! In here!",
+			"Guard: Unknown Language: In here, she's in here!" to "Guard: In here, she's in here!",
+			"Guard: Unknown Language: Just two of them. What the fuck?!" to "Guard: Just two of them. What the fuck?!",
+			"Guard: Unknown Language: Look, inside over there!" to "Guard: Look, inside over there!",
+			"Guard: Unknown Language: Motherfuckers." to "Guard: Motherfuckers.",
+			"Guard: Unknown Language: Okay they came to fight." to "Guard: Okay they came to fight.",
+			"Guard: Unknown Language: Say your prayers, bitch!" to "Guard: Say your prayers, bitch!",
+			"Guard: Unknown Language: Split them up, split them up!" to "Guard: Split them up, split them up!",
+			"Guard: Unknown Language: Stay on the guy, the guy! Jason: Stay here, well hold 'em off." to "Guard: Stay on the guy, the guy! Jason: Stay here, well hold 'em off.",
+			"Guard: Unknown Language: This is getting serious." to "Guard: This is getting serious.",
+			"Guard: Unknown Language: What is wrong? Shoot! Shoot!" to "Guard: What is wrong? Shoot! Shoot!",
+			"H5676R PTT Youngin\$: Man, fuck the bag!" to "H5676R PTT Youngins: Man, fuck the bag!",
+			"Jason: S'up, man?" to "Jason: What's up, man?",
+			"Jason: The fuck happened?" to "Jason: What the fuck happened?",
+			"Jason: The fuck?" to "Jason: What the fuck?",
+			"Local: I'm leaving. l'm leaving!" to "Local: I'm leaving. I'm leaving!",
+			"Local: In Spanish: Asshole! Can't you see?" to "Local: Asshole! Can't you see?",
+			"Local: In Spanish: What? Me?" to "Local: What? Me?",
+			"Locals: 'Ey, 'ey, what the hell?" to "Locals: Hey, hey, what the hell?",
+			"Locals: Ay! Yo, what the fuck?" to "Locals: Hey! Yo, what the fuck?",
+			"Locals: In Spanish: Help! I'm being kidnapped!" to "Locals: Help! I'm being kidnapped!",
+			"Locals: In Spanish: What the fuck! You could've killed me!" to "Locals: What the fuck! You could've killed me!",
+			"Locals: The fuck is wrong with you?" to "Locals: What the fuck is wrong with you?",
+			"Locals: The fuck you doin'?" to "Locals: What the fuck you doin'?",
+			"Locals: The fuck's wrong with you?" to "Locals: What the fuck's wrong with you?",
+			"Locals: jCabrón! The fuck are you doing?" to "Locals: jCabrón! What the fuck are you doing?",
+			"Locals: ¡Cabrón! The fuck are you doing?" to "Locals: ¡Cabrón! What the fuck are you doing?",
+			"Lucia: 'Ey!" to "Lucia: Hey!",
+			"Lucia: 'Ey! 'Ey! Oh shit!" to "Lucia: Hey! Hey! Oh shit!",
+			"Lucia: 'Ey, no ones gotta die. We just need the money, right?" to "Lucia: Hey, no ones gotta die. We just need the money, right?",
+			"Lucia: Ay! Real good!" to "Lucia: Hey! Real good!",
+			"Lucia: Ay! Real good! Security Guard: Oh shit, she dance?" to "Lucia: Hey! Real good! Security Guard: Oh shit, she dance?",
+			"Lucia: You gonna cover me? I'll run for the road and grab us a ride." to "Lucia: You gonna cover me? I'll run for the road and grab us a car.",
+			"Lucia: then l'm gonna call my mom." to "Lucia: then I'm gonna call my mom.",
+			"PTT Youngin \$: 'Ey, it's police!" to "PTT Youngins: Hey, it's police!",
+			"PTT Youngin \$: Man, fuck the bag!" to "PTT Youngins: Man, fuck the bag!",
+			"PTT Youngin\$: 'Ey! 'Ey! This PTT, nigga, we out here with this shit.. PTT Youngin\$: What the fuck?" to "PTT Youngins: Hey! Hey! This PTT, nigga, we out here with this shit.. PTT Youngins: What the fuck?",
+			"PTT Youngin\$: 'Ey! 'Ey! This PTT, nigga, we out here with this shit..." to "PTT Youngins: Hey! Hey! This PTT, nigga, we out here with this shit...",
+			"PTT Youngin\$: 'Ey, it's police! PTT Youngin\$: What about the bag?" to "PTT Youngins: Hey, it's police! PTT Youngins: What about the bag?",
+			"PTT Youngin\$: Light work!" to "PTT Youngins: Light work!",
+			"PTT Youngin\$: Look at this shit, bruh!" to "PTT Youngins: Look at this shit, bruh!",
+			"PTT Youngin\$: Man, fuck the bag!" to "PTT Youngins: Man, fuck the bag!",
+			"PTT Youngin\$: Oh shit.. Lucia: Damn." to "PTT Youngins: Oh shit.. Lucia: Damn.",
+			"PTT Youngin\$: What about the bag?" to "PTT Youngins: What about the bag?",
+			"PTT YounginS: Oh shit. Lucia: Damn." to "PTT Youngins: Oh shit. Lucia: Damn.",
+			"Staff Member: Ay! Ay! I think you lost, chile.." to "Staff Member: Hey! Ay! I think you lost, chile..",
+			"Staff Member: In Spanish: Your mama!" to "Staff Member: Your mama!",
+			"Stranger: Ay! Where the shots at?" to "Stranger: Hey! Where the shots at?",
+			"Tourists: The fuck is wrong with you?" to "Tourists: What the fuck is wrong with you?",
+			"Workers: 'Ey! Yo! Stop, or Ill call the cops." to "Workers: Hey! Yo! Stop, or Ill call the cops.",
+			"| Jason: Yeah, of course." to "I Jason: Yeah, of course.",
 			"Vagrants: Could l get some change, Miss Lady?" to "Vagrants: Could I get some change, Miss Lady?",
 			"Vagrants: Man, l'm crashing and got the IAA all over me." to "Vagrants: Man, I'm crashing and got the IAA all over me.",
 			"Vicki: After l'm done tipping out Martin's useless ass," to "Vicki: After I'm done tipping Martin's useless ass,",
@@ -163,6 +232,17 @@ class GamesTest
 		// a name the game knows whole stays whole
 		assertEquals("Kolt & Associates", Games.speakerName("Kolt & Associates"))
 		assertEquals("Staff Member", Games.speakerName("Staff Member"))
+	}
+
+	@Test fun twoNewWordFixes()
+	{
+		assertEquals("بيت بوبي", Games.words("Dre'Quan: They stayin' over at Boobie's crib, too.", "سرير بوبي"))
+		assertEquals("أعمل، يا صاحبي.", Games.words("Dre'Quan: I been working, dog.", "أعمل، يا كلب."))
+		assertEquals("كلب لطيف", Games.words("Jason: Hm... cute dog.", "كلب لطيف"))
+		assertEquals("طبعًا!", Games.words("Lucia: Hell yeah!", "الجحيم نعم!"))
+		assertEquals("اخرس!", Games.words("Lucia: Shut the fuck up!", "اصمت اللعنة!"))
+		assertEquals("ptt youngins" to "Man, fuck the bag!", Games.split(Games.ocr("PTT Youngin \$: Man, fuck the bag!")))
+		assertEquals("PTT Youngins", com.inarabic.voice.DubLines.speaker("PTT Youngin\$: Light work!"))
 	}
 
 	@Test fun passersByHaveNoVoiceOfTheirOwn()

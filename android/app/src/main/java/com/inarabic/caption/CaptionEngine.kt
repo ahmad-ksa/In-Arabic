@@ -514,6 +514,9 @@ class CaptionEngine(
 	}
 	@Volatile private var lastBox: FloatArray? = null
 
+	/** where a second speaker's line starts inside one read line: after the end of a sentence, a name and «: » */
+	private val NEXT_SPEAKER = Regex("(?<=[.!?…])\\s+(?=[A-Z][A-Za-z'.$\\-]*(?:\\s(?:&\\s)?[A-Z][A-Za-z'.$\\-]*){0,2}:\\s)")
+
 	/** a translation as the voice says it: the old system's names spelt one way; the new one's as it came (with its
 	 * vowel marks) */
 	private fun voiced(arabic: String) = if(prefs.newSystem) arabic else com.inarabic.translate.Glossary.arabicNames(arabic)
@@ -1189,7 +1192,8 @@ class CaptionEngine(
 
 	private fun join(crop: Bitmap, lines: List<Text.Line>, area: Rect, frame: Bitmap): OcrRead
 	{
-		val texts = lines.map { line -> reread(crop, line) }
+		// two people's lines read as one («Local: Yo, you gotta chill. Lucia: Goddammit!»): each its own line
+		val texts = lines.flatMap { line -> reread(crop, line).split(NEXT_SPEAKER) }
 		val r = Rect(lines[0].boundingBox ?: Rect())
 		for(l in lines) l.boundingBox?.let { r.union(it) }
 		// box[4]: the real height of one English line (not the height of its tilted box), so the Arabic is drawn
