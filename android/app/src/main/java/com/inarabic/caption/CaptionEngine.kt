@@ -447,19 +447,22 @@ class CaptionEngine(
 			if(known != null)
 			{
 				Diag.count("translated: from memory")
-				val ar = if(known.source == TranslationMemory.Source.USER) known.arabic else com.inarabic.translate.Games.wordsLines(english, known.arabic)
+				val ar = if(known.source == TranslationMemory.Source.USER) known.arabic
+					else com.inarabic.translate.Gender.fitLines(english, com.inarabic.translate.Games.wordsLines(english, known.arabic), to)
 				show(id, english, ar, true, box, seenAt); return@launch
 			}
 			val t0 = System.currentTimeMillis()
-			val ar = translator.quick(english, to)
+			val ar0 = translator.quick(english, to)
 			val took = System.currentTimeMillis() - t0
-			if(ar == null)
+			if(ar0 == null)
 			{
 				Diag.count("translation failed")
 				Diag.add("translate #$id FAILED after $took ms: ${translator.lastAiError}: $english")
 				if(currentId == id) aiFailed(translator.lastAiError ?: "المترجم ما رد")
 				return@launch
 			}
+			// remembered as Google said it; shown to whom it is said («أنتي»، «تعالي» to a woman: Gender)
+			val ar = if(old) com.inarabic.translate.Gender.fitLines(english, ar0, to) else ar0
 			val done = com.inarabic.translate.Translator.complete(ar)
 			Diag.count(if(old) "translated: google" else "translated: new system, ${prefs.newTranslator}", took)
 			// how long after the line came its translation is ready, and whether English is left in it
@@ -467,7 +470,7 @@ class CaptionEngine(
 			if(!done) Diag.count("translation incomplete (English left)")
 			// only a complete translation is remembered: an incomplete one would come back every time (and not a
 			// corrected one: it depends on whom it is said to)
-			if(done && !corrected && old) TranslationMemory.put(english, ar, TranslationMemory.Source.QUICK)
+			if(done && !corrected && old) TranslationMemory.put(english, ar0, TranslationMemory.Source.QUICK)
 			if(currentId != id)
 			{
 				// the dialogue moved on before the answer came: still shown if nothing newer is on screen yet; else
