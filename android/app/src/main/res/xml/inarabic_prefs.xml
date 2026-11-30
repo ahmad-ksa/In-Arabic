@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- In Arabic settings, in the order you need them: what to translate, the screens, the look, where to read,
-     then everything else folded under "متقدم". -->
+<!-- In Arabic settings: the translation and the dubbing first, then the look, the screens, the rest folded
+     under "متقدم". A category's key says its colour (InArabicSettingsActivity.SHADES): cat_tr… translation (beige),
+     cat_dub dubbing (grey), cat_screen the TV (blue), cat_general… the rest (green). -->
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <PreferenceCategory app:title="١. الترجمة" app:iconSpaceReserved="false">
+    <PreferenceCategory app:key="cat_tr" app:title="١. الترجمة" app:iconSpaceReserved="false">
         <SwitchPreference app:key="ia_enabled" app:defaultValue="true" app:iconSpaceReserved="false"
             app:title="الترجمة شغالة" app:summary="تترجم وقت اللعب من الجوال" />
         <ListPreference app:key="ia_mode" app:title="وش أترجم؟" app:defaultValue="menus" app:iconSpaceReserved="false"
@@ -14,27 +15,27 @@
         <Preference app:key="ia_game_pick" app:title="اللعبة" app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="النظام الجديد" app:iconSpaceReserved="false">
-        <ListPreference app:key="ia_system" app:title="النظام" app:defaultValue="old" app:iconSpaceReserved="false"
-            app:entries="@array/ia_system_names" app:entryValues="@array/ia_system_values" app:useSimpleSummaryProvider="true" />
-        <ListPreference app:key="ia_new_translator" app:title="مترجم النظام الجديد" app:defaultValue="haiku" app:iconSpaceReserved="false"
-            app:entries="@array/ia_new_translator_names" app:entryValues="@array/ia_new_translator_values" app:useSimpleSummaryProvider="true" />
-        <ListPreference app:key="ia_swears" app:title="الكلام البذيء" app:defaultValue="raw" app:iconSpaceReserved="false"
-            app:entries="@array/ia_swears_names" app:entryValues="@array/ia_swears_values" app:useSimpleSummaryProvider="true" />
-        <EditTextPreference app:key="ia_haiku_key" app:title="مفتاح Haiku" app:iconSpaceReserved="false" />
-        <EditTextPreference app:key="ia_gemini_key" app:title="مفتاح Gemini (من Google AI Studio)" app:iconSpaceReserved="false" />
-        <EditTextPreference app:key="ia_google_key" app:title="مفتاح قوقل الرسمي" app:iconSpaceReserved="false" />
+    <PreferenceCategory app:key="cat_dub" app:title="٢. الدبلجة (صوت الترجمة)" app:iconSpaceReserved="false">
+        <SwitchPreference app:key="ia_voice" app:defaultValue="false" app:iconSpaceReserved="false"
+            app:title="صوت الترجمة" app:summary="يقول الحوار بالعربي أول ما يترجمه. نزّل صوت الحوار في إعدادات اللعبة شوي (لا تقفله)" />
+        <ListPreference app:key="ia_voice_engine" app:title="صوت الدبلجة" app:defaultValue="edge" app:iconSpaceReserved="false"
+            app:entries="@array/ia_voice_engine_names" app:entryValues="@array/ia_voice_engine_values" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:key="ia_voice_lines" app:title="وش يندبلج" app:defaultValue="said" app:iconSpaceReserved="false"
+            app:entries="@array/ia_voice_lines_names" app:entryValues="@array/ia_voice_lines_values" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:key="ia_voice_out" app:title="وين تسمع الصوت" app:defaultValue="tv" app:iconSpaceReserved="false"
+            app:entries="@array/ia_voice_out_names" app:entryValues="@array/ia_voice_out_values" app:useSimpleSummaryProvider="true" />
+        <SwitchPreference app:key="ia_voice_auto_rate" app:defaultValue="false" app:iconSpaceReserved="false"
+            app:title="ضبط السرعة تلقائي" app:summary="كل جملة بنفس طول الجملة الإنجليزية (يتعلم سرعة كلام اللعبة)" />
+        <SeekBarPreference app:key="ia_voice_rate" app:title="سرعة الدبلجة (100 = عادي)" app:iconSpaceReserved="false"
+            app:defaultValue="100" android:max="200" app:min="50" app:showSeekBarValue="true" />
+        <ListPreference app:key="ia_voice_who" app:title="الأصوات" app:defaultValue="auto" app:iconSpaceReserved="false"
+            app:entries="@array/ia_voice_who_names" app:entryValues="@array/ia_voice_who_values" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:key="ia_voice_dialect" app:title="لهجة الكلام" app:defaultValue="sa" app:iconSpaceReserved="false"
+            app:entries="@array/ia_voice_dialect_names" app:entryValues="@array/ia_voice_dialect_values" app:useSimpleSummaryProvider="true" />
+        <Preference app:key="ia_voice_people" app:title="الشخصيات وأصواتها" app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="٢. الشاشة (التلفزيون)" app:iconSpaceReserved="false">
-        <Preference app:key="ia_pair_scan" app:title="اربط شاشة بالباركود" app:iconSpaceReserved="false" />
-        <Preference app:key="ia_test" app:title="اعرض سطر تجريبي على الشاشة" app:iconSpaceReserved="false"
-            app:summary="جرّب الحجم والمكان واللون وأنت تشوف التلفزيون" />
-        <SwitchPreference app:key="ia_show_on_phone" app:defaultValue="true" app:iconSpaceReserved="false"
-            app:title="اعرض الترجمة على الجوال بعد" />
-    </PreferenceCategory>
-
-    <PreferenceCategory app:title="٣. شكل الحوار" app:iconSpaceReserved="false" app:initialExpandedChildrenCount="5">
+    <PreferenceCategory app:key="cat_tr_dialog" app:title="٣. شكل ترجمة الحوار" app:iconSpaceReserved="false" app:initialExpandedChildrenCount="5">
         <ListPreference app:key="ia_dialog_look" app:title="تنسيق الحوار" app:defaultValue="box" app:iconSpaceReserved="false"
             app:entries="@array/ia_look_names" app:entryValues="@array/ia_look_values" app:useSimpleSummaryProvider="true" />
         <ListPreference app:key="ia_box_color" app:title="لون خلفية الحوار" app:defaultValue="#000000" app:iconSpaceReserved="false"
@@ -49,7 +50,7 @@
             app:entries="@array/ia_pos_names" app:entryValues="@array/ia_pos_values" app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="٤. شكل القوائم" app:iconSpaceReserved="false" app:initialExpandedChildrenCount="5">
+    <PreferenceCategory app:key="cat_tr_menu" app:title="٤. شكل ترجمة القوائم" app:iconSpaceReserved="false" app:initialExpandedChildrenCount="5">
         <ListPreference app:key="ia_menu_look" app:title="تنسيق القوائم" app:defaultValue="box" app:iconSpaceReserved="false"
             app:entries="@array/ia_look_names" app:entryValues="@array/ia_look_values" app:useSimpleSummaryProvider="true" />
         <ListPreference app:key="ia_menu_box_color" app:title="لون خلفية القوائم" app:defaultValue="#000000" app:iconSpaceReserved="false"
@@ -62,25 +63,27 @@
             app:defaultValue="0" android:max="10" app:min="-10" app:showSeekBarValue="true" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="٥. صوت الترجمة (دبلجة)" app:iconSpaceReserved="false">
-        <SwitchPreference app:key="ia_voice" app:defaultValue="false" app:iconSpaceReserved="false"
-            app:title="صوت الترجمة" app:summary="يقول الحوار بالعربي أول ما يترجمه. نزّل صوت الحوار في إعدادات اللعبة شوي (لا تقفله)" />
-        <ListPreference app:key="ia_voice_engine" app:title="صوت الدبلجة" app:defaultValue="edge" app:iconSpaceReserved="false"
-            app:entries="@array/ia_voice_engine_names" app:entryValues="@array/ia_voice_engine_values" app:useSimpleSummaryProvider="true" />
-        <ListPreference app:key="ia_voice_out" app:title="وين تسمع الصوت" app:defaultValue="tv" app:iconSpaceReserved="false"
-            app:entries="@array/ia_voice_out_names" app:entryValues="@array/ia_voice_out_values" app:useSimpleSummaryProvider="true" />
-        <SwitchPreference app:key="ia_voice_auto_rate" app:defaultValue="false" app:iconSpaceReserved="false"
-            app:title="ضبط السرعة تلقائي" app:summary="كل جملة بنفس طول الجملة الإنجليزية (يتعلم سرعة كلام اللعبة)" />
-        <SeekBarPreference app:key="ia_voice_rate" app:title="سرعة الدبلجة (100 = عادي)" app:iconSpaceReserved="false"
-            app:defaultValue="100" android:max="200" app:min="50" app:showSeekBarValue="true" />
-        <ListPreference app:key="ia_voice_who" app:title="الأصوات" app:defaultValue="auto" app:iconSpaceReserved="false"
-            app:entries="@array/ia_voice_who_names" app:entryValues="@array/ia_voice_who_values" app:useSimpleSummaryProvider="true" />
-        <ListPreference app:key="ia_voice_dialect" app:title="لهجة الكلام" app:defaultValue="sa" app:iconSpaceReserved="false"
-            app:entries="@array/ia_voice_dialect_names" app:entryValues="@array/ia_voice_dialect_values" app:useSimpleSummaryProvider="true" />
-        <Preference app:key="ia_voice_people" app:title="الشخصيات وأصواتها" app:iconSpaceReserved="false" />
+    <PreferenceCategory app:key="cat_tr_new" app:title="٥. النظام الجديد (تجربة)" app:iconSpaceReserved="false">
+        <ListPreference app:key="ia_system" app:title="النظام" app:defaultValue="old" app:iconSpaceReserved="false"
+            app:entries="@array/ia_system_names" app:entryValues="@array/ia_system_values" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:key="ia_new_translator" app:title="مترجم النظام الجديد" app:defaultValue="haiku" app:iconSpaceReserved="false"
+            app:entries="@array/ia_new_translator_names" app:entryValues="@array/ia_new_translator_values" app:useSimpleSummaryProvider="true" />
+        <ListPreference app:key="ia_swears" app:title="الكلام البذيء" app:defaultValue="raw" app:iconSpaceReserved="false"
+            app:entries="@array/ia_swears_names" app:entryValues="@array/ia_swears_values" app:useSimpleSummaryProvider="true" />
+        <EditTextPreference app:key="ia_haiku_key" app:title="مفتاح Haiku" app:iconSpaceReserved="false" />
+        <EditTextPreference app:key="ia_gemini_key" app:title="مفتاح Gemini (من Google AI Studio)" app:iconSpaceReserved="false" />
+        <EditTextPreference app:key="ia_google_key" app:title="مفتاح قوقل الرسمي" app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="٦. عام" app:iconSpaceReserved="false" app:initialExpandedChildrenCount="2">
+    <PreferenceCategory app:key="cat_screen" app:title="٦. الشاشة (التلفزيون)" app:iconSpaceReserved="false">
+        <Preference app:key="ia_pair_scan" app:title="اربط شاشة بالباركود" app:iconSpaceReserved="false" />
+        <Preference app:key="ia_test" app:title="اعرض سطر تجريبي على الشاشة" app:iconSpaceReserved="false"
+            app:summary="جرّب الحجم والمكان واللون وأنت تشوف التلفزيون" />
+        <SwitchPreference app:key="ia_show_on_phone" app:defaultValue="true" app:iconSpaceReserved="false"
+            app:title="اعرض الترجمة على الجوال بعد" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:key="cat_general" app:title="٧. عام" app:iconSpaceReserved="false" app:initialExpandedChildrenCount="2">
         <SwitchPreference app:key="ia_clock" app:defaultValue="false" app:iconSpaceReserved="false"
             app:title="اعرض الساعة في اللعبة" app:summary="ساعة جوالك، صغيرة فوق يسار على التلفزيون" />
         <Preference app:key="ia_zones_info" app:title="مربعات القراءة" app:iconSpaceReserved="false"
@@ -90,7 +93,7 @@
             app:defaultValue="0" android:max="15" app:min="0" app:showSeekBarValue="true" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="٧. الجلسات والذاكرة" app:iconSpaceReserved="false">
+    <PreferenceCategory app:key="cat_general_log" app:title="٨. الجلسات والذاكرة" app:iconSpaceReserved="false">
         <Preference app:key="ia_summary" app:title="سجل الجلسات والملخص" app:iconSpaceReserved="false"
             app:summary="حوار كل جلسة، وملخص يذكّرك وين وقفت" />
         <Preference app:key="ia_memory" app:title="ذاكرة الترجمة" app:iconSpaceReserved="false" />
@@ -100,7 +103,7 @@
             app:summary="يرتفع لحاله كل ١٠ دقايق وأنت تلعب، ولمن يقفل البث" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="متقدم" app:iconSpaceReserved="false" app:initialExpandedChildrenCount="0">
+    <PreferenceCategory app:key="cat_more" app:title="متقدم" app:iconSpaceReserved="false" app:initialExpandedChildrenCount="0">
         <EditTextPreference app:key="ia_diag_token" app:title="مفتاح رفع السجل (قيت هب)" app:iconSpaceReserved="false" />
         <Preference app:key="ia_address" app:title="بدون باركود: عنوان الجوال ورمز الاقتران" app:summary=" " app:iconSpaceReserved="false" />
         <Preference app:key="ia_pair_forget" app:title="ألغِ ربط كل الشاشات" app:iconSpaceReserved="false" />

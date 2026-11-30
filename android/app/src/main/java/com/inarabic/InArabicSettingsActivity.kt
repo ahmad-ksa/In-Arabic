@@ -4,6 +4,7 @@
 
 package com.inarabic
 
+import android.annotation.SuppressLint
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.text.InputType
@@ -15,7 +16,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.EditTextPreference
 import androidx.preference.Preference
+import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.PreferenceGroupAdapter
+import androidx.preference.PreferenceScreen
+import androidx.preference.PreferenceViewHolder
+import androidx.recyclerview.widget.RecyclerView
 import androidx.preference.PreferenceManager
 import com.inarabic.link.LinkServer
 import com.inarabic.memory.SessionLog
@@ -95,6 +101,32 @@ class InArabicSettingsActivity : AppCompatActivity()
 				.setNeutralButton("احذف الشخصية") { _, _ -> com.inarabic.voice.Voices.remove(ctx, person.key); showVoiceSettings() }
 				.setNegativeButton("إلغاء", null).show()
 		}
+
+		// each kind of setting on its own colour, to know it at a glance: a category's key starts with its kind.
+		// See-through, so the text stays readable on a light or dark theme; the category's title a little stronger
+		private val SHADES = listOf("cat_tr" to 0xD8C3A0, "cat_dub" to 0x9E9E9E, "cat_screen" to 0x90B4D8, "cat_general" to 0xA8C8A0)
+
+		private fun shade(p: Preference?): Int
+		{
+			val cat = p as? PreferenceCategory ?: p?.parent as? PreferenceCategory ?: return 0
+			val rgb = SHADES.firstOrNull { cat.key?.startsWith(it.first) == true }?.second ?: return 0
+			return (if(p === cat) 0x80 shl 24 else 0x40 shl 24) or rgb
+		}
+
+		@SuppressLint("RestrictedApi")
+		override fun onCreateAdapter(preferenceScreen: PreferenceScreen): RecyclerView.Adapter<*> =
+			object : PreferenceGroupAdapter(preferenceScreen)
+			{
+				override fun onBindViewHolder(holder: PreferenceViewHolder, position: Int)
+				{
+					super.onBindViewHolder(holder, position)
+					// the colour under the press ripple (rows are reused: set every time)
+					val v = holder.itemView
+					val press = android.util.TypedValue().also { v.context.theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true) }
+					val ripple = if(press.resourceId != 0) androidx.core.content.ContextCompat.getDrawable(v.context, press.resourceId) else null
+					v.background = android.graphics.drawable.LayerDrawable(listOfNotNull(android.graphics.drawable.ColorDrawable(shade(getItem(position))), ripple).toTypedArray())
+				}
+			}
 
 		override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?)
 		{

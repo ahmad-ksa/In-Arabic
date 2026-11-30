@@ -112,6 +112,8 @@ class InArabicPrefs(context: Context)
 
 	/** «صوت الدبلجة»: Microsoft's voices ("edge", free, natural) or the phone's own ("phone", at once, less natural) */
 	val voiceEngine get() = p.getString("ia_voice_engine", "edge") ?: "edge"
+	/** «وش يندبلج»: every sentence said ("said", with or without a name) or only lines with a speaker's name ("named") */
+	val dubLines get() = if(p.getString("ia_voice_lines", "said") == "named") com.inarabic.voice.DubLines.Speech.NAMED else com.inarabic.voice.DubLines.Speech.SAID
 
 	/** the old system's translation source: Google Translate's free service */
 	val engine: String get() = "google"

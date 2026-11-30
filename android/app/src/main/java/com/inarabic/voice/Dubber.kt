@@ -117,16 +117,18 @@ object Dubber
 		}
 	}
 
-	fun say(id: Int, english: String, arabic: String, seenAt: Long, namedOnly: Boolean)
+	fun say(id: Int, english: String, arabic: String, seenAt: Long, fromSound: Boolean)
 	{
 		val p = prefs ?: return
 		if(!p.voiceOn || !running) return
 		val en = DubLines.lines(english); val ar = DubLines.lines(arabic)
+		// the game's sound is all speech; read off the screen, the setting says which lines are
+		val only = if(fromSound) DubLines.Speech.ALL else p.dubLines
 		synchronized(lock) {
 			if(onScreen?.first != id)
 			{
 				if(onScreen != null) lineLeft(seenAt)
-				onScreen = Triple(id, seenAt, en.filter { !namedOnly || DubLines.said(it) }.sumOf { it.substringAfter(':').trim().length })
+				onScreen = Triple(id, seenAt, en.filter { DubLines.said(it, only) }.sumOf { it.substringAfter(':').trim().length })
 			}
 			val done = said[id] ?: 0
 			// a newer reading of this line: its parts not yet said are made again from it
@@ -138,10 +140,10 @@ object Dubber
 			val now = System.currentTimeMillis()
 			recent.entries.removeAll { now - it.value.second > REPEAT_MS }
 			var from = done
-			for(pt in DubLines.parts(en.drop(done), ar.drop(done), namedOnly))
+			for(pt in DubLines.parts(en.drop(done), ar.drop(done), only))
 			{
 				// its English (a task line among it does not count)
-				val spoken = en.subList(from, done + pt.end).filter { !namedOnly || DubLines.said(it) }.map { it.substringAfter(':').trim() }
+				val spoken = en.subList(from, done + pt.end).filter { DubLines.said(it, only) }.map { it.substringAfter(':').trim() }
 				val enChars = spoken.sumOf { it.length }
 				from = done + pt.end
 				// the same words from another line (it left the screen and came back, or was read again with something

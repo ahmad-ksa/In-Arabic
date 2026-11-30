@@ -507,7 +507,7 @@ class CaptionEngine(
 		val a = screenText(arabic)
 		LinkServer.sendSub(id, a, english, true, box, spans(english, a, subColored))
 		SessionLog.add(english, a)
-		com.inarabic.voice.Dubber.say(id, english, voiced, seenAt, namedOnly = !fromSound)
+		com.inarabic.voice.Dubber.say(id, english, voiced, seenAt, fromSound = fromSound)
 		post(a)
 		// on screen long enough to read, then gone if nothing newer came
 		scope.launch {
@@ -536,7 +536,7 @@ class CaptionEngine(
 		Diag.add("show #$id ${if(final) "final" else "first"}: $english → $voiced")
 		current = Current(id, english, arabic, box)
 		LinkServer.sendSub(id, arabic, english, final, box, spans(english, arabic, subColored))
-		if(final) { SessionLog.add(english, arabic); com.inarabic.voice.Dubber.say(id, english, voiced, seenAt, namedOnly = !fromSound) }
+		if(final) { SessionLog.add(english, arabic); com.inarabic.voice.Dubber.say(id, english, voiced, seenAt, fromSound = fromSound) }
 		post(arabic)
 	}
 

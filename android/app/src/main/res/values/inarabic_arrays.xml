@@ -108,4 +108,12 @@
         <item>edge</item>
         <item>phone</item>
     </string-array>
+    <string-array name="ia_voice_lines_names">
+        <item>كل جملة (بالاسم أو بدونه)</item>
+        <item>بس اللي قبلها اسم المتكلم</item>
+    </string-array>
+    <string-array name="ia_voice_lines_values">
+        <item>said</item>
+        <item>named</item>
+    </string-array>
 </resources>
