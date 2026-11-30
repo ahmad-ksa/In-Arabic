@@ -21,6 +21,12 @@ object DubLines
 		return n.takeUnless { it.lowercase() in NOT_PEOPLE || m.groupValues[2].isBlank() }
 	}
 
+	// a sentence: it ends as said words do (a task or a button, «Go to Vicki», «VATRA SMG», does not)
+	private val SENTENCE = Regex("[.!?…,][\"'”)]*\\s*$")
+
+	/** [english] is someone speaking: a speaker's name before it, or (the game showing no names) a sentence */
+	fun said(english: String) = speaker(english) != null || SENTENCE.containsMatchIn(english)
+
 	/** the Arabic without the speaker's name in front of it */
 	private fun withoutName(arabic: String): String
 	{
@@ -33,8 +39,9 @@ object DubLines
 	/**
 	 * The parts to speak of the lines [en] with their translations [ar] (a line of its own may be another
 	 * person). Lines of the same speaker one after the other are said together; [Part.end] is how many of the
-	 * lines are said once that part is. [namedOnly]: only lines with a speaker's name are speech (subtitles: a
-	 * line with no name is a task, «Return to Jason with the pills»); false: everything is (the game's sound).
+	 * lines are said once that part is. [namedOnly]: only what someone says is speech ([said]: a line with a
+	 * speaker's name, or a sentence when the game shows no names; a task, «Return to Jason with the pills», is not);
+	 * false: everything is (the game's sound).
 	 */
 	fun parts(en: List<String>, ar: List<String>, namedOnly: Boolean): List<Part>
 	{
@@ -44,7 +51,7 @@ object DubLines
 		{
 			// the lines do not match one to one: said as one (by the first line's speaker)
 			val s = speaker(en[0])
-			if(s == null && names) return emptyList()
+			if(s == null && names && !said(en.joinToString(" "))) return emptyList()
 			val a = ar.joinToString(" ")
 			return listOf(Part(s, if(s != null) withoutName(a) else a, en.size))
 		}
@@ -52,7 +59,7 @@ object DubLines
 		for(i in en.indices)
 		{
 			val s = speaker(en[i])
-			if(s == null && names) continue
+			if(s == null && names && !said(en[i])) continue
 			val a = if(s != null) withoutName(ar[i]) else ar[i]
 			if(a.isBlank()) continue
 			val last = out.lastOrNull()

@@ -33,6 +33,10 @@ class DubLinesTest
 		val p = DubLines.parts(listOf("Vicki: C'mon.", "Take the pills from Vicki"), listOf("فيكي: هيا.", "خذي الحبوب من فيكي"), namedOnly = true)
 		assertEquals(1, p.size); assertEquals("هيا.", p[0].arabic); assertEquals(1, p[0].end)
 		assertEquals(0, DubLines.parts(listOf("Return to Jason"), listOf("العودة إلى جيسون"), namedOnly = true).size)
+		// the game showing no names: a sentence is said (by whoever is heard), a task or a weapon's name is not
+		val q = DubLines.parts(listOf("No, no, that's too sad.", "Go to Vicki"), listOf("لا، لا، هذا محزن.", "اذهب إلى فيكي"), namedOnly = true)
+		assertEquals(1, q.size); assertEquals(null, q[0].speaker); assertEquals("لا، لا، هذا محزن.", q[0].arabic)
+		assertEquals(0, DubLines.parts(listOf("VATRA SMG"), listOf("فاترا SMG"), namedOnly = true).size)
 	}
 
 	@Test fun sameSpeakerTogether()

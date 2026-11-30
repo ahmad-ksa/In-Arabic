@@ -71,7 +71,8 @@ object Games
 			"dre'quan" to Person(false, "ar-TN-HediNeural"), "wyman" to Person(false, "ar-DZ-IsmaelNeural"),
 			"linda" to Person(true, "ar-JO-SanaNeural"),
 			// a man or a woman, the voice chosen when they first speak
-			"chester" to Person(false), "shanese" to Person(true), "dj tipdollaz" to Person(false), "sam the bookie" to Person(false)),
+			"chester" to Person(false), "shanese" to Person(true), "dook" to Person(false), "tyrone" to Person(false),
+			"wax" to Person(false), "dj tipdollaz" to Person(false), "sam the bookie" to Person(false)),
 		crowd = mapOf("local" to null, "locals" to null, "stranger" to null, "staff member" to null, "vagrants" to null,
 			"cop" to null, "kolt & associates" to null, "driver" to null, "drivers" to null, "tourists" to null,
 			"resident" to null, "worker" to null, "workers" to null, "stylist" to null, "addict" to null, "clerk" to null,
@@ -96,7 +97,8 @@ object Games
 			"buckskin swamp" to "مستنقع باكسكين", "pelican river" to "نهر بيليكان", "wild hog point" to "وايلد هوغ بوينت",
 			"hank's waffles" to "هانكس وافلز", "rooster's rentals" to "روسترز رنتالز", "scooter bros" to "سكوتر بروز",
 			"wyatt motors" to "وايت موتورز", "chester" to "تشيستر", "shanese" to "شانيز", "security guard" to "حارس الأمن",
-			"starlet" to "ستارليت", "guard" to "حارس", "guards" to "حراس", "ptt youngins" to "شباب PTT", "dj" to "الدي جي",
+			"starlet" to "ستارليت", "dook" to "دوك", "tyrone" to "تايرون", "ty" to "تاي", "wax" to "واكس", "vanessa" to "فانيسا",
+			"crosstown" to "كروستاون", "imperial plaza" to "إمبريال بلازا", "la perle" to "لا بيرل", "guard" to "حارس", "guards" to "حراس", "ptt youngins" to "شباب PTT", "dj" to "الدي جي",
 			"dj tipdollaz" to "دي جي تيب دولاز", "sam the bookie" to "سام المراهن", "vc" to "فايس سيتي", "jack of hearts" to "جاك أوف هارتس",
 			"taco bomb" to "تاكو بومب", "mia" to "ميا", "delight's" to "ديلايتس", "borrachero sound" to "بوراتشيرو ساوند", "dominator" to "دومينيتور",
 			"ammu-nation" to "أمونيشن", "ammu-nations" to "أمونيشن", "los santos" to "لوس سانتوس", "liberty city" to "ليبرتي سيتي"),
@@ -481,6 +483,31 @@ object Games
 			"jumptothecar" to Fix("اقفز إلى السيارة"),
 			"escapewithlucia" to Fix("اهرب مع لوسيا"),
 			"followdrequan" to Fix("اتبع دريكوان"),
+			// from the log of 29 Nov (Boobie, Dre'Quan, Dook)
+			"hehungryforreal" to Fix("إنه جائع. بجد."),
+			"holdupyouvebeencoopedupinherealldaycleaning" to Fix("مهلًا. كنت محبوسًا هنا طوال اليوم.. تنظف؟", "مهلًا. كنتِ محبوسة هنا طوال اليوم.. تنظفين؟"),
+			"holdonlemmemessagewaxrealquick" to Fix("انتظر، دعني أرسل رسالة لواكس بسرعة."),
+			"shitaintshitman" to Fix("لا شيء يستحق يا رجل."),
+			"seerightnowyouinthecutfeelme" to Fix("انظر، أنت الآن بعيد عن الأنظار، فاهمني؟", "انظري، أنتي الآن بعيدة عن الأنظار، فاهمتني؟"),
+			"gotahookuponalease" to Fix("حصلت على واسطة في عقد إيجار."),
+			"yeahdontbelikehissillygoofyass" to Fix("أجل، لا تكن مثله، أهبل وسخيف."),
+			"ivebeenaightwhatsgoodwithyouthoughdog" to Fix("أنا بخير. وأنت، ما أخبارك يا صاحبي؟"),
+			"ohdamnthatsoundlikeadamnsong" to Fix("يا للعجب، هذا يبدو كأغنية!"),
+			"titsassdrugmoney" to Fix("نهود، مؤخرات، أموال مخدرات."),
+			"callmeboobieitscool" to Fix("نادني بوبي، لا بأس.", "ناديني بوبي، لا بأس."),
+			"helltookyallsolong" to Fix("لماذا تأخرتم كل هذا الوقت؟"),
+			"himandhiscubanatheyowesme" to Fix("هو وصديقته الكوبية مدينان لي."),
+			"immablessyouwithopportunitytomakesomedinero" to Fix("سأمنحك فرصة لتكسب بعض المال."),
+			"youcouldpushalilproductonthestreetforanigga" to Fix("يمكنك أن تبيع لي بعض البضاعة في الشارع."),
+			"charmingassnigga" to Fix("يا لك من ساحر!"),
+			"yowhothatoverthere" to Fix("هيه، من ذاك هناك؟"),
+			"eythatboybouttosmoketheyassseethat" to Fix("هيه، ذاك الولد على وشك أن يسحقهم! ترى ذلك؟"),
+			"niggasalwaysbestreetracingroundhereman" to Fix("الشباب هنا دائمًا يتسابقون في الشوارع يا رجل."),
+			"niggasbecrazyinthiscityman" to Fix("الناس مجانين في هذه المدينة يا رجل."),
+			"dogiaintnodrugdealerbroshitineverwas" to Fix("يا صاحبي. أنا لست تاجر مخدرات يا أخي. تبًا، لم أكن يومًا.."),
+			"lookthismyhomeboyjustgotexcitedyouknow" to Fix("انظر، هذا صديقي، تحمّس فقط، تعرف؟"),
+			"yeahlookthismyhomeboyjayman" to Fix("أجل، انظر، هذا صديقي جاي يا رجل."),
+			"bootybuffetsongeithernigga" to Fix("ولا أغنية بوتي بوفيه حتى يا رجل."),
 			// tasks
 			"gotodelights" to Fix("اذهب إلى ديلايتس"),
 			"gotodunkstrailer" to Fix("اذهب إلى مقطورة دنك"),
@@ -512,6 +539,10 @@ object Games
 			Regex("'Ey\\b") to "Hey", Regex("'ey\\b") to "hey", Regex("(?<=^|: )Ay(?=!|,\\s+[A-Z])") to "Hey",
 			// «The fuck…?» at the start is «What the fuck…?» (Google: «حدثت اللعنة؟»)
 			Regex("(?<=^|: |[.!?] )The fuck\\b") to "What the fuck",
+			// street words with one meaning: «bruh» (Google: «بروه»), «nah» («ناه»), «a'ight» («هاه»), «homeboy» («فتى منزلي»);
+			// «-ass» after a word only makes it stronger («bum-ass», Google: «الحمار»)
+			Regex("\\b([Bb])ruh\\b") to "$1ro", Regex("\\b([Nn])ah\\b") to "$1o", Regex("\\b([Aa])'ight\\b") to "$1lright",
+			Regex("\\b([Hh])omeboy\\b") to "$1omie", Regex("(?<=[A-Za-z])-ass\\b") to "",
 			// «'Kay» is always «okay» (Google: «'كاي»)
 			Regex("(?<![A-Za-z])'[Kk]ay\\b") to "Okay",
 			// «Sup» is always «what's up» (Google: «سوب», «أتناول العشاء»)
@@ -552,7 +583,7 @@ object Games
 			// «crib» (home) as «سرير» (2 lines), «, dog» (a friend) as «كلب» (2 lines), «Hell yeah» as «الجحيم نعم»,
 			// «shut the fuck up» as «اصمت اللعنة»
 			Word(Regex("\\bcrib\\b", RegexOption.IGNORE_CASE), Regex("سرير"), "بيت"),
-			Word(Regex(",\\s*dog\\b", RegexOption.IGNORE_CASE), Regex("(?:يا |أيها )?(?:ال)?كلب(?![\\u0621-\\u064A\\u064B-\\u0652\\u0670\\u0640])"), "يا صاحبي"),
+			Word(Regex("(?:,\\s*|^)dog\\b(?!s)", RegexOption.IGNORE_CASE), Regex("(?:يا |أيها )?(?:ال)?كلب(?![\\u0621-\\u064A\\u064B-\\u0652\\u0670\\u0640])"), "يا صاحبي"),
 			Word(Regex("\\bhell yeah\\b", RegexOption.IGNORE_CASE), Regex("الجحيم،? نعم"), "طبعًا"),
 			Word(Regex("\\bshut the fuck up\\b", RegexOption.IGNORE_CASE), Regex("(?:اصمت|اخرس)،? اللعنة"), "اخرس"),
 			Word(REGISTER, Regex("السجلات"), "الصناديق"), Word(REGISTER, Regex("السجل(?![\\u0621-\\u064A\\u064B-\\u0652\\u0670\\u0640])"), "الصندوق")),
@@ -653,7 +684,8 @@ object Games
 	/** Google's Arabic for [english] (a whole line), the words it says wrong in many lines said right (each that fits) */
 	fun words(english: String, arabic: String): String
 	{
-		val said = split(english).second.trim()
+		// the English as it went to Google («'Ey» there is «Hey»)
+		val said = english(split(ocr(english)).second.trim())
 		return active?.words.orEmpty().filter { it.en.containsMatchIn(said) }.fold(arabic) { a, w -> w.ar.replaceFirst(a, w.to) }
 	}
 

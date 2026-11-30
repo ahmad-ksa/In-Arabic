@@ -126,7 +126,7 @@ object Dubber
 			if(onScreen?.first != id)
 			{
 				if(onScreen != null) lineLeft(seenAt)
-				onScreen = Triple(id, seenAt, en.filter { !namedOnly || DubLines.speaker(it) != null }.sumOf { it.substringAfter(':').trim().length })
+				onScreen = Triple(id, seenAt, en.filter { !namedOnly || DubLines.said(it) }.sumOf { it.substringAfter(':').trim().length })
 			}
 			val done = said[id] ?: 0
 			// a newer reading of this line: its parts not yet said are made again from it
@@ -141,7 +141,7 @@ object Dubber
 			for(pt in DubLines.parts(en.drop(done), ar.drop(done), namedOnly))
 			{
 				// its English (a task line among it does not count)
-				val spoken = en.subList(from, done + pt.end).filter { !namedOnly || DubLines.speaker(it) != null }.map { it.substringAfter(':').trim() }
+				val spoken = en.subList(from, done + pt.end).filter { !namedOnly || DubLines.said(it) }.map { it.substringAfter(':').trim() }
 				val enChars = spoken.sumOf { it.length }
 				from = done + pt.end
 				// the same words from another line (it left the screen and came back, or was read again with something
