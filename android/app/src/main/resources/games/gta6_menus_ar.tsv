@@ -1,0 +1,1043 @@
+# GTA VI's menus and help in Arabic, hand-written by VI Translator (github.com/vi-translator/vi-translator-client-core,
+# pages/gta6.js, AGPL-3.0). Used when «قوائم VI Translator» is on. English<TAB>Arabic
+WASTED	انتهى أمرك
+MISSION FAILED	فشلت المهمة
+BUSTED	تمّ القبض عليك
+RETRY CHECKPOINT	إعادة المحاولة من نقطة الحفظ
+SKIP CHECKPOINT	تخطّي نقطة الحفظ
+RESTART MISSION	إعادة بدء المهمة
+RETRY	إعادة المحاولة
+QUIT	خروج
+JASON & LUCIA	جيسون ولوسيا
+JASON DUVAL	جيسون دوفال
+LUCIA CAMINOS	لوسيا كامينوس
+MAP	الخريطة
+BRIEF	الموجز
+PROGRESS	التقدّم
+BASICS	الأساسيات
+INVENTORY	المخزون
+VEHICLES	المركبات
+WANTED & HEAT	المطاردة والشبهة
+COMBAT & MOVEMENT	القتال والحركة
+MONEY	المال
+EXPLORATION	الاستكشاف
+CONTROL SCHEME	نظام التحكم
+CONTROLLER	وحدة التحكم
+GAMEPLAY	أسلوب اللعب
+DISPLAY	العرض
+UI	الواجهة
+CAMERA	الكاميرا
+AUDIO	الصوت
+ACCOUNT	الحساب
+GENERAL	عام
+JASON	جيسون
+LUCIA	لوسيا
+BACK	رجوع
+EXIT	خروج
+SELECT	اختيار
+SCROLL	تمرير
+PHOTO STUDIO	استوديو الصور
+RESTORE ALL	استعادة الكل
+RESTORE DEFAULT	استعادة الافتراضي
+PAUSE PREVIEW	إيقاف المعاينة
+RECENTER	توسيط
+2D VIEW	عرض ثنائي الأبعاد
+3D VIEW	عرض ثلاثي الأبعاد
+ADD MARKER	إضافة علامة
+REMOVE MARKER	إزالة العلامة
+VIEW ON MAP	عرض على الخريطة
+CINEMATIC	سينمائي
+MARKERS	العلامات
+SET DESTINATION	تحديد الوجهة
+CLOSE MENU	إغلاق القائمة
+LEGEND	دليل الرموز
+YES	نعم
+NO	لا
+PERSONAL	شخصي
+STORY	القصة
+AMMU-NATIONS	متاجر Ammu-Nation
+STYLE	الأزياء
+FOOD & DRINK	الطعام والشراب
+GARAGES	المرائب
+CASH DEPOSITS	إيداعات النقود
+OPTIONAL	اختيارية
+TARGETS	الأهداف
+DROP-OFFS - VEHICLES	نقاط التسليم - المركبات
+DROP-OFFS - GOODS	نقاط التسليم - البضائع
+DROP-OFFS	نقاط التسليم
+RACING	السباقات
+SHOOTING RANGES	ميادين الرماية
+DRONES	الطائرات المسيّرة
+FITNESS	اللياقة البدنية
+HUNTING & FISHING	الصيد البري والبحري
+STUNT SPOTS	أماكن الحركات الخطرة
+COLLECTORS	هواة الجمع
+POINTS OF INTEREST	أماكن مميّزة
+TRANSPORT	المواصلات
+Garages	المرائب
+Cash Deposits	إيداعات النقود
+ATM	صرّاف آلي
+Jason's Vehicle	مركبة جيسون
+Fence Stolen Goods	بيع البضائع المسروقة
+Steal Vehicles for Moses	سرقة مركبات لموزس
+Dunk's Robbery Tips	نصائح دَنك للسرقة
+Illegal Operations	الأعمال غير القانونية
+Smash 'n' Grabs	الكسر والخطف
+Stick Ups	السطو المسلّح
+Raceways	حلبات السباق
+Gyms	الصالات الرياضية
+Fishing Spots	أماكن الصيد
+Clubs	النوادي الليلية
+Stunt Jumps	القفزات الاستعراضية
+Pawn Shops	محلات الرهن
+Basketball Hoops	سلال كرة السلة
+Underwater Discoveries	اكتشافات تحت الماء
+Mod Shops	ورش التعديل
+Pay 'n' Sprays	ورش الطلاء
+Gas Stations	محطات الوقود
+Car Washes	مغاسل السيارات
+Electric Chargers	شواحن كهربائية
+Bus Stops	مواقف الحافلات
+Train Stations	محطات القطار
+Rental Vehicles	مركبات للإيجار
+Everyday	يومي
+Premium	فاخر
+Pawn	الرهن
+Casual & Street	كاجوال وملابس الشارع
+Sportswear	ملابس رياضية
+Formal	ملابس رسمية
+Souvenir & Swimwear	هدايا تذكارية وملابس سباحة
+Thrift	ملابس مستعملة
+Footwear	الأحذية
+Hair & Beauty	الشعر والتجميل
+Tattoos	الوشوم
+Electronics	الإلكترونيات
+Convenience Stores	متاجر البقالة
+Fast Food	الوجبات السريعة
+Cafes & Takeout	المقاهي والوجبات الجاهزة
+Liquor Stores	متاجر المشروبات الكحولية
+Bars	الحانات
+Street Food	طعام الشارع
+SECURITY	الحراسة
+TAKE VALUE	قيمة الغنيمة
+KEY VALUABLES	المقتنيات الثمينة
+FEATURES	المزايا
+SPECIALTY	التخصّص
+WAIVER	رسم الإعفاء
+SELL VALUE	قيمة البيع
+SPECIALIST	المختصّ
+RATING	التقييم
+STASH TOTAL	إجمالي المخبأ
+NARCOTICS	المخدّرات
+JEWELRY	المجوهرات
+MARKED BILLS	أوراق نقدية معلّمة
+VERY LOW	منخفض جدًا
+VERY HIGH	مرتفع جدًا
+OFF-ROAD	الطرق الوعرة
+DIRT BIKES	دراجات الطرق الوعرة
+MUSCLE	العضلات
+Goods to sell	بضائع للبيع
+Parking Full	المرآب ممتلئ
+Come back at night	عُد ليلًا
+Jason only	جيسون فقط
+Lucia only	لوسيا فقط
+Gang temporarily disbanded	العصابة منحلّة مؤقتًا
+Game	اللعبة
+Store	المتجر
+Help	المساعدة
+Settings	الإعدادات
+Retry Checkpoint	إعادة المحاولة من نقطة الحفظ
+Restart Mission	إعادة بدء المهمة
+Skip Checkpoint	تخطّي نقطة الحفظ
+Quit Mission	الخروج من المهمة
+GAME	اللعبة
+Save Game	حفظ اللعبة
+Load Game	تحميل لعبة
+New Game	لعبة جديدة
+LOAD	تحميل
+SAVE	حفظ
+DELETE	حذف
+OVERWRITE	استبدال
+GAME /	اللعبة /
+LOAD SAVED GAME?	تحميل اللعبة المحفوظة؟
+START NEW GAME?	بدء لعبة جديدة؟
+SAVE GAME?	حفظ اللعبة؟
+OVERWRITE SAVED GAME?	استبدال اللعبة المحفوظة؟
+DELETE SAVED GAME?	حذف اللعبة المحفوظة؟
+Any unsaved progress will be lost.	سيضيع أي تقدّم غير محفوظ.
+JUST A SCRATCH	مجرد خدش
+JUST SCRATCH	مجرد خدش
+PROGRESS / STATS	التقدّم / الإحصاءات
+STATS	الإحصاءات
+All	الكل
+Dialogue	الحوار
+Help Text	نصوص المساعدة
+Objective Text	نصوص الأهداف
+CRIMINAL PROFILE	الملف الإجرامي
+POCKET CASH	النقود في الجيب
+HEIGHT	الطول
+WEIGHT	الوزن
+SLEEP	النوم
+NUTRITION	التغذية
+CALORIES	السعرات
+BODY SHAPE	شكل الجسم
+BODY FAT	دهون الجسم
+STRENGTH	القوة
+CARDIO	اللياقة القلبية
+FOCUS	التركيز
+HARDENED	متمرّس
+WELL RESTED	مرتاح
+FED	شبعان
+HUNGRY	جائع
+BALANCED	متوازن
+RIPPED	مفتول العضلات
+HIGH	مرتفع
+LOW	منخفض
+MEDIUM	متوسط
+MONEY SPENT	المال المُنفَق
+CALORIE BALANCE	سعرات متوازنة
+CALORIE SURPLUS	فائض في السعرات
+CALORIE DEFICIT	نقص في السعرات
+LEAN	نحيف
+SLIM	نحيف
+SKINNY	نحيل
+AVERAGE	متوسط
+ATHLETIC	رياضي
+TONED	متناسق
+MUSCULAR	عضلي
+HEAVY	ممتلئ
+OVERWEIGHT	زائد الوزن
+RESTED	مرتاح
+TIRED	متعب
+EXHAUSTED	منهك
+STARVING	جائع جدًا
+FULL	ممتلئ
+STUFFED	متخم
+LVL	المستوى
+NOT SO HOT	فاترة
+COLD	باردة
+COOL	باردة
+WARM	دافئة
+HOT	ملتهبة
+ON FIRE	مشتعلة
+Professional	محترف
+Violent	عنيف
+Psycho	مختلّ
+Irredeemable	ميؤوس منه
+WEAPONS	الأسلحة
+ANIMALS	الحيوانات
+EQUIPMENT	المعدّات
+COLLECTIONS	المجموعات
+ACTIVITIES	الأنشطة
+CONTACTS	جهات الاتصال
+GANGS	العصابات
+ROBBERIES	السرقات
+CHALLENGES	التحدّيات
+STORY RECAP	ملخّص القصة
+100% Completion	إتمام 100%
+Earnings	الأرباح
+Spending	الإنفاق
+Vehicle Theft & Combat	سرقة المركبات والقتال
+Deaths & Losses	الوفيات والخسائر
+Favorites	المفضّلة
+Time & Money	الوقت والمال
+Wellbeing	العافية
+Crime	الجرائم
+Wanted	المطاردة
+MONEY MADE	الأموال المكتسبة
+TOTAL EARNED	إجمالي الأرباح
+TASK REWARDS	مكافآت المهام
+NARCOTICS FENCED	مخدّرات بيعت للمهرّبين
+JEWELRY FENCED	مجوهرات بيعت للمهرّبين
+MARKED BILLS FENCED	أوراق نقدية معلَّمة بيعت للمهرّبين
+TOTAL ROBBERY TAKE	إجمالي غنائم السرقات
+VEHICLES FENCED	مركبات بيعت للمهرّبين
+COLLECTIBLES SOLD	مقتنيات مُباعة
+FOUND IN WORLD	عُثر عليها في العالم
+LOCKBOXES ROBBED	صناديق مقفلة سُرقت
+SAFES ROBBED	خزنات سُرقت
+PARTNER PROGRESS	تقدّم الشريكين
+STORY COMPLETION	إتمام القصة
+TIME PLAYED	مدة اللعب
+TIME PLAYED AS JASON	مدة اللعب بجيسون
+TIME PLAYED AS LUCIA	مدة اللعب بلوسيا
+WELLBEING	العافية
+FAVORITES	المفضّلة
+RADIO STATION	محطة الراديو
+WEAPON	السلاح
+OVERALL VEHICLE	المركبة المفضّلة عمومًا
+LAND VEHICLE	المركبة البرية
+WATERCRAFT	المركبة المائية
+AIRCRAFT	الطائرة
+EXERCISE	التمرين
+FOOD	الطعام
+DRINK	المشروب
+ALCOHOLIC DRINK	المشروب الكحولي
+MOST VISITED LOCATIONS	أكثر الأماكن زيارة
+WANTED	المطاردة
+CRIMES REPORTED	جرائم أُبلغ عنها
+TIMES WANTED	مرات المطاردة
+DISTANCE TRAVELED	المسافة المقطوعة
+BY WALKING	مشيًا
+BY RUNNING	ركضًا
+BY SWIMMING	سباحةً
+UNDERWATER	تحت الماء
+BY PARACHUTE	بالمظلة
+BY LAND VEHICLE	بمركبة برية
+BY WATERCRAFT	بمركبة مائية
+BY AIRCRAFT	بالطائرة
+Default	افتراضي
+PREVIEW	معاينة
+On Foot	سيرًا على الأقدام
+ON FOOT	سيرًا على الأقدام
+Aiming	التصويب
+Melee	القتال القريب
+Land / Water Vehicles	المركبات البرية / المائية
+Aircraft	الطائرات
+Bicycle	الدراجة
+Swimming	السباحة
+Parachute	المظلة
+HOLSTER	إغماد السلاح
+AIM / INTERACT	تصويب / تفاعل
+CELLPHONE	الهاتف
+RADIO CONTROLS	التحكم بالراديو
+OBJECTIVE / MINIMAP	الهدف / الخريطة المصغّرة
+DETONATE EXPLOSIVES	تفجير المتفجّرات
+RUN	ركض
+MOVE	تحرّك
+PAUSE	إيقاف مؤقت
+COVER	احتماء
+SHOOT	إطلاق النار
+INTERACT	تفاعل
+MELEE	قتال قريب
+CROUCH	انحناء
+JUMP / CLIMB	قفز / تسلّق
+LOOK BEHIND	النظر خلفًا
+LOOK	النظر
+LOADOUT	العتاد
+QUICK NAVIGATION	تنقّل سريع
+RADIO MENU	قائمة الراديو
+PARTNER MENU	قائمة الشريك
+REST	استراحة
+Classic	كلاسيكي
+Left-Handed	لليد اليسرى
+WAINK APP	تطبيق WAiNK
+ZOOM SCOPE IN	تقريب المنظار
+ZOOM SCOPE OUT	إبعاد المنظار
+SWITCH SHOULDER	تبديل الكتف
+QUICK SWAP WEAPON	تبديل سريع للسلاح
+QUICK THROW	رمي سريع
+ZOOM / THROW PATH	تقريب / مسار الرمي
+LOCK-ON / STRAFE	تثبيت على الهدف / تحرّك جانبي
+GRAPPLE	إمساك
+PUNCH / KICK	لكم / ركل
+BLOCK / DODGE	صدّ / مراوغة
+BRAKE / REVERSE	فرملة / رجوع للخلف
+ACCELERATE	تسارع
+EXIT VEHICLE	الخروج من المركبة
+INDICATE LEFT	إشارة يسار
+INDICATE RIGHT	إشارة يمين
+HORN / NITROUS	بوق / نيتروس
+TURN	انعطاف
+HEADLIGHTS	المصابيح الأمامية
+HANDBRAKE	فرامل اليد
+VEHICLE MENU	قائمة المركبة
+DUCK	انخفاض
+THROTTLE DOWN	خفض الدفع
+THROTTLE UP	زيادة الدفع
+YAW LEFT	انعراج يسارًا
+YAW RIGHT	انعراج يمينًا
+UNDERCARRIAGE	عجلات الهبوط
+PITCH / ROLL	ميل / دوران
+PEDAL / MOVE FORWARD	تدويس / تقدّم
+PEDAL / SPRINT	تدويس / انطلاق سريع
+SPRINT	انطلاق سريع
+DISMOUNT	ترجّل
+BUNNYHOP	قفزة الأرنب
+BELL	الجرس
+TURN / LEAN	انعطاف / ميلان
+REAR BRAKE / REVERSE	الفرامل الخلفية / رجوع للخلف
+FRONT BRAKE	الفرامل الأمامية
+DIVE	غوص
+AIM / STRAFE	تصويب / تحرّك جانبي
+SURFACE	الصعود إلى السطح
+SWIM FASTER	سباحة أسرع
+BRAKE LEFT	فرملة يسارًا
+BRAKE RIGHT	فرملة يمينًا
+DETACH PARACHUTE	فكّ المظلة
+OPEN PARACHUTE	فتح المظلة
+BUKE / REVERSE	فرملة / رجوع للخلف
+BUKE RIGHT	فرملة يمينًا
+BUKE LEFT	فرملة يسارًا
+REAR BUKE / REVERSE	الفرامل الخلفية / رجوع للخلف
+AIM & LOOK SENSITIVITY	حساسية التصويب والنظر
+Horizontal Look Sensitivity	حساسية النظر الأفقية
+Vertical Look Sensitivity	حساسية النظر العمودية
+Horizontal Aim Sensitivity	حساسية التصويب الأفقية
+Vertical Aim Sensitivity	حساسية التصويب العمودية
+Look Acceleration	تسارع النظر
+Aim Acceleration	تسارع التصويب
+Aim Response Curve	منحنى استجابة التصويب
+Standard	قياسي
+INVERTED CONTROLS	عكس التحكم
+Look	النظر
+Movement	الحركة
+3D Map Rotation	تدوير الخريطة ثلاثية الأبعاد
+Aircraft Movement	حركة الطائرات
+On	تشغيل
+Off	إيقاف
+Vibration & Haptics Strength	قوة الاهتزاز والاستجابة اللمسية
+Deadzone (Left Stick)	المنطقة الميتة (العصا اليسرى)
+Deadzone (Right Stick)	المنطقة الميتة (العصا اليمنى)
+Adaptive Triggers Resistance	مقاومة الزنادات التكيّفية
+Adaptive Triggers Vibration	اهتزاز الزنادات التكيّفية
+Adaptive Speed Limiter	محدِّد السرعة التكيّفي
+Touch Pad Button	زر لوحة اللمس
+Light Bar Effect	تأثير شريط الإضاءة
+COMBAT	القتال
+Targeting	الاستهداف
+Partial	جزئي
+Aim Assist Strength	قوة مساعدة التصويب
+Shooting Assist	مساعدة إطلاق النار
+Drive-By Assist	مساعدة إطلاق النار من المركبة
+Quick Draw	السحب السريع
+Cover Selection	اختيار الغطاء
+Camera & Movement	الكاميرا والحركة
+Holster in Vehicle	إغماد السلاح في المركبة
+Automatic	تلقائي
+MOVEMENT	الحركة
+Movement Speed	سرعة الحركة
+Walk	مشي
+Combat Movement Speed	سرعة الحركة في القتال
+Fast Walk	مشي سريع
+Stand & Sprint	الوقوف والعدْو
+ACCESSIBILITY	إمكانية الوصول
+Tap Assist	مساعدة النقر
+Hold Delay	مهلة الضغط المطوّل
+Hold Assist	مساعدة الضغط المطوّل
+Focus	التركيز
+Directional Button Actions	إجراءات أزرار الاتجاهات
+Hold	ضغط مطوّل
+Interact	تفاعل
+Brightness Calibration	معايرة السطوع
+Safe Zone	المنطقة الآمنة
+VISUAL EFFECTS	المؤثرات المرئية
+Player Status Effects Intensity	شدة مؤثرات حالة اللاعب
+Hit Effects Intensity	شدة مؤثرات الإصابة
+Awareness Effects Intensity	شدة مؤثرات الإدراك
+Motion Blur Strength	قوة ضبابية الحركة
+Dismemberment	تقطيع الأطراف
+SCALING & READABILITY	الحجم ووضوح القراءة
+Language	اللغة
+English	الإنجليزية
+UI Text Size	حجم نص الواجهة
+Small	صغير
+Large	كبير
+Color Adjustments	تعديلات الألوان
+Map Blip Size	حجم رموز الخريطة
+Minimap Blip Size	حجم رموز الخريطة المصغّرة
+In-World Marker Size	حجم العلامات في العالم
+SUBTITLES & CAPTIONS	الترجمة والتعليقات النصية
+Subtitles	الترجمة
+Closed Captions	التعليقات النصية
+Size	الحجم
+Speaker Names	أسماء المتحدّثين
+Background	الخلفية
+Minimap	الخريطة المصغّرة
+Dynamic	ديناميكي
+Minimap Size	حجم الخريطة المصغّرة
+Compass	البوصلة
+GPS Route	مسار GPS
+GPS Turn Indicators	مؤشرات منعطفات GPS
+In-World Markers	العلامات في العالم
+Door Markers	علامات الأبواب
+Interaction Markers	علامات التفاعل
+Altimeter	مقياس الارتفاع
+Height (On Foot)	الارتفاع (سيرًا على الأقدام)
+Horizontal Follow Speed	سرعة التتبّع الأفقية
+Vertical Follow Speed	سرعة التتبّع العمودية
+LAND & WATER VEHICLES	المركبات البرية والمائية
+Height (All Vehicles)	الارتفاع (كل المركبات)
+Horizontal Follow Speed (Driver)	سرعة التتبّع الأفقية (السائق)
+Vertical Follow Speed (Driver)	سرعة التتبّع العمودية (السائق)
+Follow Delay (Driver)	مهلة التتبّع (السائق)
+Medium	متوسط
+SETUP	الإعداد
+Mono Audio	صوت أحادي
+Tinnitus Reduction	تخفيف الطنين
+Controller Speaker	سمّاعة وحدة التحكم
+Controller Cop Scanner	ماسح الشرطة في وحدة التحكم
+GPS Voice	صوت GPS
+Mute Licensed Music	كتم الموسيقى المرخّصة
+Vehicle Radio	راديو المركبة
+VOLUME	مستوى الصوت
+Customer Support	دعم العملاء
+Rockstar Games Account	حساب Rockstar Games
+Credits	فريق العمل
+LEGAL	قانوني
+Health Warning	تحذير صحي
+Copyright	حقوق النشر
+Privacy Policy	سياسة الخصوصية
+NAVIGATION	التنقّل
+Using the HUD	استخدام شاشة المعلومات
+Finding & Setting Destinations	إيجاد الوجهات وتحديدها
+Viewing Tasks & Locations	عرض المهام والمواقع
+Using Your Phone	استخدام هاتفك
+People & Opportunities	الأشخاص والفرص
+HEALTH	الصحة
+Recovering Health	استعادة الصحة
+Buffing Health Temporarily	تعزيز الصحة مؤقتًا
+Strength Exercises	تمارين القوة
+Body Armor	الدرع الواقي
+STAMINA	التحمّل
+Recovering Stamina	استعادة التحمّل
+Buffing Stamina Temporarily	تعزيز التحمّل مؤقتًا
+Cardio Exercises	تمارين القلب
+Recovering Focus	استعادة التركيز
+Buffing Focus Temporarily	تعزيز التركيز مؤقتًا
+Training Focus	تدريب التركيز
+Fitness & Physique	اللياقة والبنية الجسدية
+Sleep & Recovery	النوم والتعافي
+Freshening up & Showering	الانتعاش والاستحمام
+Tracking Criminal Profiles	تتبّع الملفات الإجرامية
+Influencing Criminal Profiles	التأثير في الملفات الإجرامية
+RELATIONSHIP	العلاقة
+Relationship Levels	مستويات العلاقة
+Building Your Relationship	بناء علاقتكما
+Neglecting Your Relationship	إهمال علاقتكما
+WORKING TOGETHER	العمل معًا
+Switching Characters	التبديل بين الشخصيتين
+MAIN INVENTORY	المخزون الرئيسي
+Loadout - Weapons	العتاد - الأسلحة
+Loadout Weapons	العتاد - الأسلحة
+Loadout - Items & Clothing	العتاد - الأغراض والملابس
+Loadout Items & Clothing	العتاد - الأغراض والملابس
+Trunk	صندوق السيارة
+Stash Bags	حقائب الخبيئة
+Owned Weapons	الأسلحة المملوكة
+Unowned Weapons	الأسلحة غير المملوكة
+Unique Weapon Variants	نسخ الأسلحة الفريدة
+Buying Weapons	شراء الأسلحة
+Storing Weapons	تخزين الأسلحة
+Weapon Stats	مواصفات الأسلحة
+Equipment & Packs	المعدّات والحقائب
+ITEMS & CLOTHING	الأغراض والملابس
+Wardrobe	خزانة الملابس
+Outfits	الأزياء
+Accessories	الإكسسوارات
+Clothing Stores	متاجر الملابس
+Headphones	سمّاعات الرأس
+Helmets	الخوذ
+GETTING AROUND	التنقّل في المدينة
+RydeMe & Taxis	RydeMe وسيارات الأجرة
+VEHICLE ICONS	رموز المركبات
+Personal Vehicles	المركبات الشخصية
+Unowned Vehicles	المركبات غير المملوكة
+Destroyed Vehicles	المركبات المدمَّرة
+Impounded Vehicles	المركبات المحجوزة
+STORAGE & MANAGEMENT	التخزين والإدارة
+Registering a Vehicle	تسجيل مركبة
+VEHICLE SPECS	مواصفات المركبات
+Scanning & Inspecting Vehicles	مسح المركبات وفحصها
+Standard Trackers	أجهزة التتبّع العادية
+Advanced Trackers	أجهزة التتبّع المتقدّمة
+Engine Damage	أضرار المحرّك
+Fuel	الوقود
+VEHICLE THEFT	سرقة المركبات
+WANTED LEVELS	مستويات المطاردة
+Cops Responding	الشرطة في الطريق
+Suspect Unknown	المشتبه به مجهول
+In Pursuit	مطاردة جارية
+Visual Lost	فقدوا رؤيتك
+Heat	الشبهة
+Heat & Suspect Unknown	الشبهة والمشتبه به مجهول
+RECOGNITION	التعرّف عليك
+Heat Icons	رموز الشبهة
+Appearance	المظهر
+Vehicle	المركبة
+Outfit	الزي
+Visible Weapon	سلاح ظاهر
+Partner	الشريك
+CCTV	كاميرات المراقبة
+EVADING THE COPS	الإفلات من الشرطة
+Stay Out of Sight	ابقَ بعيدًا عن الأنظار
+Keep Moving	واصل الحركة
+Tactical Gunfire	إطلاق نار تكتيكي
+Wasted & Busted	الموت والاعتقال
+Combat Focus	تركيز القتال
+Melee Combat	القتال القريب
+Blocking & Countering	الصدّ والهجوم المضاد
+Quick Weapon Swap	تبديل السلاح السريع
+Precision Aiming	التصويب الدقيق
+Swapping Shoulders	تبديل الكتف
+Using Explosives	استخدام المتفجّرات
+STEALTH & MOVEMENT	التخفّي والحركة
+Stealth	التخفّي
+Misdirection & Distracting Enemies	التضليل وإلهاء الأعداء
+Using Cover	استخدام الغطاء
+Chain Jumps	القفزات المتتالية
+Sliding on Hoods	الانزلاق على غطاء المحرّك
+Diving	الغوص
+MONEY MANAGEMENT	إدارة المال
+Pocket Cash	النقود في الجيب
+BuckMe Checking Account	حساب BuckMe الجاري
+Spending Money	إنفاق المال
+EARNING MONEY	كسب المال
+Muggings	السلب
+Stealing Vehicles	سرقة المركبات
+Bank Jobs & Payday Loans	سرقات البنوك وقروض الرواتب
+Towable ATMs	صرّافات آلية قابلة للسحب
+FENCING	تصريف المسروقات
+Stolen Goods	البضائع المسروقة
+DISCOVERABLES	المكتشفات
+WAiNK Locations	مواقع WAiNK
+Treasure	الكنوز
+Collectible Cards	البطاقات المجمَّعة
+Vehicle Racing	سباقات المركبات
+Race Ratings	تقييمات السباقات
+Top Fun Drones	طائرات Top Fun المسيّرة
+Shooting Ranges	ميادين الرماية
+Base Jumps	القفز المظلي
+Flight Stunts	الاستعراضات الجوية
+Nightlife	الحياة الليلية
+Pool	البلياردو
+Basketball	كرة السلة
+Mini Golf	الغولف المصغّر
+Golf	الغولف
+Meditation	التأمّل
+Video Games	ألعاب الفيديو
+FISHING	صيد السمك
+Fishing Tips	نصائح صيد السمك
+Lures	الطُّعوم
+HUNTING	الصيد
+Studying Animals	دراسة الحيوانات
+Tracking Animals	تتبّع الحيوانات
+Selling Hunted Animals	بيع الطرائد
+Kill Quality	جودة الصيد
+Continue Jason and Lucia's story to learn more.	تابع قصة جيسون ولوسيا لتعرف المزيد.
+Hardened	متمرّس
+Stolen Vehicles	المركبات المسروقة
+Breaking Into Cars	اقتحام السيارات
+Hotwiring	التشغيل بتوصيل الأسلاك
+DRIVING TIPS	نصائح القيادة
+Radio & Vehicle Functions	الراديو ووظائف المركبة
+Shooting While Driving	إطلاق النار أثناء القيادة
+Ducking in Vehicles	الانحناء داخل المركبات
+Sharp Turns	المنعطفات الحادة
+Exiting a Vehicle	النزول من المركبة
+Vehicle Melee Attacks	الهجمات القريبة من المركبة
+Taunting While Driving	الاستفزاز أثناء القيادة
+Pushing a Vehicle	دفع المركبة
+AIRCRAFT TIPS	نصائح الطيران
+Flying a Plane	قيادة الطائرة
+Landing a Plane	هبوط الطائرة
+Flying a Helicopter	قيادة المروحية
+View the HUD and current objective at any time by pressing	اضغط ↓ لعرض شاشة المعلومات والهدف الحالي في أي وقت.
+The HUD will display other important info, like health stamina focus and more.	تعرض شاشة المعلومات أيضًا معلومات مهمة أخرى، مثل الصحة والتحمّل والتركيز وغيرها.
+Tip: The HUD will show relevant information in the moment, like your money before making a purchase. You can adjust what appears on the HUD in the Settings menu.	نصيحة: تعرض شاشة المعلومات ما يلزمك في اللحظة المناسبة، كرصيدك قبل إتمام عملية شراء. ويمكنك تخصيص ما يظهر عليها من قائمة الإعدادات.
+Press to open the map, then press to set a destination	اضغط «لوحة اللمس» لفتح الخريطة، ثم اضغط ✕ لتحديد وجهة.
+You can also set a destination while using quick navigation by holding and pressing on an in-world marker.	يمكنك أيضًا تحديد وجهة عبر التنقّل السريع: اضغط مطوّلًا على ↓ ثم اضغط R3 على إحدى العلامات في العالم.
+Tip: You can only set one destination at a time, but can add multiple markers to the map to help remember useful locations.	نصيحة: لا يمكنك تحديد أكثر من وجهة واحدة في كل مرة، لكن يمكنك إضافة عدة علامات على الخريطة لتتذكّر الأماكن المفيدة.
+Press to open the map, then press to view the index.	اضغط «لوحة اللمس» لفتح الخريطة، ثم اضغط → لعرض الفهرس.
+The index shows all the tasks and locations you've discovered. Explore the different sections and hover over a task or location to learn more about it.	يعرض الفهرس كل المهام والمواقع التي اكتشفتها. تصفّح أقسامه المختلفة ومرّر المؤشر فوق أي مهمة أو موقع لتعرف المزيد عنه.
+Check the map regularly for new opportunities. Anything new will be marked on the index	تفقّد الخريطة باستمرار بحثًا عن فرص جديدة، فكل جديد يُميَّز بعلامة في الفهرس.
+Tip: Hold to view tasks or locations nearby on the HUD.	نصيحة: اضغط مطوّلًا على ↓ لعرض المهام أو المواقع القريبة على شاشة المعلومات.
+Press to use your phone.	اضغط ↑ لاستخدام هاتفك.
+Keep track of any important notifications or calls you may have missed by checking your Reminders	تفقّد التذكيرات لتتابع أي إشعارات مهمة أو مكالمات فاتتك.
+Stay in touch with people via the Contacts app and on WhatUp.	ابقَ على تواصل مع الناس عبر تطبيق جهات الاتصال وعلى WhatUp.
+Keep an eye on the News app and Snapmatic for the latest around Leonida.	تابع تطبيق الأخبار وSnapmatic لتعرف آخر المستجدات في ليونيدا.
+Tip: Each app offers specific features worth checking out, and more will unlock as you progress.	نصيحة: لكل تطبيق مزايا خاصة تستحق الاكتشاف، وستُفتح مزايا أخرى كلما تقدّمت.
+Pay attention to your surroundings and look out for anything unusual. Investigating strange noises, confrontations, and accidents may lead to new opportunities.	انتبه لما يدور حولك وترقّب أي شيء غير مألوف، فالتحقّق من الأصوات الغريبة والمشاجرات والحوادث قد يقودك إلى فرص جديدة.
+To interact with anyone, hold while looking at them. While in a vehicle, hold to interact with people.	للتفاعل مع أي شخص، اضغط مطوّلًا على L2 وأنت تنظر إليه. وإن كنت في مركبة، فاضغط مطوّلًا على ↑ للتفاعل مع الناس.
+You can also focus to slow time, highlight nearby items, and to pick up on the direction of unusual noises.	يمكنك أيضًا استخدام التركيز بالضغط على L3 وR3 معًا لإبطاء الوقت وإبراز الأغراض القريبة وتحديد اتجاه الأصوات الغريبة.
+Tip: Hold and press to more closely inspect your surroundings.	نصيحة: اضغط مطوّلًا على L2 ثم اضغط R3 لتفحص ما حولك عن قرب.
+Your health bar is shown in the top left of the HUD. You'll lose health if you take damage, but your health bar will partially recover over time.	يظهر شريط الصحة أعلى يسار شاشة المعلومات. تفقد من صحتك عندما تتعرّض للأذى، لكن الشريط يتعافى جزئيًا مع مرور الوقت.
+Recover it fully by taking Zombix, consuming certain food and drinks, and sleeping at your safehouse Zombix is available to buy at local grocery stores but can also be found around Leonida.	استعد صحتك كاملةً بتناول Zombix أو أطعمة ومشروبات معيّنة، أو بالنوم في مخبئك. يُباع Zombix في متاجر البقالة المحلية، ويمكنك أيضًا العثور عليه في أنحاء ليونيدا.
+Tip: Keep some extra Zombix in your loadout in case you ever need it.	نصيحة: احتفظ بكمية إضافية من Zombix في عتادك تحسّبًا لأي طارئ.
+Consumables like food and drinks can restore and temporarily extend your health bar	يمكن للمستهلكات كالأطعمة والمشروبات أن تستعيد صحتك وتمدّ شريطها مؤقتًا.
+When buffed, your health capacity will increase and regenerate fully until you get wasted or start a new session.	عند التعزيز، تزداد سعة صحتك وتتجدّد بالكامل حتى تموت أو تبدأ جلسة جديدة.
+Tip: Take adrenaline to significantly overpower all of your stats for a short time, filling your health and reducing damage taken.	نصيحة: تناول الأدرينالين لتعزّز كل قدراتك بشكل كبير لفترة قصيرة، فتمتلئ صحتك ويقلّ الضرر الذي تتلقاه.
+Strength workouts can permanently extend your health bar while building muscle.	تمارين القوة تمدّ شريط صحتك بشكل دائم وتبني عضلاتك في الوقت نفسه.
+The best place to do strength exercises is in a gym via bench presses, chest flys, deadlifts, and more.	أفضل مكان لتمارين القوة هو الصالة الرياضية، حيث يمكنك أداء تمارين ضغط البنش وفتح الصدر والرفعة الميتة وغيرها.
+Use the Fitness app to track your workouts, body shape, and overall progression. If you miss your workout window enough times, you'll risk going down a level.	استخدم تطبيق اللياقة لمتابعة تمارينك وشكل جسمك وتقدّمك العام. وإن فوّتَّ موعد تمرينك مرات كثيرة، فقد ينخفض مستواك.
+Tip: Make sure you're well-rested before a workout. If you're tired, it will impact your stamina recovery.	نصيحة: احرص على أن تكون مرتاحًا قبل التمرين، فالتعب يؤثّر في استعادة تحمّلك.
+Body armor is sold at Ammu-Nations While equipped, your health is protected from gunshots or explosive damage until it fully breaks.	يُباع الدرع الواقي في متاجر Ammu-Nation. وعند ارتدائه، يحمي صحتك من الطلقات النارية وأضرار الانفجارات حتى يتحطّم تمامًا.
+To manage body armor on the move, hold and press to access it. Select the armor and press to equip or unequip it.	لإدارة الدرع الواقي أثناء الحركة، اضغط مطوّلًا على L1 ثم اضغط R1 للوصول إليه. اختر الدرع واضغط ✕ لارتدائه أو نزعه.
+Tip: You can store extra body armor in your trunk when purchasing it at Ammu-Nations.	نصيحة: عند شراء الدرع الواقي من Ammu-Nation، يمكنك تخزين دروع إضافية في صندوق سيارتك.
+Your stamina bar is shown in the top left of the HUD. Stamina drains when you sprint or exert yourself. It will recover fully when you take a break.	يظهر شريط التحمّل أعلى يسار شاشة المعلومات. ينفد التحمّل عندما تعدو أو تُجهد نفسك، ويتعافى بالكامل عندما تستريح.
+Recover stamina faster or temporarily extend it by consuming certain food and drinks, like protein bars and sodas. Sleeping at your safehouse will also buff your stamina capacity.	استعد تحمّلك أسرع أو مدّه مؤقتًا بتناول أطعمة ومشروبات معيّنة، كألواح البروتين والمشروبات الغازية. كما أن النوم في مخبئك يعزّز سعة تحمّلك.
+Tip: Manage your stamina. If it's fully drained, you'll be too tired to perform some actions for a short time.	نصيحة: أحسِن إدارة تحمّلك، فإن نفد تمامًا ستكون أتعب من أن تؤدي بعض الحركات لفترة قصيرة.
+Consumables like food and drinks can restore and temporarily extend your stamina bar	يمكن للمستهلكات كالأطعمة والمشروبات أن تستعيد تحمّلك وتمدّ شريطه مؤقتًا.
+When buffed, your stamina capacity will increase until you get wasted or start a new session.	عند التعزيز، تزداد سعة تحمّلك حتى تموت أو تبدأ جلسة جديدة.
+Tip: Take adrenaline to significantly overpower your stats, filling your stamina and reducing the rate it drains.	نصيحة: تناول الأدرينالين لتعزّز قدراتك بشكل كبير، فيمتلئ تحمّلك ويبطؤ نفاده.
+Cardio workouts can permanently extend your stamina bar and burn calories to help with weight loss.	تمارين القلب تمدّ شريط تحمّلك بشكل دائم، وتحرق السعرات لتساعدك على إنقاص الوزن.
+The best place to do cardio exercises is in a gym via running, cycling, and using the punching bag.	أفضل مكان لتمارين القلب هو الصالة الرياضية، حيث يمكنك الجري وركوب الدراجة والتدرّب على كيس الملاكمة.
+Your focus bar drains when you use combat focus. It will recover fully over time.	ينفد شريط التركيز عندما تستخدم تركيز القتال، ثم يتعافى بالكامل مع مرور الوقت.
+Recover focus faster or extend it by consuming certain drinks, like coffee or tea.	استعد تركيزك أسرع أو مدّه بتناول مشروبات معيّنة، كالقهوة أو الشاي.
+Tip: Using focus out of combat, like when searching your surroundings, won't drain your focus bar.	نصيحة: استخدام التركيز خارج القتال، كأن تفتّش ما حولك، لا يستنزف شريط التركيز.
+Consumables like food and drinks can restore and temporarily extend your focus bar	يمكن للمستهلكات كالأطعمة والمشروبات أن تستعيد تركيزك وتمدّ شريطه مؤقتًا.
+When buffed, your focus bar will remain extended until you get wasted or start a new session.	عند التعزيز، يبقى شريط تركيزك ممدودًا حتى تموت أو تبدأ جلسة جديدة.
+Tip: Take adrenaline to significantly overpower your stats, filling your focus and reducing the rate it drains.	نصيحة: تناول الأدرينالين لتعزّز قدراتك بشكل كبير، فيمتلئ تركيزك ويبطؤ نفاده.
+Permanently extend your focus bar with activities that require concentration or mindfulness. These include:	مدّ شريط تركيزك بشكل دائم بممارسة أنشطة تتطلّب الانتباه أو الصفاء الذهني، ومنها:
+Shooting ranges	ميادين الرماية
+Golf putting	التسديد القصير في الغولف
+Catching fish	صيد السمك
+Tip: Depending on your current criminal profile, incapacitations or headshots against enemies can increase your focus.	نصيحة: بحسب ملفك الإجرامي الحالي، قد يزيد تركيزك عند شلّ حركة الأعداء أو إصابتهم في الرأس.
+Jason or Lucia's body shape will change depending on their fitness levels and calorie intake.	يتغيّر شكل جسم جيسون أو لوسيا تبعًا لمستوى لياقته والسعرات التي يتناولها.
+Cardio and a balanced diet will lead to a leaner physique, while strength exercises will lead to an increase in muscle mass.	تمارين القلب والنظام الغذائي المتوازن يمنحانك جسمًا أنحف، أما تمارين القوة فتزيد كتلتك العضلية.
+Consuming a surplus of calories without working out will increase weight and reduce definition.	الإفراط في السعرات من دون تمرين يزيد الوزن ويُفقد العضلات وضوحها.
+Tip: Check the Fitness app to keep track of your calorie intake and body shape.	نصيحة: تفقّد تطبيق اللياقة لمتابعة السعرات التي تتناولها وشكل جسمك.
+Sleep at your safehouse to move time forward.	نَم في مخبئك لتقديم الوقت.
+Sleeping also restores your health and focus, and temporarily buffs your stamina.	كما أن النوم يستعيد صحتك وتركيزك، ويعزّز تحمّلك مؤقتًا.
+Tip: Make sure to get some sleep before and after a workout. It will help with stamina performance and general recovery.	نصيحة: احرص على النوم قبل التمرين وبعده، فذلك يحسّن أداء تحمّلك وتعافيك عمومًا.
+Use the shower or sink at your safehouse to restore and temporarily buff your focus.	استخدم الدُّش أو المغسلة في مخبئك لاستعادة تركيزك وتعزيزه مؤقتًا.
+You can also freshen up in restrooms or stores around Leonida.	يمكنك أيضًا أن تنتعش في دورات المياه أو المتاجر في أنحاء ليونيدا.
+Tip: Having bloodstains on you may raise suspicion from the cops. You can shower to clean yourself up.	نصيحة: بقع الدم عليك قد تثير شكوك الشرطة، فاستحمّ لتنظّف نفسك.
+While unarmed or equipped with a melee weapon, press to attack, or hold for a heavy attack.	عندما تكون أعزل أو تحمل سلاحًا للقتال القريب، اضغط □ للهجوم، أو اضغط مطوّلًا على □ لتنفيذ هجوم قوي.
+Hold to grapple your opponent. While grappling, press to perform a follow-up attack. Hold to put your opponent in a vulnerable position.	اضغط مطوّلًا على R2 للإمساك بخصمك. وأثناء الإمساك به، اضغط □ لتوجيه ضربة متابعة، أو اضغط مطوّلًا على □ لوضع خصمك في موقف ضعيف.
+Tip: Melee attacks drain your stamina bar If it's completely drained, your attacks will be less effective until you recover.	نصيحة: تستنزف هجمات القتال القريب شريط التحمّل. وإذا نفد بالكامل، تضعف فعالية هجماتك حتى تستعيد قواك.
+Hold to block melee attacks.	اضغط مطوّلًا على ✕ لصدّ هجمات القتال القريب.
+Press before an incoming attack to counter, then follow up with to attack during an opening.	اضغط ✕ قبل وصول الضربة لتنفيذ هجوم مضاد، ثم تابع بالضغط على □ لمهاجمة خصمك حين تسنح الفرصة.
+Tip: Countering requires precise timing. Watch your opponent's movements closely.	نصيحة: يتطلب الهجوم المضاد توقيتًا دقيقًا، فراقب حركات خصمك عن كثب.
+Press while aiming to swap to another weapon without opening your loadout.	اضغط △ أثناء التصويب للتبديل إلى سلاح آخر دون فتح العتاد.
+Tip: If you run out of ammo, swapping weapons can be faster than reloading.	نصيحة: إذا نفدت ذخيرتك، فقد يكون تبديل السلاح أسرع من إعادة التعبئة.
+While aiming a firearm, press to zoom in for greater accuracy.	أثناء التصويب بسلاح ناري، اضغط R3 للتقريب وزيادة الدقة.
+Sustained fire may reduce your accuracy, so firing in shorter bursts can help keep your shots on target.	قد يقلّل إطلاق النار المتواصل من دقتك، لذا فإن الإطلاق على دفعات قصيرة يساعد على إبقاء طلقاتك في الهدف.
+Tip: You can shoot from the hip without aiming, and sacrifice accuracy for mobility.	نصيحة: يمكنك إطلاق النار من الورك دون تصويب، فتضحّي بالدقة مقابل حرية الحركة.
+While aiming a firearm, press to swap your view from one shoulder to the other.	أثناء التصويب بسلاح ناري، اضغط ← لنقل زاوية الرؤية من كتف إلى الآخر.
+Tip: Swapping shoulders can give you a better angle for easier aiming in some situations.	نصيحة: قد يمنحك تبديل الكتف زاوية أفضل تسهّل التصويب في بعض المواقف.
+Hold to aim a grenade and other explosives.	اضغط مطوّلًا على L2 لتصويب القنبلة اليدوية وغيرها من المتفجّرات.
+Press to throw a grenade, or hold to pull the pin and prime it before throwing.	اضغط R2 لرمي القنبلة، أو اضغط مطوّلًا على R2 لسحب الصاعق وتجهيزها قبل الرمي.
+Tip: While aiming a firearm, you can hold to quickly throw your last equipped explosive.	نصيحة: أثناء التصويب بسلاح ناري، يمكنك الضغط مطوّلًا على R1 لرمي آخر متفجّرة جهّزتها بسرعة.
+Press to crouch. While crouched, you'll be harder to detect and moving slowly will reduce the amount of noise you make.	اضغط ○ للانحناء. وأثناء الانحناء يصعب اكتشافك، كما أن التحرك ببطء يقلّل الضجيج الذي تُحدثه.
+Hold when you sneak up behind an enemy to grab them, then repeatedly press to perform a stealth takedown.	اضغط مطوّلًا على R2 عندما تتسلّل خلف عدو للإمساك به، ثم اضغط □ بشكل متكرر لإسقاطه خفيةً.
+Tip: If you notice an enemy is starting to detect your location, find cover quick and get out of their line of sight.	نصيحة: إذا لاحظت أن أحد الأعداء بدأ يكتشف موقعك، فاحتمِ بسرعة وابتعد عن مجال رؤيته.
+While hidden, misdirect enemies to prevent detection. You can pick up objects like glass bottles, then press or hold to throw them and draw enemies away from you.	أثناء الاختباء، ضلّل الأعداء لتتجنّب اكتشافك. يمكنك التقاط أغراض مثل الزجاجات، ثم الضغط أو الضغط مطوّلًا على R2 لرميها وإبعاد الأعداء عنك.
+Hold while looking at an enemy and whistle to lure them towards you. This can help you isolate individual enemies, making them easier to take out.	اضغط مطوّلًا على L2 وأنت تنظر إلى عدو، ثم صفّر لاستدراجه نحوك. يساعدك ذلك على عزل الأعداء واحدًا تلو الآخر، فيسهل التخلّص منهم.
+Tip: Focus to keep a close eye on enemies nearby and check your surroundings for any objects to draw them away.	نصيحة: استخدم التركيز L3 R3 لمراقبة الأعداء القريبين عن كثب، وتفقّد محيطك بحثًا عن أغراض تُبعدهم بها.
+Taking cover makes you harder to hit. Press to find cover and duck behind the nearest obstacle.	الاحتماء يصعّب إصابتك. اضغط R1 للبحث عن غطاء والانحناء خلف أقرب عائق.
+While in cover, use to look around. Peer around a corner then press to move around it without breaking cover.	أثناء الاحتماء، استخدم «العصا اليسرى» للنظر حولك. أطِلّ من خلف الزاوية ثم اضغط ✕ للالتفاف حولها دون مغادرة الغطاء.
+Press again to leave cover.	اضغط R1 مجددًا لمغادرة الغطاء.
+Tip: You can press while behind cover to fire your gun, then quickly duck back.	نصيحة: يمكنك الضغط على R2 وأنت خلف الغطاء لإطلاق النار، ثم العودة للاحتماء بسرعة.
+Press immediately after climbing an obstacle to jump again. Chain your jumps together to keep momentum.	اضغط ✕ فور تسلّق عائق للقفز مجددًا. اربط قفزاتك ببعضها لتحافظ على اندفاعك.
+Tip: Chaining jumps allows faster traversal, especially when you're being pursued.	نصيحة: تتيح لك القفزات المتتالية التنقّل بسرعة أكبر، خاصةً عندما تكون مطارَدًا.
+While running towards a vehicle, press at the right moment to slide over the hood.	أثناء الركض نحو مركبة، اضغط ✕ في اللحظة المناسبة للانزلاق فوق غطاء المحرّك.
+Tip: This can be useful while being pursued by the cops, and allows you to keep moving without losing momentum.	نصيحة: يفيدك ذلك عندما تطاردك الشرطة، إذ يتيح لك مواصلة الحركة دون أن تفقد اندفاعك.
+While in water, press or hold to swim faster. Hold to dive or to surface.	أثناء وجودك في الماء، اضغط أو اضغط مطوّلًا على L3 للسباحة بسرعة أكبر. اضغط مطوّلًا على R1 للغوص أو على ✕ للصعود إلى السطح.
+Tip: While underwater, hold to strafe in the water or swim backwards.	نصيحة: تحت الماء، اضغط مطوّلًا على L2 للتحرّك جانبيًا أو السباحة إلى الخلف.
+Approach a body of water and press to dive in, or hold to perform a trick.	اقترب من مسطّح مائي واضغط ✕ للقفز فيه، أو اضغط مطوّلًا على ✕ لأداء حركة استعراضية.
+When in the water, hold to dive deeper or to surface.	عندما تكون في الماء، اضغط مطوّلًا على R1 للغوص أعمق أو على ✕ للصعود إلى السطح.
+Use WAiNK to learn more about landmarks, sculptures, and curiosities you find. The app will notify you if something is nearby.	استخدم WAiNK لتعرف المزيد عن المعالم والمنحوتات والأشياء الغريبة التي تعثر عليها. وسينبّهك التطبيق إن كان هناك شيء منها بالقرب منك.
+Hold then hold to scan these locations with WAiNK.	اضغط مطوّلًا على ↑ ثم اضغط مطوّلًا على R1 لمسح هذه المواقع بتطبيق WAiNK.
+Tip: You can review information about WAiNK locations you've scanned in the Progress menu.	نصيحة: يمكنك مراجعة معلومات مواقع WAiNK التي مسحتها في قائمة التقدّم.
+Sports cards and other collectible trading cards can be found around Leonida and sold at a pawn shop	يمكنك العثور على البطاقات الرياضية وغيرها من البطاقات المجمَّعة في أنحاء ليونيدا، وبيعها في متجر رهونات.
+Collectible cards will be kept in a box in your safehouse until you sell them. You can track entire collections in the Progress menu.	تُحفظ البطاقات المجمَّعة في صندوق داخل مخبئك حتى تبيعها. ويمكنك متابعة المجموعات كاملةً في قائمة التقدّم.
+Tip: Collectible cards will range in value based on their rarity and color variant.	نصيحة: تتفاوت قيمة البطاقات المجمَّعة بحسب ندرتها ونسختها اللونية.
+Race tracks, off-roading courses, and illegal street races can be found across Leonida, offering opportunities to compete to earn rewards.	تنتشر في أنحاء ليونيدا حلبات السباق ومسارات الطرق الوعرة وسباقات الشوارع غير القانونية، وتتيح لك فرصًا للمنافسة وكسب المكافآت.
+To race, you will need a vehicle with a high enough race rating suitable for the course.	لتشارك في السباق، تحتاج إلى مركبة بتقييم سباق مرتفع بما يكفي ليناسب المسار.
+If you don't have a ride, race organizers have vehicles for rent, for a small fee.	إن لم تكن لديك مركبة، فلدى منظّمي السباقات مركبات للإيجار مقابل رسم زهيد.
+Tip: Different mods can improve or change your vehicle's race rating, like wheel kits, tires, and engine upgrades.	نصيحة: يمكن لتعديلات مختلفة، كأطقم العجلات والإطارات وترقيات المحرّك، أن تحسّن تقييم السباق لمركبتك أو تغيّره.
+Your vehicle will be allowed entry into an organized race only if it has a suitable race rating. Race ratings can be improved by upgrading your vehicle at a mod shop	لن يُسمح لمركبتك بدخول سباق منظَّم إلا إذا كان تقييم السباق لديها مناسبًا. ويمكنك تحسين تقييمات السباق بترقية مركبتك في ورشة تعديل.
+Asphalt rating	تقييم الأسفلت
+Off-road rating	تقييم الطرق الوعرة
+If the rating doesn't meet the requirements, you'll have to bring another vehicle or rent one for a fee.	إن لم يستوفِ التقييم الشروط، فعليك إحضار مركبة أخرى أو استئجار واحدة مقابل رسم.
+Tip: Get in a vehicle and hold to reveal a vehicle's stats, including its race ratings.	نصيحة: اركب مركبة واضغط مطوّلًا على ← لعرض مواصفاتها، ومنها تقييمات السباق.
+Look for a Top Fun van in spots around Leonida to enter drone time trials and win cash prizes.	ابحث عن شاحنة Top Fun في أماكن متفرقة من ليونيدا لتشارك في سباقات الطائرات المسيّرة ضد الوقت وتربح جوائز نقدية.
+Pilot a drone around a variety of courses as fast as possible without missing any checkpoints. While racing, hold to fly up and to fly down.	قُد طائرة مسيّرة عبر مسارات متنوعة بأقصى سرعة دون أن تفوّت أي نقطة تفتيش. وأثناء السباق، اضغط مطوّلًا على R2 للارتفاع وعلى L2 للهبوط.
+Tip: Hold and steer with to keep your momentum when flying the drone.	نصيحة: أبقِ «العصا اليسرى» مدفوعة ووجّه ب«العصا اليمنى» لتحافظ على اندفاعك أثناء قيادة الطائرة المسيّرة.
+Prove your marksmanship and earn rewards at Leonida's shooting ranges.	أثبت مهارتك في الرماية واكسب المكافآت في ميادين الرماية في ليونيدا.
+Visit Rodgers Ranch & Shooting Range near Port Gellhorn and test your aim by taking out stationary and mobile targets.	زُر Rodgers Ranch & Shooting Range قرب بورت غيلهورن، واختبر دقة تصويبك بإسقاط أهداف ثابتة ومتحركة.
+Visit Griffin Shooting Range in Balsero and complete its timed run-and-gun ranges. You can also test your weapons at their free fire range.	زُر Griffin Shooting Range في بالسيرو، وأكمل مسارات الركض والرماية الموقوتة فيه. ويمكنك أيضًا تجربة أسلحتك في ميدان الرماية الحرة لديهم.
+Tip: Use combat focus to line up your shots and improve your accuracy.	نصيحة: استخدم تركيز القتال L3 R3 لتضبط طلقاتك وتحسّن دقتك.
+Look for places to perform stunt jumps around Leonida. These include ramps, construction sites, and more. Track how many you've completed in the Progress menu.	ابحث في أنحاء ليونيدا عن أماكن لأداء القفزات الاستعراضية، كالمنحدرات ومواقع البناء وغيرها. وتابع عدد ما أكملته منها في قائمة التقدّم.
+While jumping, use to control your vehicle in the air. Use to change the speed of the cinematic camera, or press to exit it.	أثناء القفز، استخدم «العصا اليسرى» للتحكم بمركبتك في الهواء، و«العصا اليمنى» لتغيير سرعة الكاميرا السينمائية، أو اضغط R3 للخروج منها.
+Tip: Each stunt jump has a unique challenge to complete. View the challenge in the map after the jump is discovered.	نصيحة: لكل قفزة استعراضية تحدٍّ فريد عليك إتمامه. اعرض التحدّي على الخريطة بعد اكتشاف القفزة.
+Perform base jumps from towers, clifftops, and other high places. Any you've discovered or completed can be viewed in the Progress menu.	نفّذ قفزات مظلية من الأبراج وقمم المنحدرات وغيرها من الأماكن المرتفعة. ويمكنك عرض ما اكتشفته أو أكملته منها في قائمة التقدّم.
+Press to deploy your parachute at the right moment.	اضغط ✕ لفتح مظلتك في اللحظة المناسبة.
+Press or to make sharp turns. Hold to descend faster or to slow down.	اضغط L2 أو R2 للانعطاف بحدّة. وادفع «العصا اليسرى» لتهبط أسرع، أو «العصا اليسرى» لتبطئ.
+Tip: You'll usually find a parachute at the site of a base jump.	نصيحة: ستجد عادةً مظلة في موقع القفز المظلي.
+Perform an under the bridge stunt by flying an aircraft safely under a bridge.	نفّذ استعراض «تحت الجسر» بالطيران بطائرة تحت جسر بأمان.
+Perform a knife flight by rolling an airplane 90 degrees to slip through a tight gap between tall buildings in Vice City.	نفّذ «طيران السكين» بإمالة طائرة 90 درجة لتعبر فجوة ضيقة بين المباني الشاهقة في فايس سيتي.
+You can review the stunts you've discovered in the Progress menu.	يمكنك مراجعة الاستعراضات التي اكتشفتها في قائمة التقدّم.
+Tip: Small, agile aircraft are best suited for aerial stunts. Maneuverability is more useful than speed.	نصيحة: الطائرات الصغيرة الرشيقة هي الأنسب للاستعراضات الجوية، فالقدرة على المناورة أنفع من السرعة.
+Work out at a gym to improve your stats and change your body shape.	تمرّن في صالة رياضية لتحسين إحصاءاتك وتغيير شكل جسمك.
+To use a gym, buy a membership at the front desk. Leonida's gyms range from basic to high-end, with different facilities and equipment.	لاستخدام صالة رياضية، اشترِ عضوية من مكتب الاستقبال. وتتنوّع صالات ليونيدا بين البسيطة والفاخرة، بمرافق ومعدّات مختلفة.
+Use the Fitness app to track your workouts, calorie intake, and overall progress.	استخدم تطبيق Fitness لمتابعة تمارينك والسعرات التي تتناولها وتقدّمك العام.
+Tip: You can also find workout equipment like weight benches around Leonida.	نصيحة: يمكنك أيضًا العثور على معدّات تمرين، كمقاعد الأثقال، في أنحاء ليونيدا.
+Leonida has many popular nightlife spots from local dive bars to high-end nightclubs	تزخر ليونيدا بأماكن الحياة الليلية الرائجة، من الحانات الشعبية المحلية إلى النوادي الليلية الفاخرة.
+These venues offer music and dancing. Some will also have a jukebox, pool tables arcade games, and offer private services.	تقدّم هذه الأماكن الموسيقى والرقص، وفي بعضها أيضًا صندوق موسيقى وطاولات بلياردو وألعاب أركيد، وتقدّم خدمات خاصة.
+Check the Activities section of the map index for clubs you've discovered.	راجع قسم «الأنشطة» في فهرس الخريطة «لوحة اللمس» لترى النوادي التي اكتشفتها.
+Tip: View regular bars and restaurants in the Food & Drink section of the map index.	نصيحة: اعرض الحانات والمطاعم العادية في قسم «الطعام والشراب» من فهرس الخريطة.
+Play pool at various venues around Leonida like the Rusty Anchor You can practice solo or take on an opponent to win some cash.	العب البلياردو في أماكن متعددة في أنحاء ليونيدا مثل Rusty Anchor. يمكنك التدرّب منفردًا أو مواجهة خصم لتربح بعض المال.
+If a venue has a pool table, it will appear on the details card when selecting it on the map.	إن كان في المكان طاولة بلياردو، فستظهر في بطاقة تفاصيله عند تحديده على الخريطة.
+Start a game by picking up a cue or take on an opponent by interacting with them.	ابدأ مباراة بالتقاط عصا البلياردو L1، أو واجه خصمًا بالتفاعل معه.
+Tip: Jason and Lucia can also play pool together.	نصيحة: يمكن لجيسون ولوسيا أيضًا لعب البلياردو معًا.
+There are basketball hoops all around Leonida. Find a ball nearby, then hold and release to shoot. Increase your accuracy by releasing at the right point of your shot.	تنتشر سلال كرة السلة في كل أنحاء ليونيدا. ابحث عن كرة قريبة، ثم اضغط مطوّلًا على R2 وأفلته لتسدّد. وزِد دقتك بإفلات R2 في اللحظة المناسبة من التسديدة.
+To aim your shot, hold then hold and release when the two reticle rings overlap.	لتصويب تسديدتك، اضغط مطوّلًا على L2، ثم اضغط مطوّلًا على R2 وأفلته عندما تتطابق حلقتا التصويب.
+Shoot while running towards the hoop to do a layup.	سدّد وأنت تركض نحو السلة لتنفّذ تسديدة سلّمية.
+Tip: If you lose sight of the ball, focus to highlight it.	نصيحة: إن غابت الكرة عن نظرك، استخدم التركيز L3 R3 لإبرازها.
+Play either 9 or 18 holes of mini golf at two locations in Leonida.	العب 9 أو 18 حفرة من الغولف المصغّر في موقعين في ليونيدا.
+Frontier Adventure Golf is a Wild West-themed course in Leonard County.	Frontier Adventure Golf ملعب مستوحى من الغرب الأمريكي القديم في مقاطعة ليونارد.
+King Gator Adventure Golf is a swamp-themed course in Kelly County.	King Gator Adventure Golf ملعب مستوحى من المستنقعات في مقاطعة كيلي.
+Play each hole in order, taking the fewest strokes possible to maximize your score.	العب الحفر بالترتيب، بأقل عدد ممكن من الضربات لتحقق أعلى نتيجة.
+Tip: You can play for free at the abandoned Dino Golf course in Frogswater.	نصيحة: يمكنك اللعب مجانًا في ملعب Dino Golf المهجور في فروغزووتر.
+Leonida is home to two traditional golf courses.	تضم ليونيدا ملعبَي غولف تقليديين.
+Mount Hailes Country Club has an 18-hole course in Leonard County.	يضم Mount Hailes Country Club ملعبًا من 18 حفرة في مقاطعة ليونارد.
+Leaf Links is an exclusive 9-hole course in Vice Beach.	Leaf Links ملعب حصري من 9 حفر في فايس بيتش.
+Find a club and head to the nearest tee. Play all holes in any order, taking the fewest strokes possible for the best result.	احصل على مضرب وتوجّه إلى أقرب نقطة انطلاق. العب كل الحفر بأي ترتيب، بأقل عدد ممكن من الضربات لتحقق أفضل نتيجة.
+Tip: These courses are private property. Be wary of on-site security as you play.	نصيحة: هذه الملاعب ملكية خاصة، فاحذر من حرّاس الأمن في المكان أثناء لعبك.
+Play console games at home and arcade games in bars and venues around Leonida.	العب ألعاب المنصّات في المنزل وألعاب الأركيد في الحانات والأماكن المنتشرة في أنحاء ليونيدا.
+Bang For Your Buck is an arcade game where you hunt animals to earn rewards.	Bang For Your Buck لعبة أركيد تصطاد فيها الحيوانات لتكسب المكافآت.
+Street Trash 3: DeZombifier is an extraction shooter, available on arcade machines and home consoles.	Street Trash 3: DeZombifier لعبة تصويب واستخلاص متوفرة على آلات الأركيد ومنصّات الألعاب المنزلية.
+Time Jackers: Rewind is a twin-stick sci-fi shooter, and Tenebrae Lux is an indie puzzle game. Both are available on home consoles.	Time Jackers: Rewind لعبة تصويب خيال علمي بعصاتَي تحكم، وTenebrae Lux لعبة ألغاز مستقلة، وكلتاهما متوفرة على منصّات الألعاب المنزلية.
+Tip: While playing, press to open the game's pause menu while playing to exit or restart.	نصيحة: أثناء اللعب، اضغط «لوحة اللمس» لفتح قائمة الإيقاف المؤقت في اللعبة للخروج منها أو إعادة البدء.
+Fish can be caught in Leonida's rivers, lakes, and oceans. When you discover the best spots for catching the biggest fish, they'll be marked on the map	يمكنك صيد السمك في أنهار ليونيدا وبحيراتها ومحيطاتها. وعندما تكتشف أفضل الأماكن لصيد أكبر الأسماك، ستُعلَّم على الخريطة.
+The best times to catch large fish are sunrise and sunset. Bad weather will make fish harder to catch.	أفضل أوقات صيد الأسماك الكبيرة هي الشروق والغروب، أما الطقس السيئ فيجعل صيدها أصعب.
+While fishing, press to focus and see where the fish are, then aim your cast at that spot.	أثناء الصيد، اضغط L3 + R3 للتركيز ورؤية أماكن الأسماك، ثم صوّب رميتك نحو ذلك المكان.
+Hold in any direction to stop a hooked fish pulling out more line, but be careful not to snap it.	أمِل «العصا اليمنى» في أي اتجاه وأبقِها لتمنع السمكة العالقة من سحب المزيد من الخيط، لكن احذر أن ينقطع.
+Tip: Press to flick the lure. This will attract fish, but overuse will scare them away.	نصيحة: اضغط R2 لتحريك الطُّعم بخفة، فهذا يجذب الأسماك، لكن الإفراط فيه يُخيفها ويُبعدها.
+Lures come in various sizes for both freshwater and saltwater fish.	تأتي الطُّعوم بأحجام متنوعة لأسماك المياه العذبة والمالحة على حد سواء.
+Be sure to choose the right lure for the fish species you want to catch. You can buy fishing lures at certain Ammu-Nations	احرص على اختيار الطُّعم المناسب لنوع السمك الذي تريد صيده. ويمكنك شراء طُعوم الصيد من بعض متاجر Ammu-Nation.
+Tip: Catching a fish will also add its information and its recommended lure to the Progress menu.	نصيحة: عند صيد سمكة، تُضاف معلوماتها والطُّعم الموصى به لها إلى قائمة التقدّم.
+While looking through binoculars or a sniper rifle, hold to study an animal.	أثناء النظر عبر المنظار أو بندقية القنص، اضغط مطوّلًا على R1 لدراسة حيوان.
+Studying an animal tells you more about the species, including the best weapon to take it down clean.	تكشف لك دراسة الحيوان المزيد عن نوعه، ومن ذلك أفضل سلاح لإسقاطه بإصابة نظيفة.
+Tip: Check the Progress menu to review information about the animals you've studied.	نصيحة: راجع قائمة التقدّم لتطّلع على معلومات الحيوانات التي درستها.
+Hold to open your loadout.	اضغط مطولًا على L1 لفتح عتادك.
+You can carry two sidearms and two longarms in your loadout at one time. There is also room for explosives, a melee weapon, and equipment like binoculars and a flashlight.	يمكنك حمل سلاحين جانبيين وسلاحين طويلين في عتادك في آنٍ واحد، إلى جانب متّسع للمتفجّرات وسلاح للقتال القريب ومعدّات مثل المنظار والمصباح اليدوي.
+Tip: Manage your loadout and swap weapons at a weapon locker in an Ammu-Nation, or use your personal vehicle's trunk	نصيحة: نظّم عتادك وبدّل أسلحتك عند خزانة الأسلحة في متاجر Ammu-Nation، أو استخدم صندوق سيارتك الشخصية.
+Hold to open your loadout, then press to view your items.	اضغط مطولًا على L1 لفتح عتادك، ثم اضغط R1 لعرض أغراضك.
+The loadout will show anything you're carrying, including smokes, accessories, and gear.	يعرض العتاد كل ما تحمله، بما في ذلك السجائر والإكسسوارات والمعدّات.
+You can press to put on or take off accessories and to swap the wear style of certain items of clothing.	اضغط ✕ لارتداء الإكسسوارات أو خلعها، واضغط «أزرار الاتجاه» لتغيير طريقة ارتداء بعض قطع الملابس.
+Tip: Change your accessories to prevent the cops from recognizing your appearance	نصيحة: غيّر إكسسواراتك كي لا تتعرّف الشرطة على مظهرك.
+Use the trunk of your personal vehicle to store and transport items, swap weapons in your loadout, and change outfits.	استخدم صندوق سيارتك الشخصية لتخزين الأغراض ونقلها، وتبديل الأسلحة في عتادك، وتغيير أزيائك.
+You can use the trunk of an unowned vehicle to transport items, but not to manage your loadout or change your outfit.	يمكنك استخدام صندوق مركبة لا تملكها لنقل الأغراض، لكن لا يمكنك من خلاله تنظيم عتادك أو تغيير زيّك.
+Tip: Stash bags in your trunk may be lost if you don't escape the cops after hitting a location.	نصيحة: قد تخسر حقائب الخبيئة الموجودة في صندوق سيارتك إن لم تُفلت من الشرطة بعد السطو على أحد المواقع.
+When you collect valuables from a robbery, they'll go into your stash bag.	عندما تجمع المسروقات الثمينة في عملية سطو، توضع في حقيبة الخبيئة.
+Stow stash bags in the trunk of your vehicle before heading to a drop-off for easy transport.	ضع حقائب الخبيئة في صندوق سيارتك قبل التوجّه إلى نقطة التسليم لتسهيل نقلها.
+You can check the value and contents of a stash bag in your loadout	يمكنك الاطّلاع على قيمة حقيبة الخبيئة ومحتوياتها في عتادك L1.
+Tip: If you accidentally die or lose your bag in a less populated area, it may be recoverable. Check the map to see if it's still there.	نصيحة: إن متّ أو أضعت حقيبتك عن غير قصد في منطقة قليلة السكان، فقد تتمكّن من استعادتها. افتح الخريطة بـ«لوحة اللمس» لترى إن كانت لا تزال هناك.
+Owned weapons are purchased from Ammu-Nations around Leonida.	تُشترى الأسلحة المملوكة من متاجر Ammu-Nation المنتشرة في أنحاء ليونيدا.
+Buying a weapon will give it to both Jason and Lucia, and can be modified and equipped independently.	عند شراء سلاح يحصل عليه كلٌّ من جيسون ولوسيا، ويمكن لكلٍّ منهما تعديله وتجهيزه على حدة.
+If dropped or lost, they can be recovered from your trunk or a weapon locker	إن أسقطتها أو فقدتها، يمكنك استعادتها من صندوق سيارتك أو من خزانة الأسلحة.
+Tip: Buying more weapons will expand the range of products offered at Ammu-Nations.	نصيحة: كلما اشتريت المزيد من الأسلحة، اتّسعت تشكيلة المنتجات المعروضة في متاجر Ammu-Nation.
+Unowned weapons are dropped by enemies or found in the world ambiently. They cannot be owned or modified.	الأسلحة غير المملوكة يُسقطها الأعداء أو تعثر عليها متناثرة في أرجاء العالم. لا يمكن امتلاكها أو تعديلها.
+If lost, they can't be recovered. They will also be removed if you get wasted or busted.	إن فقدتها فلا يمكن استعادتها، وستخسرها كذلك إن متّ أو اعتُقلت.
+Tip: A limited amount of unowned weapons can be stowed in your trunk	نصيحة: يمكنك تخزين عدد محدود من الأسلحة غير المملوكة في صندوق سيارتك.
+Unique variants are bespoke weapons discovered while exploring, and can't be modified.	النسخ الفريدة أسلحة مصنوعة خصيصًا تعثر عليها أثناء الاستكشاف، ولا يمكن تعديلها.
+Once picked up, a unique variant is permanently unlocked for both characters.	بمجرد التقاط نسخة فريدة، تُفتح للشخصيتين بشكل دائم.
+Switch between customizable owned weapons and any unique variants you've found at a weapon locker	بدّل بين أسلحتك المملوكة القابلة للتخصيص وأي نسخ فريدة عثرت عليها، وذلك عند خزانة الأسلحة.
+Tip: Track which unique variants you've discovered using the Weapons section of the Progress menu.	نصيحة: تابع النسخ الفريدة التي اكتشفتها من قسم الأسلحة في قائمة التقدّم.
+Purchase new weapons, equipment, and mods at any Ammu-Nation	اشترِ أسلحة ومعدّات وتعديلات جديدة من أي متجر Ammu-Nation.
+Owners will notice if you buy up a lot of their stock. They'll eventually expand their range of products and some higher-end items will become available for purchase.	سيلاحظ أصحاب المتاجر إن اشتريت الكثير من بضاعتهم، فيوسّعون تشكيلة منتجاتهم مع الوقت وتصبح بعض السلع الأرقى متاحة للشراء.
+Tip: Larger stores will sell a wider range of weapons and offer exclusive cosmetic options.	نصيحة: تبيع المتاجر الأكبر تشكيلة أوسع من الأسلحة وتقدّم خيارات تجميلية حصرية.
+Most Ammu-Nations have a weapon locker.	تضمّ معظم متاجر Ammu-Nation خزانة للأسلحة.
+Use it to recover owned weapons, manage your loadout, or select weapon variants	استخدمها لاستعادة أسلحتك المملوكة أو تنظيم عتادك أو اختيار نسخ الأسلحة.
+Tip: You can also move weapons to your personal vehicle's trunk for easier access on the go.	نصيحة: يمكنك أيضًا نقل الأسلحة إلى صندوق سيارتك الشخصية لتصل إليها بسهولة أثناء تنقّلك.
+Ammu-Nations will offer weapon mods to improve its stats and performance.	تعرض متاجر Ammu-Nation تعديلات للأسلحة تحسّن مواصفاتها وأداءها.
+Attachments include custom grips magazines optics and more. Suppressors and tactical flashlights can be equipped and removed in your loadout. Other attachments can only be managed at an Ammu-Nation.	تشمل الملحقات المقابض المخصّصة والمخازن والمناظير وغيرها. يمكنك تركيب كواتم الصوت والمصابيح التكتيكية ونزعها من عتادك، أما بقية الملحقات فلا تُدار إلا في متاجر Ammu-Nation.
+Hold to check your weapon stats and attached mods anytime in your loadout.	اضغط مطولًا على L1 لتفقّد مواصفات سلاحك وتعديلاته المركّبة في أي وقت من عتادك.
+Tip: Hold with a weapon equipped to quickly compare stats with a found weapon on the ground.	نصيحة: اضغط مطولًا على L1 وأنت تحمل سلاحًا لمقارنة مواصفاته سريعًا بسلاح ملقى على الأرض.
+Ammu-Nations offer equipment for purchase, such as body armor, ammo packs, and explosives packs.	تعرض متاجر Ammu-Nation معدّات للبيع، مثل الدروع الواقية وحِزم الذخيرة وحِزم المتفجّرات.
+Ammo and explosives packs will be sent to your personal vehicle trunk on purchase. Taking them out of your trunk will refill your equipped weapon ammunition and explosives.	تُرسَل حِزم الذخيرة والمتفجّرات إلى صندوق سيارتك الشخصية عند شرائها، وإخراجها من الصندوق يعيد ملء ذخيرة أسلحتك ومتفجّراتك.
+Tip: Keep extra equipment in your trunk to restock your supplies on the go or ahead of a job.	نصيحة: احتفظ بمعدّات إضافية في صندوق سيارتك لتجديد مؤونتك أثناء تنقّلك أو قبل تنفيذ عملية.
+Use the wardrobe in your safehouse to change your clothes. It contains any clothing you've bought at stores.	استخدم خزانة الملابس في مخبئك لتغيير ملابسك، ففيها كل ما اشتريته من ملابس في المتاجر.
+While choosing your clothes, examine your appearance by using to spin around or to zoom in. While zoomed in, use to focus on different items of clothing.	أثناء اختيار ملابسك، تفحّص مظهرك باستخدام «العصا اليمنى» للدوران أو R2 للتقريب. وعند التقريب، استخدم «أزرار الاتجاه» للتركيز على قطع الملابس المختلفة.
+Tip: You can also change clothes in the changing room at some stores.	نصيحة: يمكنك أيضًا تغيير ملابسك في غرف القياس ببعض المتاجر.
+Use the wardrobe to create and save up to 10 custom outfits.	استخدم خزانة الملابس لإنشاء ما يصل إلى 10 أزياء مخصّصة وحفظها.
+You can also add up to five outfits to the trunk of your personal vehicle to change on the go.	يمكنك أيضًا وضع ما يصل إلى 5 أزياء في صندوق سيارتك الشخصية لتبدّل ملابسك أثناء تنقّلك.
+Changing your outfit is a useful way to prevent the cops from recognizing you	تغيير زيّك وسيلة مفيدة كي لا تتعرّف عليك الشرطة.
+Tip: If you're wanted by the cops but didn't bring a change of clothes, you can steal an outfit from a clothing store.	نصيحة: إن كانت الشرطة تطاردك ولم تحمل معك ملابس بديلة، يمكنك سرقة زيّ من متجر ملابس.
+Use the wardrobe to manage accessories, like masks, headwear, and eyewear. You can put on or take off accessories in your loadout.	استخدم خزانة الملابس لإدارة الإكسسوارات، مثل الأقنعة وأغطية الرأس والنظارات. ويمكنك ارتداء الإكسسوارات أو خلعها من عتادك.
+You can also add up to three of each type of accessory to the trunk of your personal vehicle to change on the go.	يمكنك أيضًا وضع ما يصل إلى 3 قطع من كل نوع من الإكسسوارات في صندوق سيارتك الشخصية لتبدّلها أثناء تنقّلك.
+Change your accessories to prevent the cops from recognizing you after a crime. Be sure to change all the accessories you're wearing	غيّر إكسسواراتك كي لا تتعرّف عليك الشرطة بعد ارتكاب جريمة، واحرص على تغيير جميع الإكسسوارات التي ترتديها.
+Tip: Save any found accessories in the wardrobe so you don't lose them when changing outfits.	نصيحة: احفظ أي إكسسوارات تعثر عليها في خزانة الملابس كي لا تفقدها عند تغيير أزيائك.
+Clothing stores will offer different options for Jason and Lucia. Try visiting a store as each of them to see what's on offer.	تقدّم متاجر الملابس خيارات مختلفة لجيسون ولوسيا. جرّب زيارة المتجر بكلٍّ منهما لترى المعروض.
+The different clothing stores you've discovered are categorized in the map index, ranging from thrift to formalwear.	تجد متاجر الملابس التي اكتشفتها مصنّفة في فهرس الخريطة، من متاجر الملابس المستعملة إلى الملابس الرسمية.
+Tip: Any new clothing you purchase will be added to Jason or Lucia's wardrobe	نصيحة: تُضاف أي ملابس جديدة تشتريها إلى خزانة ملابس جيسون أو لوسيا.
+Purchase headphones at any electronics store Access them by opening your loadout then pressing	اشترِ سمّاعات الرأس من أي متجر إلكترونيات، ثم استخدمها بفتح عتادك L1 والضغط على R1.
+Headphones allow you to listen to the radio on foot. Hold to select a station, and press to turn them on or off.	تتيح لك سمّاعات الرأس الاستماع إلى الراديو وأنت تمشي. اضغط مطولًا على ← لاختيار محطة، واضغط ✕ لتشغيلها أو إيقافها.
+Tip: Getting into a fight can knock off your headphones. Be sure to pick them up afterwards if you get in an altercation.	نصيحة: قد تسقط سمّاعاتك إن دخلت في عراك، فاحرص على التقاطها بعد أي شجار.
+All motorcycles, scooters, and bicycles come with a helmet. Access it by opening your loadout then press	تأتي جميع الدراجات النارية والسكوترات والدراجات الهوائية مع خوذة. استخدمها بفتح عتادك L1 ثم الضغط على R1.
+Tip: You can set your helmet to auto equip in the Gameplay tab of the Settings menu.	نصيحة: يمكنك ضبط ارتداء الخوذة تلقائيًا من تبويب أسلوب اللعب في قائمة الإعدادات.
+Jason and Lucia's behavior and actions are reflected in their criminal profiles. Keep track of them in the Jason & Lucia menu or check them quickly on the HUD by holding	ينعكس سلوك جيسون ولوسيا وتصرّفاتهما على ملفّيهما الإجراميين. تابعهما من قائمة «جيسون ولوسيا» عبر «لوحة اللمس»، أو اطّلع عليهما سريعًا على الشاشة بالضغط مطوّلًا على →
+Tip: Jason and Lucia's profiles will change over time, and their status may have a lasting impact.	تلميح: يتغيّر ملفّا جيسون ولوسيا مع مرور الوقت، وقد يكون لحالتهما أثر دائم.
+Jason and Lucia's criminal profiles are affected by their behavior. If they avoid violence and complete objectives cleanly, this will push their profiles toward professional	يتأثّر الملفّان الإجراميان لجيسون ولوسيا بسلوكهما. فإن تجنّبا العنف وأنجزا الأهداف بإتقان ونظافة، اتّجه ملفّاهما نحو «محترف».
+Using extreme violence can have the opposite effect, pushing their criminal profiles toward violent or even psycho	أما العنف المفرط فقد يأتي بنتيجة عكسية، فيدفع ملفّيهما الإجراميين نحو «عنيف» أو حتى «مختلّ».
+Tip: Jason and Lucia's profiles are separate, but their actions can influence each other when together.	تلميح: لكلٍّ من جيسون ولوسيا ملف مستقل، لكن تصرّفات كلٍّ منهما قد تؤثّر في الآخر حين يكونان معًا.
+A criminal with a professional profile commits crimes cleanly, avoiding casualties and unnecessary aggression, and doing only what's required to get the job done.	صاحب الملف الإجرامي «المحترف» يرتكب جرائمه بإتقان، فيتجنّب إيقاع الضحايا والعدوانية غير الضرورية، ولا يفعل إلا ما يلزم لإنجاز المهمة.
+Maintain a professional criminal profile by generally avoiding violence unless threatened, and going undetected while committing certain crimes. Making threats won't affect your profile.	حافظ على ملف إجرامي «محترف» بتجنّب العنف عمومًا ما لم تتعرّض للتهديد، وبالبقاء بعيدًا عن الأنظار أثناء ارتكاب بعض الجرائم. توجيه التهديدات لن يؤثّر في ملفك.
+Tip: If your criminal profile is professional, thoughtful actions and non-lethal incapacitations will increase your focus	تلميح: إن كان ملفك الإجرامي «محترفًا»، فإن التصرّفات المدروسة وشلّ الخصوم دون قتلهم يزيدان تركيزك.
+A criminal with a hardened profile uses force to achieve their goals and doesn't hesitate to kill enemies, even if it means being detected.	صاحب الملف الإجرامي «المتمرّس» يلجأ إلى القوة لبلوغ أهدافه، ولا يتردّد في قتل الأعداء حتى لو كشف ذلك أمره.
+To move your profile from hardened to professional, find ways to avoid violence and keep the destruction you cause to a minimum.	لتنقل ملفك من «متمرّس» إلى «محترف»، ابحث عن طرق لتجنّب العنف وقلّل ما تُحدثه من دمار إلى أدنى حد.
+Harming civilians or killing cops may turn your profile from hardened to violent.	إيذاء المدنيين أو قتل رجال الشرطة قد يحوّل ملفك من «متمرّس» إلى «عنيف».
+Tip: If your criminal profile is hardened, thoughtful actions and non-lethal incapacitations will increase your focus	تلميح: إن كان ملفك الإجرامي «متمرّسًا»، فإن التصرّفات المدروسة وشلّ الخصوم دون قتلهم يزيدان تركيزك.
+A criminal with a violent profile attacks cops and civilians indiscriminately, ignoring non-lethal options.	صاحب الملف الإجرامي «العنيف» يهاجم رجال الشرطة والمدنيين بلا تمييز، متجاهلًا الخيارات غير القاتلة.
+Killing cops and attacking fleeing civilians can contribute to a violent criminal profile, but acting in self-defense will not.	قتل رجال الشرطة ومهاجمة المدنيين الفارّين يدفعان ملفك نحو «عنيف»، أما الدفاع عن النفس فلا.
+Extreme violence may turn your profile from violent to psycho. To move it back toward hardened, avoid unnecessary violence and do only what's required to get the job done.	قد يحوّل العنف المفرط ملفك من «عنيف» إلى «مختلّ». ولتعيده نحو «متمرّس»، تجنّب العنف غير الضروري ولا تفعل إلا ما يلزم لإنجاز المهمة.
+Tip: If your criminal profile is violent, headshots will increase your focus	تلميح: إن كان ملفك الإجرامي «عنيفًا»، فإن الطلقات في الرأس تزيد تركيزك.
+A criminal with a psycho profile indulges in extreme violence.	صاحب الملف الإجرامي «المختلّ» ينغمس في العنف المفرط.
+Regularly murdering defenseless civilians, killing a lot of cops, and killing domestic and vulnerable animals will contribute to a psycho profile.	قتل المدنيين العُزّل باستمرار، وقتل أعداد كبيرة من رجال الشرطة، وقتل الحيوانات الأليفة والضعيفة، كلها تدفع ملفك نحو «مختلّ».
+A psycho criminal profile puts you at risk of becoming irredeemable. If you reach a breaking point you may want to reconsider your actions to avoid a permanent impact to your profile.	الملف الإجرامي «المختلّ» يعرّضك لخطر أن تصبح «ميؤوسًا منه». فإن بلغت نقطة الانهيار، فالأجدر أن تعيد النظر في تصرّفاتك لتتجنّب أثرًا دائمًا على ملفك.
+Move back toward professional by using non-lethal tactics, like shooting to incapacitate.	عُد نحو «محترف» باتّباع أساليب غير قاتلة، كإطلاق النار لشلّ الخصم لا لقتله.
+Tip: If your criminal profile is psycho, headshots will increase your focus but surrendering to the cops is no longer an option.	تلميح: إن كان ملفك الإجرامي «مختلًّا»، فإن الطلقات في الرأس تزيد تركيزك، لكن الاستسلام للشرطة لن يعود خيارًا متاحًا.
+When a criminal's behavior is excessively violent for long enough, they will become permanently irredeemable.	حين يظلّ سلوك المجرم عنيفًا بإفراط لمدة كافية، يصبح «ميؤوسًا منه» بشكل دائم.
+Tip: Being irredeemable will have a lasting impact on Jason and Lucia.	تلميح: سيكون لبلوغ حالة «ميؤوس منه» أثر دائم على جيسون ولوسيا.
+Jason and Lucia's relationship will change based on your choices, actions, and time spent together. Track it in the Jason & Lucia menu or by holding	تتغيّر علاقة جيسون ولوسيا بحسب خياراتك وتصرّفاتك والوقت الذي يقضيانه معًا. تابعها من قائمة «جيسون ولوسيا» عبر «لوحة اللمس»، أو بالضغط مطوّلًا على →
+Hot Together (4/4)	شغف مشتعل (4/4)
+Crazy in Love (3/4)	غارقان في الحب (3/4)
+Not So Hot (2/4)	فتور (2/4)
+Running on Empty (1/4)	على وشك الانطفاء (1/4)
+Build Jason and Lucia's relationship by spending time together, paying attention to each other, and showing affection.	قوِّ علاقة جيسون ولوسيا بقضاء الوقت معًا، والاهتمام أحدهما بالآخر، وإظهار المودّة.
+Small things can make a difference, like greeting your partner when you meet up, buying them a drink, or holding hands.	قد تصنع الأشياء الصغيرة فرقًا، كأن تحيّي شريكك عند اللقاء، أو تدعوه إلى مشروب، أو تمسك بيده.
+You can also improve your relationship by completing certain tasks, doing robberies, and enjoying sports and leisure activities as a couple.	يمكنك أيضًا تحسين علاقتكما بإنجاز مهام معيّنة، وتنفيذ السرقات، والاستمتاع بالرياضات وأنشطة الترفيه معًا كثنائي.
+Tip: To have the strongest relationship, both Jason and Lucia need to contribute. Hold and press to switch characters.	تلميح: لتبلغ العلاقة أقوى مستوياتها، يجب أن يُسهم فيها جيسون ولوسيا كلاهما. اضغط مطوّلًا على → ثم اضغط R1 للتبديل بين الشخصيتين.
+Jason and Lucia's relationship will suffer if you neglect or mistreat your partner.	ستتضرّر علاقة جيسون ولوسيا إن أهملت شريكك أو أسأت معاملته.
+Ignoring your partner's calls and messages, spending lots of time apart, or abandoning them while traveling together can all drive a wedge between you and hurt your relationship.	تجاهل مكالمات شريكك ورسائله، أو قضاء وقت طويل بعيدًا عنه، أو التخلّي عنه أثناء تنقّلكما معًا، كلها أمور قد تباعد بينكما وتضرّ بعلاقتكما.
+Tip: Even small acts of affection and consideration can add up over time to improve a relationship.	تلميح: حتى لفتات المودّة والاهتمام الصغيرة تتراكم مع الوقت لتحسّن العلاقة.
+Jason and Lucia can each carry up to $20,000 in pocket cash and it's accepted by most businesses for smaller purchases.	يمكن لكلٍّ من جيسون ولوسيا حمل ما يصل إلى $20,000 من النقود في الجيب، وتقبلها معظم المتاجر في المشتريات الصغيرة.
+Tip: You can lose all your pocket cash if you're wasted or busted, so it's a good idea to not carry too much.	نصيحة: قد تخسر كل النقود التي في جيبك عند الموت أو الاعتقال، لذا من الأفضل ألّا تحمل الكثير منها.
+Stores and businesses in Leonida take pocket cash for purchases up to $1,000.	تقبل المتاجر والشركات في ليونيدا النقود في الجيب للمشتريات حتى $1,000.
+For more expensive purchases you'll generally need to pay via BuckMe	أما المشتريات الأغلى ثمنًا فستحتاج عادةً إلى دفعها عبر BuckMe.
+Some services around Leonida are digital only, and will require a BuckMe account.	بعض الخدمات في أنحاء ليونيدا رقمية فقط، وتتطلّب حسابًا في BuckMe.
+Tip: If you're planning a larger purchase, make sure your BuckMe account has enough funds. You can deposit cash at any ATM	نصيحة: إن كنت تخطّط لعملية شراء كبيرة، فتأكّد من وجود رصيد كافٍ في حساب BuckMe. يمكنك إيداع النقود في أي صرّاف آلي.
+Robbing people on the street is a quick way to make some cash. Aim your weapon at them and press to demand their valuables.	سلب المارّة في الشارع طريقة سريعة لكسب بعض المال. صوّب سلاحك نحوهم واضغط △ لتطالبهم بما يحملونه من أشياء ثمينة.
+Tip: Wear a mask during a mugging, then take it off when you're out of sight so it's harder for cops to recognize you	نصيحة: ارتدِ قناعًا أثناء السلب، ثم انزعه حين تبتعد عن الأنظار ليصعب على الشرطة التعرّف عليك.
+Convenience stores, restaurants, and liquor stores will have cash in their registers.	تحتفظ متاجر البقالة والمطاعم ومتاجر المشروبات الكحولية بالنقود في صناديقها.
+Aim your weapon at the staff and press to threaten them and demand cash. Keep your gun on them so they don't pull anything.	صوّب سلاحك نحو الموظفين واضغط □ لتهديدهم ومطالبتهم بالنقود. أبقِ سلاحك مصوّبًا نحوهم كي لا يُقدموا على أي حركة.
+Check the Robberies section of the map index for locations to hit.	راجع قسم «السرقات» في فهرس الخريطة لمعرفة المواقع التي يمكنك استهدافها.
+Tip: Be on the lookout for CCTV and destroy any footage for a cleaner getaway.	نصيحة: انتبه لكاميرات المراقبة ودمّر أي تسجيلات لتهرب دون أن تترك أثرًا.
+Look out for illegal operations run by Leonida's criminals and gangs. They usually have a lot of valuables for the taking, but locations will be heavily guarded.	ابحث عن الأعمال غير القانونية التي يديرها مجرمو ليونيدا وعصاباتها. عادةً ما تجد فيها الكثير من الغنائم الثمينة، لكن مواقعها تخضع لحراسة مشدّدة.
+Plan your approach and come properly equipped. Focus to scope out a location and find opportunities to distract enemies or gain an advantage.	خطّط لأسلوب هجومك وتجهّز جيدًا. استخدم التركيز L3 R3 لاستطلاع الموقع والعثور على فرص لإلهاء الأعداء أو كسب الأفضلية.
+Check the Robberies section of the map index for a list of known operations.	راجع قسم «السرقات» في فهرس الخريطة للاطلاع على قائمة العمليات المعروفة.
+Tip: After you hit an illegal operation, the criminals will disperse for a while before returning.	نصيحة: بعد أن تُغير على أحد الأعمال غير القانونية، يتفرّق المجرمون لفترة قبل أن يعودوا.
+Hail a cab or order one from Paradise Taxi by calling them from the Contacts app	أوقف سيارة أجرة من الشارع، أو اطلب واحدة من Paradise Taxi بالاتصال بهم من تطبيق جهات الاتصال.
+You can also order a rideshare on the RydeMe app	يمكنك أيضًا طلب سيارة توصيل عبر تطبيق RydeMe.
+Cabs and rideshares will drive you to most locations in Leonida, as long as it's reachable by car. You can talk to the driver to speed up the journey or skip it altogether.	توصلك سيارات الأجرة وسيارات التوصيل إلى معظم الأماكن في ليونيدا، ما دام الوصول إليها ممكنًا بالسيارة. ويمكنك التحدث إلى السائق لتسريع الرحلة أو تخطّيها كليًا.
+Tip: Browse your phone during a journey by pressing	تلميح: تصفّح هاتفك أثناء الرحلة بالضغط على ↑.
+A personal vehicle is your legally registered ride. Jason and Lucia can each have a vehicle of their own.	المركبة الشخصية هي مركبتك المسجّلة باسمك قانونيًا. ويمكن لكلٍّ من جيسون ولوسيا امتلاك مركبة خاصة به.
+Personal vehicles can always be recovered if lost or destroyed.	يمكنك دائمًا استعادة مركباتك الشخصية إذا فقدتها أو دُمّرت.
+The trunk of a personal vehicle allows you to manage your loadout, change your outfit, and store and transport items like stash bags	يتيح لك صندوق السيارة في مركبتك الشخصية إدارة عتادك وتغيير زيّك وتخزين الأغراض ونقلها، مثل حقائب الخبيئة.
+Tip: The location of your personal vehicle is always marked on the map and can be found in the Personal section.	تلميح: يظهر موقع مركبتك الشخصية دائمًا على الخريطة، وتجده في قسم «شخصي».
+The last unowned vehicle you drove will be marked on the map	تظهر على الخريطة آخر مركبة غير مملوكة قدتها.
+Unowned vehicles can't be recovered if lost or destroyed. Items will be removed from the trunk if you get wasted or busted.	لا يمكن استعادة المركبات غير المملوكة إذا فقدتها أو دُمّرت، وستُزال الأغراض من صندوقها إذا مُتَّ أو اعتُقلت.
+You may come across standout vehicles as you explore Leonida. These vehicles have unique parts that can be lost if removed at a mod shop.	قد تصادف مركبات مميّزة أثناء استكشافك ليونيدا. تضمّ هذه المركبات قطعًا فريدة قد تخسرها إذا أزلتها في ورشة تعديل.
+Tip: When breaking into a trunk, hold to clear it out and to stash your own items.	تلميح: عند اقتحام صندوق سيارة، اضغط مطوّلًا على □ لإفراغه وتخزين أغراضك فيه.
+If your vehicle takes enough damage, it will be destroyed and undrivable.	إذا تعرّضت مركبتك لأضرار كافية، فستُدمَّر ولن تعود صالحة للقيادة.
+If this happens to your personal vehicle it can be recovered. Unowned vehicles can't be recovered and are permanently destroyed.	إذا حدث ذلك لمركبتك الشخصية فيمكنك استعادتها، أما المركبات غير المملوكة فلا يمكن استعادتها وتُدمَّر نهائيًا.
+You can call Joey from your Contacts to have your vehicle repaired or delivered.	يمكنك الاتصال بجوي من جهات الاتصال لإصلاح مركبتك أو إيصالها إليك.
+Tip: If your vehicle lands on its side or roof, approach it and hold to try and shove it back onto its wheels.	تلميح: إذا انقلبت مركبتك على جانبها أو سقفها، فاقترب منها واضغط مطوّلًا على □ لمحاولة دفعها لتعود على عجلاتها.
+If you're wasted or busted by the cops while using your personal vehicle, it may get impounded.	إذا مُتَّ أو اعتقلتك الشرطة أثناء استخدامك مركبتك الشخصية، فقد تُحجز.
+Check the Personal section of the map index to see where your vehicle is impounded. Any bags you had stashed in your trunk may be lost or locked in a police vehicle nearby.	راجع قسم «شخصي» في فهرس الخريطة لمعرفة مكان حجز مركبتك. وقد تضيع أي حقائب خبّأتها في صندوق السيارة، أو تُقفل داخل مركبة شرطة قريبة.
+Tip: You can try stealing your vehicle and stash bags back from the impound lot, but get out quick before the cops ID you.	تلميح: يمكنك محاولة استعادة مركبتك وحقائب الخبيئة بسرقتها من ساحة الحجز، لكن غادر بسرعة قبل أن تتعرّف عليك الشرطة.
+Hold to quickly open WAiNK then hold to scan a vehicle.	اضغط مطوّلًا على ↑ لفتح WAiNK بسرعة، ثم اضغط مطوّلًا على R1 لمسح المركبة.
+Scanning will show a vehicle's stats, condition, and what kind of security it has installed, including alarms and trackers	يكشف المسح مواصفات المركبة وحالتها ونوع أنظمة الحماية المثبّتة فيها، بما فيها أجهزة الإنذار وأجهزة التتبّع.
+You can also approach the hood of a vehicle you've been in and press to check the engine and view its details.	يمكنك أيضًا الاقتراب من غطاء محرّك مركبة سبق أن ركبتها والضغط على L1 لفحص المحرّك وعرض تفاصيله.
+Tip: View a vehicle's info while driving it by holding	تلميح: اعرض معلومات المركبة أثناء قيادتها بالضغط مطوّلًا على ←.
+Some vehicles are fitted with standard trackers	بعض المركبات مزوّدة بأجهزة تتبّع عادية.
+If a vehicle has a tracker, it can't be modified until it's registered as yours. Once available, you can take vehicles with these trackers to a Pay 'n' Spray to register as your own, or sell for cash.	إذا كانت المركبة مزوّدة بجهاز تتبّع، فلا يمكن تعديلها قبل تسجيلها باسمك. وعندما تتاح هذه الخدمة، يمكنك أخذ المركبات المزوّدة بهذه الأجهزة إلى Pay 'n' Spray لتسجيلها باسمك أو بيعها مقابل المال.
+Tip: Scan a vehicle with WAiNK to check if it has a tracker, or press while driving to check the vehicle stats on the HUD.	تلميح: امسح المركبة باستخدام WAiNK لمعرفة إن كانت مزوّدة بجهاز تتبّع، أو اضغط ↓ أثناء القيادة لعرض مواصفاتها على شاشة المعلومات.
+High-end vehicles are often fitted with advanced trackers that notify the cops if the vehicle is stolen.	غالبًا ما تُزوَّد المركبات الفاخرة بأجهزة تتبّع متقدّمة تُبلغ الشرطة إذا سُرقت المركبة.
+An advanced tracker will transmit the vehicle's location to the cops unless moving at high speed.	يرسل جهاز التتبّع المتقدّم موقع المركبة إلى الشرطة ما لم تكن تسير بسرعة عالية.
+If a vehicle has a tracker, it can't be modified until it's registered as yours. Once available, you can take it to a Pay 'n' Spray to register or sell it.	إذا كانت المركبة مزوّدة بجهاز تتبّع، فلا يمكن تعديلها قبل تسجيلها باسمك. وعندما تتاح هذه الخدمة، يمكنك أخذها إلى Pay 'n' Spray لتسجيلها أو بيعها.
+Your vehicle's engine can sustain damage from impacts and other hazards.	قد يتضرّر محرّك مركبتك من الاصطدامات والمخاطر الأخرى.
+Good condition	حالة جيدة
+Moderate damage	أضرار متوسطة
+Critical damage	أضرار جسيمة
+Engine destroyed	المحرّك مدمَّر
+To have your vehicle repaired, visit a Pay 'n' Spray or mod shop	لإصلاح مركبتك، توجّه إلى Pay 'n' Spray أو إلى ورشة تعديل.
+Tip: You can also get minor repairs at a gas station	تلميح: يمكنك أيضًا إجراء إصلاحات بسيطة في محطة الوقود.
+Keep an eye on your vehicle's fuel level as you drive. A warning will appear on the HUD if it gets too low.	راقب مستوى وقود مركبتك أثناء القيادة، إذ سيظهر تحذير على شاشة المعلومات إذا انخفض كثيرًا.
+Fuel high	الوقود مرتفع
+Fuel low	الوقود منخفض
+Fuel empty	نفد الوقود
+Tip: Fill up at a gas station If you're driving an electric vehicle, recharge at an electric charging station	تلميح: املأ الخزان في محطة الوقود. وإذا كنت تقود مركبة كهربائية، فاشحنها في محطة شحن كهربائي.
+Visit a mod shop to modify your vehicle. Mods can affect a vehicle's performance or its appearance.	زر ورشة تعديل لتعديل مركبتك. وقد تؤثّر التعديلات في أداء المركبة أو في مظهرها.
+While you're driving a vehicle, the mod shop that specializes in your vehicle type will be visible on the map, and will offer specialty parts and services.	أثناء قيادتك مركبة، تظهر على الخريطة ورشة التعديل المتخصّصة في نوع مركبتك، وتقدّم لك قطعًا وخدمات متخصّصة.
+They will also offer pro builds, installing a custom package of mods and cosmetics.	كما تقدّم «تجهيزات احترافية» تركّب لمركبتك حزمة مخصّصة من التعديلات والإضافات الشكلية.
+Tip: Explore mods from different shops to optimize your vehicle's stats.	تلميح: جرّب تعديلات من ورش مختلفة لتحصل على أفضل مواصفات لمركبتك.
+Press to check the door handle of a parked vehicle to see if it's locked. A quick but loud way to break in is to press to smash the window.	اضغط △ لتجربة مقبض باب مركبة متوقفة ومعرفة إن كانت مقفلة. وللدخول بطريقة سريعة لكنها صاخبة، اضغط □ لتحطيم النافذة.
+If the engine isn't running, you might need to hotwire it. Keyless vehicles can't be started without a key cloner.	إذا لم يكن المحرّك يعمل، فقد تحتاج إلى تشغيله بتوصيل الأسلاك. أما المركبات التي تعمل بلا مفتاح فلا يمكن تشغيلها دون جهاز استنساخ المفاتيح.
+Tip: Smashing the window is a fast way in, but it can also set off an alarm	تلميح: تحطيم النافذة طريقة سريعة للدخول، لكنه قد يُطلق جهاز الإنذار.
+If you break into a locked vehicle you'll need to hotwire it to start the engine.	إذا اقتحمت مركبة مقفلة، فستحتاج إلى توصيل أسلاكها لتشغيل المحرّك.
+To hotwire a vehicle, bring together and at the right spots to fill the semi-circles and start the engine.	لتشغيل المركبة بتوصيل الأسلاك، حرّك «العصا اليسرى» و«العصا اليمنى» معًا إلى الموضعين الصحيحين لملء نصفَي الدائرة وتشغيل المحرّك.
+Tip: Keyless vehicles can't be physically hotwired and you'll need the right tools to steal one.	تلميح: لا يمكن تشغيل المركبات التي تعمل بلا مفتاح بتوصيل الأسلاك يدويًا، وستحتاج إلى الأدوات المناسبة لسرقتها.
+While in a vehicle, hold to open the radio.	داخل المركبة، اضغط مطوّلًا على ← لفتح الراديو.
+Vehicles will have other functions you can control, like headlights, windows, and more. Hold and use to view the available options.	للمركبات وظائف أخرى يمكنك التحكم بها، مثل المصابيح الأمامية والنوافذ وغيرها. اضغط مطوّلًا على ← واستخدم «العصا اليمنى» لعرض الخيارات المتاحة.
+Tip: You can buy headphones at an electronics shop to listen to the radio on foot.	تلميح: يمكنك شراء سمّاعات رأس من متجر الإلكترونيات للاستماع إلى الراديو أثناء سيرك على قدميك.
+While driving, press to draw your sidearm and press to fire.	أثناء القيادة، اضغط L1 لإشهار مسدسك، ثم اضغط R1 لإطلاق النار.
+Tip: Some vehicles will have weapons installed. Hold to select a vehicle weapon.	تلميح: بعض المركبات مزوّدة بأسلحة. اضغط مطوّلًا على L1 لاختيار سلاح المركبة.
+When in a vehicle, hold to duck down and hide from the cops.	داخل المركبة، اضغط مطوّلًا على ○ لتنخفض وتختبئ من الشرطة.
+Tip: Even if you're on foot, find a parked vehicle and use this tactic to avoid detection.	تلميح: حتى لو كنت سيرًا على الأقدام، ابحث عن مركبة متوقفة واستخدم هذا الأسلوب لتتفادى اكتشافك.
+Hold while turning at speed to perform a handbrake turn and drift around sharp corners. This is handy for changing directions or making a U-turn in a hurry.	اضغط مطوّلًا على ✕ أثناء الانعطاف بسرعة لتنفيذ انعطاف بفرامل اليد والانزلاق حول المنعطفات الحادة. هذا مفيد لتغيير الاتجاه أو الالتفاف للخلف على عجل.
+Tip: You can also do this while driving watercraft when you need to make a tight turn.	تلميح: يمكنك فعل ذلك أيضًا أثناء قيادة المركبات المائية عندما تحتاج إلى انعطاف حاد.
+Hold while driving to fully stop your vehicle before getting out.	اضغط مطوّلًا على △ أثناء القيادة لإيقاف مركبتك تمامًا قبل النزول منها.
+Double tap to jump out of a parked or moving vehicle and leave the engine running. If you're moving fast enough, this will jam the accelerator and send the vehicle speeding forward.	اضغط △ مرتين بسرعة للقفز من مركبة متوقفة أو متحركة مع إبقاء محرّكها يعمل. وإذا كنت تسير بسرعة كافية، فستعلق دوّاسة الوقود وتندفع المركبة مسرعة إلى الأمام.
+Tip: Double tap to leave the engine running on a boat and it will continue on its course, allowing you to move around the vessel freely.	تلميح: اضغط △ مرتين بسرعة لإبقاء محرّك القارب يعمل، فيواصل مساره وتتنقّل على متنه بحرية.
+While in a vehicle, press to hit someone with your door.	داخل المركبة، اضغط □ لضرب أحدهم بالباب.
+Tip: If you're riding a bike or a scooter, press to kick anything next to you.	تلميح: إذا كنت تركب دراجة أو سكوترًا، فاضغط □ لركل أي شيء بجانبك.
+Press while in a vehicle to give the middle finger.	اضغط R1 داخل المركبة لرفع إصبعك الوسطى.
+Press to yell at nearby pedestrians or drivers.	اضغط R3 للصراخ على المارّة أو السائقين القريبين.
+Approach a vehicle from the front or the back and use to push it. Hold to shove it harder.	اقترب من المركبة من الأمام أو الخلف واستخدم «العصا اليسرى» لدفعها. واضغط مطوّلًا على □ لدفعها بقوة أكبر.
+This can be handy if your vehicle is out of fuel or otherwise immobilized.	يفيدك هذا إذا نفد وقود مركبتك أو تعطّلت عن الحركة لأي سبب آخر.
+While flying a plane, hold to accelerate and to slow down. Use to roll left or right, or to adjust the pitch of the aircraft.	أثناء قيادة الطائرة، اضغط مطوّلًا على R2 للتسارع وعلى L2 لإبطاء السرعة. واستخدم «العصا اليسرى» لإمالة الطائرة يسارًا أو يمينًا، أو لرفع مقدّمتها وخفضها.
+Hold or to adjust the yaw and make slight adjustments left and right.	اضغط مطوّلًا على □ أو ○ لتوجيه مقدّمة الطائرة أفقيًا وإجراء تعديلات طفيفة نحو اليسار أو اليمين.
+Hold to select a weapon if the aircraft is armed.	اضغط مطوّلًا على L1 لاختيار سلاح إذا كانت الطائرة مسلّحة.
+Tip: Getting in an aircraft automatically equips you with a parachute in case you need to make an emergency exit.	تلميح: عند ركوبك طائرة تُزوَّد تلقائيًا بمظلة، تحسّبًا لاضطرارك إلى القفز منها في حالة طارئة.
+To land safely, hold to reduce your speed and use to reduce your altitude steadily.	للهبوط بأمان، اضغط مطوّلًا على L2 لتخفيف سرعتك، واستخدم «العصا اليسرى» لخفض ارتفاعك تدريجيًا.
+Press to deploy any landing gear if needed. When close to the ground, keep the nose up until you touch down.	اضغط L3 لإنزال عجلات الهبوط عند الحاجة. وعند الاقتراب من الأرض، أبقِ مقدّمة الطائرة مرفوعة حتى تلامس الأرض.
+Tip: For an easier landing, choose your angle of approach early and avoid last-minute course corrections.	تلميح: لهبوط أسهل، حدّد زاوية اقترابك مبكرًا وتجنّب تصحيح مسارك في اللحظة الأخيرة.
+While flying a helicopter, hold to gain altitude or hold to descend.	أثناء قيادة المروحية، اضغط مطوّلًا على R2 للارتفاع أو على L2 للهبوط.
+Hold or to perform a turn left or right. When landing, choose a flat area clear of obstacles and descend gently.	اضغط مطوّلًا على □ أو ○ للاستدارة يسارًا أو يمينًا. وعند الهبوط، اختر منطقة مستوية خالية من العوائق واهبط برفق.
+Tip: Helicopters will hover in midair if no controls are used.	تلميح: تبقى المروحية معلّقة في الهواء إذا لم تستخدم أي أدوات تحكّم.
+A crime has been reported to the cops, and they're on their way to the scene.	أُبلغت الشرطة بوقوع جريمة، وهي في طريقها إلى المكان.
+Tip: If you've committed a crime, this is your best chance to escape without incident. Flee the scene fast and you may avoid the cops entirely.	نصيحة: إن كنت قد ارتكبت جريمة، فهذه أفضل فرصة لك للهروب دون متاعب. غادر المكان بسرعة وقد تتجنب الشرطة تمامًا.
+An incident has been reported, but the cops don't yet know your identity and you're reported as an unknown suspect. They will struggle to link you to the crime if you keep a low profile.	أُبلغ عن حادثة، لكن الشرطة لا تعرف هويتك بعد، وأنت مسجَّل كمشتبه به مجهول. سيصعب عليهم ربطك بالجريمة إن حافظت على هدوئك وتجنبت لفت الأنظار.
+Tip: Leave the scene without drawing attention and you may avoid a pursuit.	نصيحة: غادر المكان دون أن تلفت الانتباه، وقد تتجنب المطاردة.
+The cops are coming for you. They have visual on you and your identity is known.	الشرطة قادمة إليك. إنهم يرونك، وهويتك معروفة.
+The more serious your offenses, the higher your wanted level and the harder the cops will come after you.	كلما كانت جرائمك أخطر، ارتفع مستوى المطاردة واشتدّت ملاحقة الشرطة لك.
+Tip: You're more likely to get away if you focus on slowing the cops down rather than shooting to kill. Shooting out cop car tires will slow their pursuit, and helicopters may retreat if shot at.	نصيحة: فرصتك في الإفلات أكبر إن ركّزت على إبطاء الشرطة بدلًا من إطلاق النار بقصد القتل. إطلاق النار على إطارات سيارات الشرطة يبطئ مطاردتهم، وقد تنسحب المروحيات إن أطلقت النار عليها.
+The cops have lost visual, but they're still in pursuit and will keep looking for you.	فقدت الشرطة رؤيتك، لكنها لا تزال تطاردك وستواصل البحث عنك.
+If you leave the cops' search radius without getting spotted, your wanted stars will flash and you'll eventually lose the cops.	إن غادرت نطاق بحث الشرطة دون أن يرصدوك، فستومض نجوم المطاردة، وستفلت من الشرطة في النهاية.
+Tip: Stay hidden for long enough and they'll lose you completely, but you may still have heat in the area.	نصيحة: ابقَ مختبئًا مدة كافية وسيفقدون أثرك تمامًا، لكن قد تبقى عليك شبهة في المنطقة.
+After losing the cops, you'll still have heat in the area around your last known location, marked on the map.	بعد أن تفلت من الشرطة، ستبقى عليك شبهة في المنطقة المحيطة بآخر موقع معروف لك، وهي محدَّدة على الخريطة.
+If you're spotted or commit another crime in that area, you'll regain your wanted level.	إن رُصدت أو ارتكبت جريمة أخرى في تلك المنطقة، فسيعود مستوى المطاردة.
+Leave the area or find a good spot to lie low and avoid being seen.	غادر المنطقة أو ابحث عن مكان جيد تختبئ فيه بعيدًا عن الأنظار.
+Tip: Change your appearance or vehicle to help reduce your chance of being recognized.	نصيحة: غيّر مظهرك أو مركبتك لتقلّل فرص التعرّف عليك.
+The cops don't have a visual description of you, your partner, or your vehicle.	لا تملك الشرطة أوصافًا لك أو لشريكك أو لمركبتك.
+They will have little to immediately spot you as a suspect, but will still be on the lookout in the area with heat.	لن يكون لديهم ما يكفي للتعرّف عليك فورًا كمشتبه به، لكنهم سيظلون يترصّدون في منطقة الشبهة.
+Tip: Keep a low profile. Commit a new crime in the area and you run the risk of being recognized and regaining your wanted level.	نصيحة: لا تلفت الأنظار. إن ارتكبت جريمة جديدة في المنطقة، فقد يتعرّفون عليك ويعود مستوى المطاردة.
+These icons indicate information the cops can use to identify you after a crime.	تشير هذه الرموز إلى المعلومات التي تستطيع الشرطة استخدامها للتعرّف عليك بعد ارتكاب جريمة.
+Appearance recognized	تم التعرّف على المظهر
+Vehicle recognized	تم التعرّف على المركبة
+Outfit recognized	تم التعرّف على الزي
+Visible weapon	سلاح ظاهر
+Partner recognized	تم التعرّف على الشريك
+Recorded by CCTV	سجّلتك كاميرات المراقبة
+Recorded by cloud CCTV	سجّلتك كاميرات مراقبة سحابية
+Removing these recognition icons makes it much easier to escape an area that has heat.	التخلّص من رموز التعرّف هذه يسهّل عليك كثيرًا الإفلات من منطقة الشبهة.
+Tip: Other factors can affect recognition, like bloodstains or exploded dye packs.	نصيحة: هناك عوامل أخرى قد تساعد على التعرّف عليك، مثل بقع الدم أو أكياس الصبغ المنفجرة.
+If the cops can recognize your vehicle, try getting a quick respray or find a new ride.	إن كانت الشرطة قادرة على التعرّف على مركبتك، فأعد طلاءها سريعًا أو ابحث عن مركبة أخرى.
+Tip: Pay 'n' Sprays may not service some vehicles depending on the tracker installed.	نصيحة: قد ترفض ورش Pay 'n' Spray خدمة بعض المركبات بحسب جهاز التتبّع المثبَّت فيها.
+Change your clothes if the cops can recognize your outfit.	بدّل ملابسك إن كانت الشرطة قادرة على التعرّف على زيّك.
+It's a good idea to travel with a spare set of clothes in the trunk of your personal vehicle just in case.	من الحكمة أن تحتفظ بطقم ملابس احتياطي في صندوق مركبتك الشخصية تحسّبًا لأي طارئ.
+Tip: You can steal clothing from some stores while wanted to quickly change your outfit.	نصيحة: يمكنك سرقة الملابس من بعض المتاجر أثناء المطاردة لتغيير زيّك بسرعة.
+Openly carrying a weapon can draw more attention from cops or civilians. You can quickly holster it by pressing	حمل السلاح علنًا قد يلفت إليك انتباه الشرطة أو المدنيين. اضغط L1 لإغماده بسرعة.
+Tip: Sidearms can be concealed, but longarms can't. Drop them or stow them in a vehicle's trunk to hide them from the cops.	نصيحة: يمكن إخفاء الأسلحة الجانبية، أما الأسلحة الطويلة فلا. ارمها أو ضعها في صندوق مركبة لإخفائها عن الشرطة.
+Some businesses use CCTV to protect their premises. If you're recorded committing a crime, the cops can use this footage to identify you once they arrive.	تستخدم بعض المحلات كاميرات المراقبة لحماية مقارّها. إن سُجّلت وأنت ترتكب جريمة، فستستخدم الشرطة هذه التسجيلات للتعرّف عليك فور وصولها.
+Regular CCTV recordings are stored on site and can be destroyed.	تُحفظ تسجيلات كاميرات المراقبة العادية في الموقع نفسه، ويمكن إتلافها.
+Tip: If the CCTV footage is stored on the cloud you won't be able to destroy it, and an alarm will eventually go off.	نصيحة: إن كانت تسجيلات كاميرات المراقبة محفوظة سحابيًا، فلن تتمكن من إتلافها، وسينطلق الإنذار في النهاية.
+Hiding from the cops can be your best bet. Your player arrow will change color if you're hidden or if the cops know your location	الاختباء من الشرطة قد يكون خيارك الأفضل. يتغيّر لون سهم موقعك على الخريطة عندما تكون مختبئًا أو عندما تعرف الشرطة موقعك.
+Use your environment. Climb ladders and slip through unlocked doors. In rural areas, look for woodland and bushes. When in a stationary vehicle, hold to duck down and hide.	استغل ما حولك: تسلّق السلالم وتسلّل عبر الأبواب غير المقفلة. وفي المناطق الريفية، ابحث عن الغابات والشجيرات. وإن كنت في مركبة متوقفة، فاضغط مطوّلًا على ○ لتنحني وتختبئ.
+Tip: K9 units will track you relentlessly. If they're called in, keep moving or they'll hunt you down.	نصيحة: وحدات الكلاب البوليسية ستتعقّبك بلا هوادة. إن استُدعيت، فواصل الحركة وإلا ستصل إليك.
+When the cops are in pursuit, keep moving and escape their wanted radius to increase your chances of losing them.	عندما تطاردك الشرطة، واصل الحركة واخرج من نطاق المطاردة لتزيد فرصك في الإفلات منهم.
+Fleeing on foot by vaulting and climbing can sometimes give you more ways to evade the police. If a vehicle is in your way, press at the right moment to slide over the hood and keep momentum. Some door and gate controls can be triggered by gunfire, opening the way ahead.	الفرار سيرًا على الأقدام بالقفز فوق العوائق والتسلّق قد يمنحك أحيانًا طرقًا أكثر للإفلات من الشرطة. إن اعترضت طريقك مركبة، فاضغط ✕ في اللحظة المناسبة لتنزلق فوق غطاء محرّكها وتحافظ على اندفاعك. ويمكن تشغيل بعض أدوات التحكم بالأبواب والبوابات بإطلاق النار عليها لتفتح الطريق أمامك.
+Tip: It's easier to evade the cops if you can break their line of sight.	نصيحة: يسهل الإفلات من الشرطة إن تمكّنت من الخروج من مجال رؤيتهم.
+Killing cops will provoke a more aggressive police response. Aim at non-lethal areas or body armor to incapacitate them without raising the stakes.	قتل رجال الشرطة سيستفز ردًّا أعنف منهم. صوّب نحو مناطق غير قاتلة أو نحو الدروع الواقية لتشلّ حركتهم دون أن تزيد الأمور سوءًا.
+You can also hold off the cops with suppressing fire, slowing their approach without hitting them.	ويمكنك أيضًا صدّ الشرطة بنيران كثيفة تُبطئ تقدّمهم دون أن تصيبهم.
+Tip: Fire your sidearm while driving by pressing	نصيحة: اضغط R1 لإطلاق النار من سلاحك الجانبي أثناء القيادة.
+If you're wasted or busted by the cops, you'll lose your pocket cash plus a small BuckMe maintenance fee You'll also lose any unowned weapons, and stash bags you were carrying will most likely be lost.	إن متّ أو اعتقلتك الشرطة، فستخسر النقود التي في جيبك، إضافةً إلى رسوم صيانة صغيرة من BuckMe. وستخسر أيضًا أي أسلحة غير مملوكة، وعلى الأرجح حقائب الخبيئة التي كنت تحملها.
+Recover owned weapons from the trunk of your personal vehicle or from an Ammu-Nation weapon locker	استعد أسلحتك المملوكة من صندوق مركبتك الشخصية أو من خزانة أسلحة في Ammu-Nation.
+To lessen the risk of losing cash, deposit it at an ATM	لتقليل خطر خسارة نقودك، أودعها في صرّاف آلي.
+If your facial appearance can be recognized by the cops, put on or take off accessories from your loadout to change your look.	إذا كان بإمكان الشرطة التعرّف على ملامح وجهك، فارتدِ إكسسوارات من عتادك L1 أو انزعها لتغيّر مظهرك.
+You can also change hairstyles to adjust your appearance by visiting a salon or barber	يمكنك أيضًا تغيير مظهرك بتسريحة شعر جديدة عند زيارة صالون أو حلّاق.
+Tip: Put on a mask to cover your face before committing a crime and remove it when you're out of sight.	تلميح: ضع قناعًا يغطي وجهك قبل ارتكاب الجريمة، وانزعه حين تغيب عن الأنظار.

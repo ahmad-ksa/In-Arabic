@@ -13,6 +13,9 @@
         <ListPreference app:key="ia_dialog_source" app:title="مصدر الحوار" app:defaultValue="screen" app:iconSpaceReserved="false"
             app:entries="@array/ia_dialog_source_names" app:entryValues="@array/ia_dialog_source_values" app:useSimpleSummaryProvider="true" />
         <Preference app:key="ia_game_pick" app:title="اللعبة" app:iconSpaceReserved="false" />
+        <SwitchPreference app:key="ia_vi_menus" app:defaultValue="false" app:iconSpaceReserved="false"
+            app:title="ترجمة القوائم من VI Translator"
+            app:summary="قوائم اللعبة والمساعدة تطلع بنفس ترجمتهم المكتوبة باليد، وما عندهم يترجم عادي" />
     </PreferenceCategory>
 
     <PreferenceCategory app:key="cat_dub" app:title="٢. الدبلجة (صوت الترجمة)" app:iconSpaceReserved="false">

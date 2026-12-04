@@ -64,13 +64,28 @@ object Glossary
 	/** names the translator leaves in English (people, places): the game's own (Games), written in Arabic letters */
 	private val names: Map<String, String> get() = Games.active?.names ?: emptyMap()
 
-	/** the names in a translation: English ones written in Arabic letters, and each spelt one way (Games) */
+	// English words left in a translation, one after another («Port Gellhorn»)
+	private val LATIN_RUN = Regex("[A-Za-z][A-Za-z'.\\-]*(?:\\s+[A-Za-z][A-Za-z'.\\-]*)*")
+
+	/** the names in a translation: English ones written in Arabic letters (the longest name the game knows at
+	 * each place, «Port Gellhorn» before «Gellhorn»), and each spelt one way (Games) */
 	fun arabicNames(ar: String): String
 	{
 		if(ar.none { it in 'A'..'Z' || it in 'a'..'z' }) return Games.arabic(ar)
-		var out = ar
-		for((en, a) in names)
-			out = Regex("(?i)(?<![A-Za-z])" + Regex.escape(en) + "(?![A-Za-z])").replace(out, a)
+		val n = names
+		val out = LATIN_RUN.replace(ar) { run ->
+			val words = run.value.split(Regex("\\s+"))
+			buildList {
+				var i = 0
+				// a name's Arabic, the dot ending its sentence kept («Lucia.»; «Dr.» is in the name)
+				fun arabicOf(en: String) = n[en.lowercase()] ?: en.takeIf { it.endsWith('.') }?.let { n[it.dropLast(1).lowercase()] }?.plus('.')
+				while(i < words.size)
+				{
+					val hit = (minOf(4, words.size - i) downTo 1).firstNotNullOfOrNull { k -> arabicOf(words.subList(i, i + k).joinToString(" "))?.let { k to it } }
+					if(hit == null) { add(words[i]); i++ } else { add(hit.second); i += hit.first }
+				}
+			}.joinToString(" ")
+		}
 		return Games.arabic(out)
 	}
 
@@ -99,7 +114,7 @@ object Glossary
 		return parts.joinToString(" و") { names.getValue(it) }
 	}
 
-	private fun norm(s: String): String
+	fun norm(s: String): String
 	{
 		val w = s.lowercase().trim { !it.isLetterOrDigit() }.split(Regex("\\s+")).toMutableList()
 		// a lone character at either end is a button icon read as a letter ("back o")

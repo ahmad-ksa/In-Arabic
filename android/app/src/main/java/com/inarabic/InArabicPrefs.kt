@@ -111,6 +111,8 @@ class InArabicPrefs(context: Context)
 	val rawSwears get() = p.getString("ia_swears", "raw") != "soft"
 
 	/** «صوت الدبلجة»: Microsoft's voices ("edge", free, natural) or the phone's own ("phone", at once, less natural) */
+	/** «ترجمة القوائم من VI Translator»: the game's menus and help as VI Translator wrote them in Arabic */
+	val viMenus get() = p.getBoolean("ia_vi_menus", false)
 	val voiceEngine get() = p.getString("ia_voice_engine", "edge") ?: "edge"
 	/** «وش يندبلج»: every sentence said ("said", with or without a name) or only lines with a speaker's name ("named") */
 	val dubLines get() = if(p.getString("ia_voice_lines", "said") == "named") com.inarabic.voice.DubLines.Speech.NAMED else com.inarabic.voice.DubLines.Speech.SAID

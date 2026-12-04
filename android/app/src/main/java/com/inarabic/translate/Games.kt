@@ -49,7 +49,16 @@ object Games
 		/** words Google says wrong in many lines, with one meaning there (fixed after Google, by the English) */
 		val words: List<Word>,
 		/** how the voice says a word (vowel marks) */
-		val voice: Map<String, String>)
+		val voice: Map<String, String>,
+		/** the game's menus and help, hand-written in Arabic by VI Translator (by SubtitleTracker.key of the English),
+		 * used when «ترجمة القوائم من VI Translator» is on */
+		val menus: Map<String, String> = emptyMap())
+
+	/** a table shipped with the app (resources/games): English<TAB>Arabic per line, # for notes */
+	private fun table(path: String): List<Pair<String, String>> =
+		(Games::class.java.classLoader?.getResourceAsStream(path) ?: return emptyList()).bufferedReader().useLines { lines ->
+			lines.filter { it.isNotBlank() && !it.startsWith("#") }.mapNotNull { l -> l.split('\t').takeIf { it.size == 2 }?.let { it[0] to it[1] } }.toList()
+		}
 
 	private val FUCKING = Regex("^(?!.*\\b(?:silly|ridiculous|lame|absurd)\\b).*\\bfuck(?:ing|in'?)\\b", RegexOption.IGNORE_CASE)
 	private val REGISTER = Regex("\\b(?:the|that|this|those|these|a|cash)\\s+registers?\\b", RegexOption.IGNORE_CASE)
@@ -72,12 +81,13 @@ object Games
 			"linda" to Person(true, "ar-JO-SanaNeural"),
 			// a man or a woman, the voice chosen when they first speak
 			"chester" to Person(false), "shanese" to Person(true), "dook" to Person(false), "tyrone" to Person(false),
-			"wax" to Person(false), "dj tipdollaz" to Person(false), "sam the bookie" to Person(false)),
+			"wax" to Person(false), "roscoe" to Person(false), "dj tipdollaz" to Person(false), "sam the bookie" to Person(false)),
 		crowd = mapOf("local" to null, "locals" to null, "stranger" to null, "staff member" to null, "vagrants" to null,
 			"cop" to null, "kolt & associates" to null, "driver" to null, "drivers" to null, "tourists" to null,
 			"resident" to null, "worker" to null, "workers" to null, "stylist" to null, "addict" to null, "clerk" to null,
 			"hostage" to null, "shop owner" to null, "food vendor" to null, "tractor driver" to null, "vagrant" to null, "cops" to null,
-			"tourist" to null, "security guard" to null, "guard" to null, "guards" to null, "ptt youngins" to null, "dj" to null),
+			"tourist" to null, "security guard" to null, "guard" to null, "guards" to null, "ptt youngins" to null, "dj" to null,
+			"jumper" to null, "staff" to null, "strangers" to null),
 		names = linkedMapOf(
 			"vice city" to "فايس سيتي", "leonida keys" to "جزر ليونيدا", "leonida" to "ليونيدا", "port gellhorn" to "بورت جيلهورن",
 			"gellhorn" to "جيلهورن", "vice-dale county" to "مقاطعة فايس-ديل", "grassrivers" to "غراس ريفرز", "ambrosia" to "أمبروسيا", "mount kalaga" to "جبل كالاغا",
@@ -101,7 +111,9 @@ object Games
 			"crosstown" to "كروستاون", "imperial plaza" to "إمبريال بلازا", "la perle" to "لا بيرل", "guard" to "حارس", "guards" to "حراس", "ptt youngins" to "شباب PTT", "dj" to "الدي جي",
 			"dj tipdollaz" to "دي جي تيب دولاز", "sam the bookie" to "سام المراهن", "vc" to "فايس سيتي", "jack of hearts" to "جاك أوف هارتس",
 			"taco bomb" to "تاكو بومب", "mia" to "ميا", "delight's" to "ديلايتس", "borrachero sound" to "بوراتشيرو ساوند", "dominator" to "دومينيتور",
-			"ammu-nation" to "أمونيشن", "ammu-nations" to "أمونيشن", "los santos" to "لوس سانتوس", "liberty city" to "ليبرتي سيتي"),
+			"ammu-nation" to "أمونيشن", "ammu-nations" to "أمونيشن", "los santos" to "لوس سانتوس", "liberty city" to "ليبرتي سيتي")
+			// then VI Translator's reviewed names, where the game file has none
+			.apply { for((en, ar) in table("games/gta6_names_ar.tsv")) putIfAbsent(en.lowercase(), ar) },
 		lines = linkedMapOf(
 			// «Hey» is a greeting, not «wait»
 			"heyhowyoufeeling" to Fix("مرحبًا. كيف تشعر؟", "مرحبًا. كيف تشعرين؟"),
@@ -589,7 +601,8 @@ object Games
 			Word(REGISTER, Regex("السجلات"), "الصناديق"), Word(REGISTER, Regex("السجل(?![\\u0621-\\u064A\\u064B-\\u0652\\u0670\\u0640])"), "الصندوق")),
 		voice = mapOf(
 			"دنك" to "دَنْك", "فيكي" to "فِيكِي", "لوسيا" to "لُوسِيَا", "جيسون" to "جَيْسُون", "فرانكي" to "فْرانْكِي",
-			"مارتن" to "مارْتِن", "براين" to "بْرايِن", "ديلايتس" to "دِيلايْتْس", "جيلهورن" to "جِيلْهُورْن", "ليلى" to "لَيْلى", "موزس" to "مُوزِس"))
+			"مارتن" to "مارْتِن", "براين" to "بْرايِن", "ديلايتس" to "دِيلايْتْس", "جيلهورن" to "جِيلْهُورْن", "ليلى" to "لَيْلى", "موزس" to "مُوزِس"),
+		menus = table("games/gta6_menus_ar.tsv").associate { (en, ar) -> SubtitleTracker.key(en) to ar })
 
 	/** the game being played (GTA VI also when no game is chosen: the only one so far) */
 	@Volatile var active: Game? = GTA6
@@ -602,6 +615,14 @@ object Games
 	}
 
 	private val NAME = Regex("^\\s*([A-Za-z][A-Za-z'.\\-]*(?:\\s(?:&\\s)?[A-Za-z][A-Za-z'.\\-]*){0,2})\\s*:\\s*(.+)$")
+
+	/** VI Translator's Arabic for a menu entry or a help text of the game, if it has it (a button icon read as a
+	 * letter at either end aside) */
+	fun menu(text: String): String?
+	{
+		val m = active?.menus?.takeIf { it.isNotEmpty() } ?: return null
+		return m[SubtitleTracker.key(text)] ?: m[SubtitleTracker.key(Glossary.norm(text))]
+	}
 
 	/** «Vicki: text» → (vicki, text); no name → (null, line) */
 	fun split(line: String): Pair<String?, String>

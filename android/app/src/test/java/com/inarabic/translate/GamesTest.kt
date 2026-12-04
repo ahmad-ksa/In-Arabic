@@ -293,6 +293,15 @@ class GamesTest
 		assertEquals("اذهب إلى ديلايتس", Glossary.arabicNames("اذهب إلى المسرات"))
 		assertEquals("قال جيسون", Glossary.arabicNames("قال جايسون"))
 		assertEquals("موزس: هل هذه سيارتك؟", Glossary.arabicNames("موسى: هل هذه سيارتك؟"))
+		// VI Translator's names, under the game file's own (موزس stays), the longest at each place, a sentence's dot kept
+		assertEquals("آيب: مرحبًا", Glossary.arabicNames("Abe: مرحبًا"))
+		assertEquals("اذهب إلى بورت جيلهورن.", Glossary.arabicNames("اذهب إلى Port Gellhorn."))
+		assertEquals("آيب" to "Hi.", Games.label("Abe: Hi."))
+		assertEquals("موزس", Games.GTA6.names["moses"])
+		// VI Translator's menus and help, as they wrote them
+		assertEquals("انتهى أمرك", Games.menu("WASTED"))
+		assertEquals("إعادة المحاولة من نقطة الحفظ", Games.menu("Retry checkpoint"))
+		assertEquals(null, Games.menu("Where are you going?"))
 	}
 
 	@Test fun speakerNameWrittenNotTranslated()

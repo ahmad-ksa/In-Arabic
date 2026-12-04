@@ -618,11 +618,12 @@ class CaptionEngine(
 
 	/**
 	 * A text beside the dialogue (a menu entry, a prompt, a help box, the second box, the lens) in Arabic, as the
-	 * screen shows it. The old system: your correction, the fixed game word, memory, or Google (its names spelt one
+	 * screen shows it. VI Translator's own Arabic for the game's menus first when chosen; then the old system: your correction, the fixed game word, memory, or Google (its names spelt one
 	 * way); the new one: its translator only.
 	 */
 	private suspend fun itemArabic(text: String): String?
 	{
+		if(prefs.viMenus) com.inarabic.translate.Games.menu(text)?.let { return it }
 		if(prefs.newSystem) return translator.quick(text)?.let { com.inarabic.translate.NewTranslator.plain(it) }
 		val g = com.inarabic.translate.Glossary.lookup(text)
 		val known = TranslationMemory.get(text)
