@@ -48,7 +48,7 @@ class StreamActivity : AppCompatActivity()
 	companion object
 	{
 		const val EXTRA_CONNECT_INFO = "connect_info"
-		private const val HIDE_UI_TIMEOUT_MS = 2000L
+		private const val HIDE_UI_TIMEOUT_MS = 4000L
 	}
 
 	private lateinit var viewModel: StreamViewModel
@@ -503,7 +503,9 @@ class StreamActivity : AppCompatActivity()
 		viewModel.session.resume()
 	}
 
-	private val hideSystemUIRunnable = Runnable { hideSystemUI() }
+	// the switches go away by themselves a while after the last touch on them (a swipe in from the edge may not
+	// report the system bars as shown: the overlay does not wait for them to hide)
+	private val hideSystemUIRunnable = Runnable { hideSystemUI(); hideOverlay() }
 
 	private fun showOverlay()
 	{
@@ -721,26 +723,37 @@ class StreamActivity : AppCompatActivity()
 		return false
 	}
 
-	// ---- a quick tap with two fingers opens the lens there (the touches go on to the stream as before) ----
+	// ---- a quick tap with two fingers opens the lens there (the touches go on to the stream as before);
+	// three fingers show the switches (display size, controls, sound), or hide them ----
 	private var tapDownAt = 0L
 	private var tapTwo = false
+	private var tapThree = false
 	private var tapMoved = false
 	private val tapStart = FloatArray(4)
 	override fun dispatchTouchEvent(e: MotionEvent): Boolean
 	{
 		when(e.actionMasked)
 		{
-			MotionEvent.ACTION_DOWN -> { tapDownAt = e.eventTime; tapTwo = false; tapMoved = false; tapStart[0] = e.rawX; tapStart[1] = e.rawY; tapSingle = !onOurButton(e.rawX, e.rawY) }
+			MotionEvent.ACTION_DOWN -> { tapDownAt = e.eventTime; tapTwo = false; tapThree = false; tapMoved = false; tapStart[0] = e.rawX; tapStart[1] = e.rawY; tapSingle = !onOurButton(e.rawX, e.rawY) }
 			MotionEvent.ACTION_POINTER_DOWN ->
 				if(e.pointerCount == 2 && e.eventTime - tapDownAt < 300) { tapTwo = true; lastTapUpAt = 0L; tapStart[2] = e.getX(1); tapStart[3] = e.getY(1) }
-				else tapTwo = false
+				else { tapTwo = false; tapThree = e.pointerCount == 3 && e.eventTime - tapDownAt < 400; lastTapUpAt = 0L }
 			MotionEvent.ACTION_MOVE ->
 			{
 				val slop = 24 * resources.displayMetrics.density
 				if(kotlin.math.hypot(e.rawX - tapStart[0], e.rawY - tapStart[1]) > slop) tapMoved = true
 			}
 			MotionEvent.ACTION_UP ->
-				if(!tapTwo && tapSingle && !tapMoved && e.pointerCount == 1 && e.eventTime - tapDownAt < 250 && captionEngine != null)
+				if(tapThree && !tapMoved && e.eventTime - tapDownAt < 600)
+				{
+					tapThree = false
+					if(binding.overlay.isVisible && binding.overlay.alpha > 0.5f) hideOverlay() else showOverlay()
+					// the views below saw the fingers go down: tell them the touch is over (not a tap for them)
+					val c = MotionEvent.obtain(e); c.action = MotionEvent.ACTION_CANCEL
+					super.dispatchTouchEvent(c); c.recycle()
+					return true
+				}
+				else if(!tapTwo && tapSingle && !tapMoved && e.pointerCount == 1 && e.eventTime - tapDownAt < 250 && captionEngine != null)
 				{
 					// one quick tap: a second one soon after, close by, is a double tap
 					val near = 60 * resources.displayMetrics.density
