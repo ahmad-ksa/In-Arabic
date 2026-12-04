@@ -724,31 +724,45 @@ class StreamActivity : AppCompatActivity()
 	}
 
 	// ---- a quick tap with two fingers opens the lens there (the touches go on to the stream as before);
-	// three fingers show the switches (display size, controls, sound), or hide them ----
+	// one finger held still for two seconds shows the switches (display size, controls, sound), or hides them ----
 	private var tapDownAt = 0L
 	private var tapTwo = false
-	private var tapThree = false
+	private var held = false
+	private val holdToggle = Runnable {
+		held = true
+		if(binding.overlay.isVisible && binding.overlay.alpha > 0.5f) hideOverlay() else showOverlay()
+	}
 	private var tapMoved = false
 	private val tapStart = FloatArray(4)
 	override fun dispatchTouchEvent(e: MotionEvent): Boolean
 	{
 		when(e.actionMasked)
 		{
-			MotionEvent.ACTION_DOWN -> { tapDownAt = e.eventTime; tapTwo = false; tapThree = false; tapMoved = false; tapStart[0] = e.rawX; tapStart[1] = e.rawY; tapSingle = !onOurButton(e.rawX, e.rawY) }
+			MotionEvent.ACTION_DOWN ->
+			{
+				tapDownAt = e.eventTime; tapTwo = false; held = false; tapMoved = false; tapStart[0] = e.rawX; tapStart[1] = e.rawY; tapSingle = !onOurButton(e.rawX, e.rawY)
+				uiVisibilityHandler.removeCallbacks(holdToggle)
+				if(tapSingle) uiVisibilityHandler.postDelayed(holdToggle, 2000)
+			}
 			MotionEvent.ACTION_POINTER_DOWN ->
+			{
+				uiVisibilityHandler.removeCallbacks(holdToggle) // a second finger: not a hold
 				if(e.pointerCount == 2 && e.eventTime - tapDownAt < 300) { tapTwo = true; lastTapUpAt = 0L; tapStart[2] = e.getX(1); tapStart[3] = e.getY(1) }
-				else { tapTwo = false; tapThree = e.pointerCount == 3 && e.eventTime - tapDownAt < 400; lastTapUpAt = 0L }
+				else tapTwo = false
+			}
 			MotionEvent.ACTION_MOVE ->
 			{
 				val slop = 24 * resources.displayMetrics.density
-				if(kotlin.math.hypot(e.rawX - tapStart[0], e.rawY - tapStart[1]) > slop) tapMoved = true
+				if(kotlin.math.hypot(e.rawX - tapStart[0], e.rawY - tapStart[1]) > slop) { tapMoved = true; uiVisibilityHandler.removeCallbacks(holdToggle) }
 			}
+			MotionEvent.ACTION_CANCEL -> uiVisibilityHandler.removeCallbacks(holdToggle)
 			MotionEvent.ACTION_UP ->
-				if(tapThree && !tapMoved && e.eventTime - tapDownAt < 600)
+			{
+				uiVisibilityHandler.removeCallbacks(holdToggle)
+				if(held)
 				{
-					tapThree = false
-					if(binding.overlay.isVisible && binding.overlay.alpha > 0.5f) hideOverlay() else showOverlay()
-					// the views below saw the fingers go down: tell them the touch is over (not a tap for them)
+					// the hold was ours: the views below saw the finger go down, tell them the touch is over
+					held = false
 					val c = MotionEvent.obtain(e); c.action = MotionEvent.ACTION_CANCEL
 					super.dispatchTouchEvent(c); c.recycle()
 					return true
@@ -776,6 +790,7 @@ class StreamActivity : AppCompatActivity()
 					super.dispatchTouchEvent(c); c.recycle()
 					return true
 				}
+			}
 		}
 		return super.dispatchTouchEvent(e)
 	}
