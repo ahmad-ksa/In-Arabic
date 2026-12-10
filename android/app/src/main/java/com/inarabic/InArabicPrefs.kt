@@ -97,16 +97,17 @@ class InArabicPrefs(context: Context)
 		set(v) { p.edit().putBoolean("ia_phone_audio", v).apply() }
 	/** reconnect by itself when the stream drops */
 	val autoReconnect get() = p.getBoolean("ia_auto_reconnect", true)
-	/** «النظام الجديد» (chosen when the app opens): one translator, Haiku or Google's official service; the old
+	/** «النظام الجديد» (chosen when the app opens): one translator (Haiku, Gemini, Google's official service or DeepL); the old
 	 * one (Google's free service, the game file's corrected lines and words, the dialect's words) is left alone */
 	var newSystem: Boolean
 		get() = p.getString("ia_system", "old") == "new"
 		set(v) { p.edit().putString("ia_system", if(v) "new" else "old").apply() }
-	/** the new system's translator: "haiku", "gemini" or "google" (Google's official, keyed) */
+	/** the new system's translator: "haiku", "gemini", "google" (Google's official, keyed) or "deepl" */
 	val newTranslator get() = p.getString("ia_new_translator", "haiku") ?: "haiku"
-	val haikuKey get() = p.getString("ia_haiku_key", "")?.trim().orEmpty()
-	val googleKey get() = p.getString("ia_google_key", "")?.trim().orEmpty()
-	val geminiKey get() = p.getString("ia_gemini_key", "")?.trim().orEmpty()
+	/** its name, as the app says it */
+	val translatorName get() = when(newTranslator) { "google" -> "قوقل الرسمي"; "gemini" -> "Gemini"; "deepl" -> "DeepL"; else -> "Haiku" }
+	/** its key: each translator's in its own setting, «ia_<translator>_key» */
+	val translatorKey get() = p.getString("ia_${newTranslator}_key", "")?.trim().orEmpty()
 	/** the new system's swearing: as it is said ("raw") or softened ("soft": «تبًا لك») */
 	val rawSwears get() = p.getString("ia_swears", "raw") != "soft"
 

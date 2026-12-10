@@ -86,11 +86,13 @@
         <item>Haiku: يفهم الحوار والضمائر ويشكّل للدبلجة</item>
         <item>Gemini Flash: يفهم الحوار والضمائر ويشكّل للدبلجة</item>
         <item>قوقل الرسمي: ترجمة مباشرة</item>
+        <item>DeepL: ترجمة مباشرة، يقرأ الحوار اللي قبل</item>
     </string-array>
     <string-array name="ia_new_translator_values">
         <item>haiku</item>
         <item>gemini</item>
         <item>google</item>
+        <item>deepl</item>
     </string-array>
     <string-array name="ia_swears_names">
         <item>حرفي: ترجمته الحقيقية بدون تلطيف</item>

@@ -108,6 +108,19 @@ object OnlineEngines
 	}
 	catch(e: Exception) { lastError = "قوقل الرسمي ما رجّع ترجمة"; null }
 
+	/** DeepL (your key; a free one ends in «:fx» and goes to its free address): [lines] in Arabic, one for one,
+	 * [context] (the dialogue before) read to understand them, not translated */
+	fun deepl(lines: List<String>, key: String, context: String): List<String>? = try
+	{
+		val req = JSONObject().put("text", JSONArray(lines)).put("source_lang", "EN").put("target_lang", "AR")
+		if(context.isNotBlank()) req.put("context", context)
+		val host = if(key.endsWith(":fx")) "api-free.deepl.com" else "api.deepl.com"
+		val r = http("https://$host/v2/translate", "POST", req.toString(), mapOf("Authorization" to "DeepL-Auth-Key $key"))
+		r?.let { JSONObject(it).getJSONArray("translations") }?.let { a -> (0 until a.length()).map { a.getJSONObject(it).getString("text") } }
+			?.takeIf { it.size == lines.size }.also { if(it == null && r != null) lastError = "DeepL ما رجّع ترجمة" }
+	}
+	catch(e: Exception) { lastError = "DeepL ما رجّع ترجمة"; null }
+
 	/** Gemini 3.8 Flash (your key from Google AI Studio): its answer to [user], told [system], thinking as little as it can (faster) */
 	fun gemini(system: String, user: String, key: String, raw: Boolean): String? = try
 	{

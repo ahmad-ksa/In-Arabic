@@ -53,23 +53,15 @@ object NewTranslator
 		val now = System.currentTimeMillis()
 		if(now < pausedUntil) { lastError = "خلص حد المترجم: يرجع بعد ${(pausedUntil - now + 59_999) / 60_000} دقيقة"; return null }
 		val ask = todo.map { lines[it] }
+		val key = prefs.translatorKey
+		if(key.isBlank()) { lastError = "حط مفتاح ${prefs.translatorName} في الإعدادات"; return null }
 		val out = when(prefs.newTranslator)
 		{
-			"google" ->
-			{
-				if(prefs.googleKey.isBlank()) { lastError = "حط مفتاح قوقل الرسمي في الإعدادات"; return null }
-				OnlineEngines.googleOfficial(ask, prefs.googleKey)
-			}
-			"gemini" ->
-			{
-				if(prefs.geminiKey.isBlank()) { lastError = "حط مفتاح Gemini في الإعدادات"; return null }
-				ai(ask, prefs) { system, user -> OnlineEngines.gemini(system, user, prefs.geminiKey, prefs.rawSwears) }
-			}
-			else ->
-			{
-				if(prefs.haikuKey.isBlank()) { lastError = "حط مفتاح Haiku في الإعدادات"; return null }
-				ai(ask, prefs) { system, user -> OnlineEngines.haiku(system, user, prefs.haikuKey) }
-			}
+			"google" -> OnlineEngines.googleOfficial(ask, key)
+			// DeepL reads the dialogue before as context (not translated, not counted)
+			"deepl" -> OnlineEngines.deepl(ask, key, synchronized(this) { history.joinToString("\n") { it.first } })
+			"gemini" -> ai(ask, prefs) { system, user -> OnlineEngines.gemini(system, user, key, prefs.rawSwears) }
+			else -> ai(ask, prefs) { system, user -> OnlineEngines.haiku(system, user, key) }
 		}
 		if(out == null)
 		{

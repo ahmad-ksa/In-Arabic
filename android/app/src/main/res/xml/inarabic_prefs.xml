@@ -76,6 +76,7 @@
         <EditTextPreference app:key="ia_haiku_key" app:title="مفتاح Haiku" app:iconSpaceReserved="false" />
         <EditTextPreference app:key="ia_gemini_key" app:title="مفتاح Gemini (من Google AI Studio)" app:iconSpaceReserved="false" />
         <EditTextPreference app:key="ia_google_key" app:title="مفتاح قوقل الرسمي" app:iconSpaceReserved="false" />
+        <EditTextPreference app:key="ia_deepl_key" app:title="مفتاح DeepL" app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
     <PreferenceCategory app:key="cat_screen" app:title="٦. الشاشة (التلفزيون)" app:iconSpaceReserved="false">
