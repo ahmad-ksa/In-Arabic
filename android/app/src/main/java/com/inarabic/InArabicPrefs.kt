@@ -78,17 +78,18 @@ class InArabicPrefs(context: Context)
 	/** Second box: side texts such as objectives or messages, in its own area of the picture (percent). */
 	/** subtitles are centred: text off to the side of the subtitle area is treated (and drawn) apart */
 	val centerOnly get() = p.getBoolean("ia_center_only", true)
-	/** what to translate: "dialog" (only the dialogue), "menus" (dialogue + side frames, prompts, tasks), "all" (anything on screen) */
+	/** what to translate: "dialog" (only the dialogue), "zones" (only the frames drawn: dialogue and side ones),
+	 * "menus" (the frames + the game's prompts and tasks read on the whole picture), "all" (anything on screen) */
 	var mode
-		// three choices only; the old ones ("zones", "popups") are "menus" now
-		get() = when(val m = p.getString("ia_mode", null) ?: when { p.getBoolean("ia_dialog_only", false) -> "dialog"; p.getBoolean("ia_scan_screen", false) -> "all"; else -> "menus" }) { "dialog", "all" -> m; else -> "menus" }
+		// an old choice no more offered ("popups") is "menus"
+		get() = when(val m = p.getString("ia_mode", null) ?: when { p.getBoolean("ia_dialog_only", false) -> "dialog"; p.getBoolean("ia_scan_screen", false) -> "all"; else -> "menus" }) { "dialog", "zones", "all" -> m; else -> "menus" }
 		set(v) { p.edit().putString("ia_mode", v).apply() }
 	/** only the dialogue in the middle: no side texts, no side frames */
 	var dialogOnly
 		get() = mode == "dialog"
 		set(v) { mode = if(v) "dialog" else "menus" }
 	/** also read the rest of the picture for short prompts (OPEN, ENTER…) and translate them in place */
-	val scanScreen get() = mode != "dialog"
+	val scanScreen get() = mode == "menus" || mode == "all"
 	/** reading the whole picture keeps only game words and button prompts (no signs, no shop boards) */
 	val scanOnlyPrompts get() = mode == "menus"
 	/** game sound on the phone (off: the TV plays it) */

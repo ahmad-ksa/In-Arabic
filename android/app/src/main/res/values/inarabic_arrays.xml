@@ -12,11 +12,12 @@
     <string-array name="ia_box_color_values" translatable="false">
         <item>#000000</item><item>#0B1A33</item><item>#0F2A20</item><item>#2B2B2B</item>
     </string-array>
+    <!-- what is translated (InArabicPrefs.mode): the settings and the menu in the stream show this one list -->
     <string-array name="ia_mode_names">
-        <item>الحوارات فقط</item><item>مربعات القراءة فقط (اللي حطيتها على الشاشة)</item><item>الحوارات + التعليمات اللي تطلع من اللعبة (النص الأبيض)</item><item>الحوارات + الأزرار والقوائم والمهام</item><item>كل شي على الشاشة (حتى اللوحات)</item>
+        <item>الحوار بس</item><item>مربعات القراءة بس (الحوار والمربعات اللي رسمتها)</item><item>الحوار + القوائم (مربعاتك + الأزرار والتعليمات في الشاشة)</item><item>كل الشاشة (حتى اللوحات)</item>
     </string-array>
     <string-array name="ia_mode_values" translatable="false">
-        <item>dialog</item><item>zones</item><item>popups</item><item>menus</item><item>all</item>
+        <item>dialog</item><item>zones</item><item>menus</item><item>all</item>
     </string-array>
     <!-- the look of the dialogue / the menus: one choice decides it all (the letters keep the game's colours) -->
     <string-array name="ia_look_names">

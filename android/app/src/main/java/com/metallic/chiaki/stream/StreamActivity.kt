@@ -405,8 +405,8 @@ class StreamActivity : AppCompatActivity()
 		val z = binding.iaZone
 		fun close() { z.visibility = View.GONE; binding.iaZoneBar.visibility = View.GONE; com.inarabic.link.LinkServer.sendZones(emptyList()) }
 		binding.iaModeButton.setOnClickListener {
-			val values = arrayOf("dialog", "menus", "all")
-			val names = arrayOf("الحوار بس", "الحوار + القوائم (مربعات القوائم والأزرار والتعليمات)", "كل الشاشة (حتى اللوحات)")
+			val values = resources.getStringArray(R.array.ia_mode_values)
+			val names = resources.getStringArray(R.array.ia_mode_names)
 			MaterialAlertDialogBuilder(this).setTitle("وش أترجم؟")
 				.setSingleChoiceItems(names, values.indexOf(prefs.mode).coerceAtLeast(0)) { d, i ->
 					prefs.mode = values[i]; d.dismiss(); notice("الترجمة: " + names[i], 2500)
@@ -458,7 +458,7 @@ class StreamActivity : AppCompatActivity()
 	/** In Arabic: everything for the translation in one list */
 	private fun showIaMenu(prefs: com.inarabic.InArabicPrefs)
 	{
-		val modeNames = mapOf("dialog" to "الحوار بس", "menus" to "الحوار + القوائم", "all" to "كل الشاشة")
+		val modeNames = resources.getStringArray(R.array.ia_mode_values).zip(resources.getStringArray(R.array.ia_mode_names).map { it.substringBefore(" (") }).toMap()
 		val items = arrayOf(
 			"📐  مربعات القراءة (وين أقرأ الترجمة)",
 			"🔤  وش أترجم: " + (modeNames[prefs.mode] ?: ""),
