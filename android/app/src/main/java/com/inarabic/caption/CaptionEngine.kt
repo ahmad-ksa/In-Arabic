@@ -43,6 +43,9 @@ class CaptionEngine(
 
 	companion object
 	{
+		// a speaker's name: a woman's, a man's
+		private const val WOMAN = 0xFFFF5252.toInt()
+		private const val MAN = 0xFF448AFF.toInt()
 		private const val TAG = "InArabic"
 		private val copyThread = HandlerThread("ia-pixelcopy").apply { start() }
 		private val copyHandler = Handler(copyThread.looper)
@@ -644,8 +647,35 @@ class CaptionEngine(
 
 
 	/** Arabic stretches to colour: only the game's own coloured words (the Arabic keeps the English colours) */
-	private suspend fun spans(english: String, arabic: String, colored: List<Colored>): List<ColorSpan> =
-		gameSpans(english, arabic, colored).sortedBy { it.start }
+	private suspend fun spans(english: String, arabic: String, colored: List<Colored>): List<ColorSpan>
+	{
+		val names = speakerSpans(english, arabic)
+		// a speaker's name has its man's or woman's colour, not the game's
+		return (names + gameSpans(english, arabic, colored).filter { g -> names.none { g.start < it.end && it.start < g.end } }).sortedBy { it.start }
+	}
+
+	/** the speaker's name before each line: a woman's red, a man's blue (as the game knows them, or as their voice
+	 * was heard); a passer-by not known as either, none */
+	private fun speakerSpans(english: String, arabic: String): List<ColorSpan>
+	{
+		val en = english.split('\n'); val ar = arabic.split('\n')
+		if(en.size != ar.size) return emptyList()
+		val out = ArrayList<ColorSpan>()
+		var at = 0
+		for(i in ar.indices)
+		{
+			val who = com.inarabic.voice.DubLines.speaker(en[i])
+			val colon = ar[i].indexOf(':').takeIf { it in 1..30 }
+			val g = who?.let { com.inarabic.translate.Games.gender(it) ?: if(com.inarabic.translate.Games.crowd(it)) null else com.inarabic.voice.Voices.gender(context, it) }
+			if(colon != null && g != null)
+			{
+				val start = at + ar[i].indexOfFirst { !it.isWhitespace() }
+				out += ColorSpan(start, at + colon, if(g == 'f') WOMAN else MAN)
+			}
+			at += ar[i].length + 1
+		}
+		return out
+	}
 
 	// ---- the lens: a box you place on the phone with two fingers; whatever English is inside is translated
 	// at once and drawn over it, same size and same colours (letters and background), on the phone and the TVs ----

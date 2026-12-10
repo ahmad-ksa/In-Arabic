@@ -89,6 +89,14 @@ object Voices
 		return p.optBoolean("fixed") || p.optInt("m") + p.optInt("f") >= VOTES
 	}
 
+	/** a man ('m') or a woman ('f') as this character's voice is: the one you chose, or as heard so far; null: never heard */
+	@Synchronized fun gender(c: Context, name: String): Char?
+	{
+		val p = load(c).optJSONObject(name.lowercase()) ?: return null
+		val male = if(p.optBoolean("fixed")) byId(p.optString("voice"))?.male else if(p.optInt("m") + p.optInt("f") > 0) p.optInt("m") >= p.optInt("f") else null
+		return male?.let { if(it) 'm' else 'f' }
+	}
+
 	/** you chose this character's voice in the settings */
 	@Synchronized fun fixed(c: Context, name: String): Boolean = load(c).optJSONObject(name.lowercase())?.optBoolean("fixed") == true
 

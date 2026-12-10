@@ -176,8 +176,9 @@ object Dubber
 		val known = games.person(job.part.speaker)?.takeIf { job.part.speaker?.let { Voices.fixed(c, it) } != true }
 		// a passer-by («Local»): someone else each line, a man or a woman as heard; no voice kept for them
 		val crowd = games.crowd(job.part.speaker)
-		// a man or a woman: a passer-by's as the name says it; one of the game's people's, always
-		val named = if(crowd) games.crowdGender(job.part.speaker) else known?.let { if(it.female) 'f' else 'm' }
+		// a man or a woman: a passer-by's as the name says it; one of the game's people's, always (not if you chose
+		// another voice for them: yours says it)
+		val named = if(crowd || known != null) games.gender(job.part.speaker) else null
 		// who speaks is not known yet: enough of the line heard to tell a man from a woman
 		val listen = p.voiceWho == "auto" && known == null &&
 			(if(crowd) named == null else job.part.speaker == null || !Voices.settled(c, job.part.speaker))

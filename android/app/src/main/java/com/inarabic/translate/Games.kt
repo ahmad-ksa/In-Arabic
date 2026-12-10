@@ -677,6 +677,11 @@ object Games
 	/** a passer-by's man ('m') or woman ('f') when the name says it; null: heard from the voice */
 	fun crowdGender(name: String?): Char? = name?.let { active?.crowd?.get(it.lowercase()) }
 
+	/** a man ('m') or a woman ('f') as the game knows [name]: one of its people, or a role that says it («Mother»);
+	 * null: not known (a passer-by is as heard) */
+	fun gender(name: String?): Char? =
+		if(crowd(name)) crowdGender(name) else person(name)?.let { if(it.female) 'f' else 'm' }
+
 	/** «Local: text» → («أحد السكان», text): a speaker's name the game knows is not translated, it is written */
 	fun label(line: String): Pair<String, String>?
 	{
