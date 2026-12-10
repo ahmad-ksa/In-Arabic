@@ -271,18 +271,11 @@ class StreamActivity : AppCompatActivity()
 		viewModel.session.resume()
 	}
 
-	override fun onPause()
-	{
-		super.onPause()
-		// in the small floating window the stream (and the translation on the TV) goes on
-		if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInPictureInPictureMode) return
-		viewModel.session.pause()
-	}
-
+	// the stream stops only when the app can't be seen: a window over it (the phone's volume warning, the
+	// notifications pulled down) or the small floating window leave it going
 	override fun onStop()
 	{
 		super.onStop()
-		// the floating window was closed (or the app is really gone): now the stream stops
 		viewModel.session.pause()
 	}
 

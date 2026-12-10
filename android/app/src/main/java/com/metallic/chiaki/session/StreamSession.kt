@@ -40,6 +40,9 @@ class StreamSession(val connectInfo: ConnectInfo, val logManager: LogManager, va
 
 	fun shutdown()
 	{
+		// a stop asked for here is not the console ending the stream: its quit, coming later, would close the
+		// stream screen (or end the new connection a reconnect just made)
+		session?.eventCallback = null
 		session?.stop()
 		session?.dispose()
 		session = null
