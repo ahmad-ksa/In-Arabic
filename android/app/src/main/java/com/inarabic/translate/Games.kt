@@ -54,6 +54,22 @@ object Games
 		 * used when «ترجمة القوائم من VI Translator» is on */
 		val menus: Map<String, String> = emptyMap())
 
+	/** [people] and, where they have none, the game's other people listed in [path] (Name<TAB>m or f; =jason: the
+	 * name as the game's letters are sometimes read, the same person) */
+	private fun speakers(people: Map<String, Person>, path: String): Map<String, Person> = LinkedHashMap(people).apply {
+		for((name, kind) in table(path)) when(kind)
+		{
+			"m", "f" -> putIfAbsent(name.lowercase(), Person(kind == "f"))
+			else -> if(kind.startsWith("=")) people[kind.drop(1)]?.let { putIfAbsent(name.lowercase(), it) }
+		}
+	}
+
+	/** [crowd] and, where it has none, the passers-by and roles listed in [path] (crowd, crowd-m or crowd-f) */
+	private fun passersBy(crowd: Map<String, Char?>, path: String): Map<String, Char?> = LinkedHashMap(crowd).apply {
+		for((name, kind) in table(path)) if(kind.startsWith("crowd") && !containsKey(name.lowercase()))
+			put(name.lowercase(), kind.substringAfter("crowd-", "").firstOrNull())
+	}
+
 	/** a table shipped with the app (resources/games): English<TAB>Arabic per line, # for notes */
 	private fun table(path: String): List<Pair<String, String>> =
 		(Games::class.java.classLoader?.getResourceAsStream(path) ?: return emptyList()).bufferedReader().useLines { lines ->
@@ -81,13 +97,15 @@ object Games
 			"linda" to Person(true, "ar-JO-SanaNeural"),
 			// a man or a woman, the voice chosen when they first speak
 			"chester" to Person(false), "shanese" to Person(true), "dook" to Person(false), "tyrone" to Person(false),
-			"wax" to Person(false), "roscoe" to Person(false), "dj tipdollaz" to Person(false), "sam the bookie" to Person(false)),
+			"wax" to Person(false), "roscoe" to Person(false), "dj tipdollaz" to Person(false), "sam the bookie" to Person(false))
+			.let { speakers(it, "games/gta6_speakers.tsv") },
 		crowd = mapOf("local" to null, "locals" to null, "stranger" to null, "staff member" to null, "vagrants" to null,
 			"cop" to null, "kolt & associates" to null, "driver" to null, "drivers" to null, "tourists" to null,
 			"resident" to null, "worker" to null, "workers" to null, "stylist" to null, "addict" to null, "clerk" to null,
 			"hostage" to null, "shop owner" to null, "food vendor" to null, "tractor driver" to null, "vagrant" to null, "cops" to null,
 			"tourist" to null, "security guard" to null, "guard" to null, "guards" to null, "ptt youngins" to null, "dj" to null,
-			"jumper" to null, "staff" to null, "strangers" to null),
+			"jumper" to null, "staff" to null, "strangers" to null)
+			.let { passersBy(it, "games/gta6_speakers.tsv") },
 		names = linkedMapOf(
 			"vice city" to "فايس سيتي", "leonida keys" to "جزر ليونيدا", "leonida" to "ليونيدا", "port gellhorn" to "بورت جيلهورن",
 			"gellhorn" to "جيلهورن", "vice-dale county" to "مقاطعة فايس-ديل", "grassrivers" to "غراس ريفرز", "ambrosia" to "أمبروسيا", "mount kalaga" to "جبل كالاغا",

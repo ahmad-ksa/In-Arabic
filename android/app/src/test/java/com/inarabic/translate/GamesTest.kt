@@ -3,6 +3,7 @@ package com.inarabic.translate
 import com.inarabic.caption.Talk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Test
 
 class GamesTest
@@ -298,6 +299,13 @@ class GamesTest
 		assertEquals("اذهب إلى بورت جيلهورن.", Glossary.arabicNames("اذهب إلى Port Gellhorn."))
 		assertEquals("آيب" to "Hi.", Games.label("Abe: Hi."))
 		assertEquals("موزس", Games.GTA6.names["moses"])
+		// who speaks, from VI Translator's names: a woman, a man, a role that says a woman, Lucia as sometimes read
+		assertEquals(true, Games.person("Wendy")?.female)
+		assertEquals(false, Games.person("Hank")?.female)
+		assertEquals('f', Games.crowdGender("Mother"))
+		assertEquals(true, Games.crowd("Bank Teller"))
+		assertSame(Games.person("lucia"), Games.person("Lucip"))
+		assertEquals("ar-LB-LaylaNeural", Games.person("Lucia")?.voice)
 		// VI Translator's menus and help, as they wrote them
 		assertEquals("انتهى أمرك", Games.menu("WASTED"))
 		assertEquals("إعادة المحاولة من نقطة الحفظ", Games.menu("Retry checkpoint"))

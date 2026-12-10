@@ -194,7 +194,7 @@ object Dubber
 				crowd -> Voices.order(p.voiceDialect, heard != 'f').let { all ->
 					val taken = Voices.taken(c)
 					all.filter { it.id !in taken }.ifEmpty { all }.random() }
-				job.part.speaker != null -> Voices.voiceOf(c, job.part.speaker, heard, p.voiceDialect)
+				job.part.speaker != null -> Voices.voiceOf(c, job.part.speaker, heard, p.voiceDialect, named)
 				else -> Voices.order(p.voiceDialect, heard != 'f').first()
 			}
 		}

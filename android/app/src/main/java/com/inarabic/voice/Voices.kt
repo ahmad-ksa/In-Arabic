@@ -57,7 +57,8 @@ object Voices
 	{
 		val o = load(c)
 		val heard = o.keys().asSequence().mapNotNull { k -> o.optJSONObject(k)?.let { Person(k, it.optString("name", k), it.optString("voice"), it.optBoolean("fixed"), it.optInt("m"), it.optInt("f")) } }.toList()
-		val game = com.inarabic.translate.Games.active?.people.orEmpty()
+		val game = com.inarabic.translate.Games.active?.people.orEmpty().toList()
+			.distinctBy { it.second } // «Lucip» is Lucia as the letters are sometimes read: one person, listed once
 			.filter { (k, gp) -> gp.voice != null && heard.none { it.key == k && it.fixed } }
 			.map { (k, gp) -> Person(k, k.replaceFirstChar { it.uppercase() }, gp.voice!!, false, 0, 0) }
 		return (game + heard.filter { h -> game.none { it.key == h.key } }).sortedBy { it.name.lowercase() }
@@ -97,7 +98,7 @@ object Voices
 	 * The voice of the character [name], who just spoke with a voice heard as [heard] ('m', 'f' or null). A new
 	 * character gets a voice no one else has; until [VOTES] lines are heard its man/woman can still change.
 	 */
-	@Synchronized fun voiceOf(c: Context, name: String, heard: Char?, accent: String): V
+	@Synchronized fun voiceOf(c: Context, name: String, heard: Char?, accent: String, named: Char? = null): V
 	{
 		val o = load(c)
 		val key = name.lowercase()
@@ -105,7 +106,8 @@ object Voices
 		var m = p.optInt("m"); var f = p.optInt("f")
 		if(!p.optBoolean("fixed") && m + f < VOTES) { if(heard == 'm') m++ else if(heard == 'f') f++ }
 		p.put("m", m).put("f", f)
-		val male = if(p.optBoolean("fixed")) byId(p.optString("voice"))?.male ?: true else m >= f
+		// the game saying a man or a woman ([named]) decides it, over what was heard (a voice heard wrong is put right)
+		val male = if(p.optBoolean("fixed")) byId(p.optString("voice"))?.male ?: true else named?.let { it == 'm' } ?: (m >= f)
 		var v = byId(p.optString("voice"))
 		if(v == null || (!p.optBoolean("fixed") && v.male != male))
 		{

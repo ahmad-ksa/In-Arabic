@@ -1,0 +1,587 @@
+# who speaks in GTA VI, for the dub, from the names VI Translator lists (gta6_names_ar.tsv): Name<TAB>kind.
+# m / f: one of the game's people, a man / a woman (a voice of their own, kept); crowd: a passer-by or a role
+# («Bank Teller»), someone else each line, crowd-m / crowd-f when the role says a man / a woman («Mother»), else as
+# the voice is heard; =jason / =lucia: their name as the game's letters are sometimes read («Lucip»).
+# The game file's own people and crowd (Games.kt) come first. Not here: groups, pairs, and names that say nothing of
+# a man or a woman (heard once, then kept).
+Abe	m
+Abel	m
+Accomplice	crowd
+Actor	crowd
+Admin	crowd
+Aggressor	crowd
+Alan	m
+Ali	m
+Alvan	m
+Andre Ye	m
+Andrea	f
+Andreina	f
+Andrew	m
+Andrés	m
+Andy	m
+Annabelle	f
+Announcer	crowd
+Arlo	m
+Arnold	m
+Assistant	crowd
+Associate Production Coordinator	crowd
+Atreus	m
+Attacker	crowd
+Attendant	crowd
+ATV Rider	crowd
+Authenticator	crowd
+Automated Voice	crowd
+Aviator	crowd
+Bachelorette	crowd-f
+Bagman	crowd-m
+Bank Manager	crowd
+Bank Teller	crowd
+Barry	m
+Bassist	crowd
+Beach Goer	crowd
+Beachgoer	crowd
+Beau	m
+Beau Carson	m
+Beelzebub	m
+Beggar	crowd
+Benicio	m
+Bert	m
+Bianca Celestino	f
+Big Mike	m
+Biker	crowd
+Billionaire	crowd
+Bird	crowd
+Bledar	m
+Boat Owner	crowd
+Boater	crowd
+Bob	m
+Bodega the DJ	m
+Bodybuilder	crowd
+Bones	m
+Book Club Member	crowd
+Booker	crowd
+Boss	crowd
+Bouncer	crowd
+Boyfriend	crowd-m
+Brad	m
+Brainwashing Voice	crowd
+Bret	m
+Bret Vogel	m
+Briana	f
+Bride	crowd-f
+Brien	m
+Brittney	f
+Buck Wilder	m
+Bunjee Jumper	crowd
+Burim	m
+Businessman	crowd-m
+Buyer	crowd
+Bystander	crowd
+Caden	m
+Caden O	m
+Caleb	m
+Caller	crowd
+Camera Operator	crowd
+Cameraman	crowd-m
+Cameron	crowd
+Camila	f
+Car Squatter	crowd
+Car Surfer	crowd
+Cartel Captain	crowd
+Cartel Member	crowd
+Cartel Security	crowd
+Carter	m
+Cassie	f
+Castro	m
+Cat	crowd
+Cecilia	f
+Celebrity	crowd
+Celine	f
+Cellmate	crowd
+Cerise	f
+Charles	m
+Chase	m
+Chef	crowd
+Chester Fuller	m
+Chimp	crowd
+Chronos	m
+Chuck	m
+Cisco	m
+Civilian	crowd
+Cleaner	crowd
+Client	crowd
+Client's Associate	crowd
+Clint	m
+Clubber	crowd
+CO Wilson	m
+Coast Guard	crowd
+Coastguard	crowd
+Colby	m
+Commentary	crowd
+Companion	crowd
+Computer	crowd
+Construction Worker	crowd
+Consultant	crowd
+Cook	crowd
+Crazed Man	crowd-m
+Crazed Woman	crowd-f
+Criminal	crowd
+Crowd Member	crowd
+Cullen	m
+Customer	crowd
+Cyclist	crowd
+César	m
+Dairy Farmer	crowd
+Danny	m
+Dante	m
+Dardan	m
+Darianna	f
+Daughter	crowd-f
+Dave	m
+Dealer	crowd
+Dealer's Goon	crowd
+Demon	crowd
+Deputy	crowd
+Detainee	crowd
+Devil's Dozen Contact	crowd
+Diego	m
+Director	crowd
+Dirty Cop	crowd
+Dispatch	crowd
+Dispatcher	crowd
+DJ Clipse	m
+DJ Pretzel	m
+Dobbs	m
+Doctor	crowd
+Dog	crowd
+Domestobot	crowd
+Domingo	m
+Donatello	m
+Donnie	m
+Dook's Guy	crowd
+Doorman	crowd-m
+Doris	f
+Doug	m
+Drag Queen	crowd
+Drummer	crowd
+Drunk	crowd
+Drunken Man	crowd-m
+Ecologist	crowd
+Eddie	crowd
+EJ	m
+Elonzo	m
+Emcee	crowd
+Emelda	f
+Emilio	m
+Employee	crowd
+Enemy	crowd
+Enemy Leader	crowd
+Enforcer	crowd
+Enrique Romero	m
+Erjon	m
+Ernesto	m
+Estate Agent	crowd
+Eucia	=lucia
+Evelyn	f
+Fan	crowd
+FAP Guerilla	crowd
+Farmer	crowd
+Felipe	m
+Felix	m
+Fernando	m
+FIB Agent	crowd
+Filmer	crowd
+Final Chapter Leader	crowd
+Final Chapter Member	crowd
+Firefighter	crowd
+Fisherman	crowd-m
+Fitzroy	m
+Florencio	m
+Floyd Martin	m
+Francisco	m
+Frank	m
+Fred	m
+Freddie	m
+Friend	crowd
+Gabriel	m
+Gal	crowd-f
+Galecki	m
+Gang Member	crowd
+Gene	m
+Ghost	crowd
+Gil	m
+Giorgio	m
+Girl	crowd-f
+Girlfriend	crowd-f
+Grandchild	crowd
+Ground Crew	crowd
+Grunt	crowd
+Guardia Brother	crowd
+Guest	crowd
+Guest Services	crowd
+Gun Nut	crowd
+Gunman	crowd-m
+Gustavo	m
+Guy	crowd-m
+Gymgoer	crowd
+Hairdresser	crowd
+Hammer Lady	f
+Handler	crowd
+Hank	m
+Harvey	m
+Hector	m
+Heiress	crowd-f
+Heli Dispatch	crowd
+Helicopter Dispatch	crowd
+Hiker	crowd
+Hitman	m
+Hitman Herbert	m
+HOA Rep	crowd
+Hollow Earther	crowd
+Homeless Attorney	crowd
+Hoodlum	crowd
+Horatio	m
+Host	crowd
+Hostage-taker	crowd
+Hostess	crowd-f
+Hotel Guest	crowd
+Hugh	m
+Hunter	crowd
+Husband	crowd-m
+IAA	crowd
+Ian	m
+Igucia	=lucia
+Influencer	crowd
+Inmate	crowd
+Instructor	crowd
+Intercom	crowd
+Interviewer	crowd
+Intruder	crowd
+Investor	crowd
+Italian	crowd
+J-Wang	m
+Jack Hoffman	m
+Jack Of Hearts	crowd
+Jacki	f
+Jackson	m
+Jada Watts	f
+Janet	f
+Jasen	=jason
+Jasir	m
+Jaso'n	=jason
+Jasoo	=jason
+Jaylah	f
+Jeff	m
+Jenna	f
+Jenny	f
+Jeremy	m
+Jerenny	m
+Jescn	=jason
+Jeson	=jason
+Jimmy	m
+Jimmy's Friend	crowd
+JK	m
+Joey	m
+Jordy	m
+José	m
+Jpson	=jason
+Juan Carlos	m
+Judd	m
+Judge	crowd
+Judge Screech	m
+Junkie	crowd
+Kamal	m
+Kandi	f
+Karim	m
+Kat	f
+KD	m
+Kent	m
+Kenton	m
+Kevin	m
+Kid	crowd
+Kingpin	m
+Kirk	m
+Kodak	m
+Kolt	crowd
+Kolt Leader	crowd
+Kordell	m
+Kordell's Wife	crowd-f
+Kyle	m
+Kylie	f
+L Licia	=lucia
+Lady	crowd-f
+Landlord	crowd
+Lauren	f
+LaVaughn	m
+Leader	crowd
+Leif Åland	m
+Levi	m
+Lexy Campbell	f
+Lieutenant	crowd
+Little Sam	m
+Liz	f
+Loader	crowd
+Lookout	crowd
+Lorena	f
+Lori	f
+Lucie	f
+Lucip	=lucia
+Ludia	=lucia
+Luis	m
+Lupia	=lucia
+Luqia	=lucia
+Lycia	=lucia
+Male Fan	crowd-m
+Maleek	m
+Maleek Rivers	m
+Man	crowd-m
+Manager	crowd
+Mandy	f
+Manny Muscles	m
+Manuel	m
+Marcel	m
+Marco	m
+Marine	crowd
+Mario	m
+Marlon	m
+Marshall	m
+Marta	f
+Marv	m
+Maryam	f
+Mascot	crowd
+Matthias	m
+Mattia	m
+Matty	m
+Mechanic	crowd
+Megan	f
+Merc	crowd
+Merman	m
+Mia	f
+Micky	m
+Middleman	crowd
+Minimart Weirdo	crowd
+Miss Mojo	f
+Mister Mangrove	m
+Mitch	m
+Mobster	crowd
+Model	crowd
+Molly	f
+Mother	crowd-f
+Ms. Sharleen	f
+Mugger	crowd
+Mutandis Agent	crowd
+Méndez	m
+Narrator	crowd
+Nason	=jason
+Natalie	f
+Nate	m
+Nayib	m
+Neighbor	crowd
+Nicole	f
+Noah	m
+NOOSE	crowd
+Nurse	crowd
+O Brian	m
+Officer	crowd
+Officer Gutierrez	m
+Officer Jackson	m
+Oil Baron	crowd
+Old Man	crowd-m
+Omar	m
+Onlooker	crowd
+Opponent	crowd
+Owner	crowd
+Papa Audacity	m
+Paramedic	crowd
+Parole Officer	crowd
+Parrot	crowd
+Partygoer	crowd
+Pason	=jason
+Passenger	crowd
+Passerby	crowd
+Patient	crowd
+Patron	crowd
+Patty	f
+Paul	m
+Paulo	m
+Peewee Staff	crowd
+Peggy	f
+Penelope	f
+Pepe	m
+Pete	m
+Petra	f
+Pharmacist	crowd
+Phonecall Recording	crowd
+Pianist	crowd
+Pilot	crowd
+Pilot Pete	m
+Podcast Guru	crowd
+Police	crowd
+Prankster	crowd
+President Russo	m
+Pricilla	f
+Prison Guard	crowd
+Prison Recording	crowd
+Prisoner	crowd
+Producer	crowd
+Prosecutor	crowd
+Protester	crowd
+Racer	crowd
+Radio	crowd
+Rafa	m
+Raina	f
+Randy	m
+Ranger	crowd
+Raph	m
+Raymond	m
+Real Estate Agent	crowd
+Receptionist	crowd
+Recruit	crowd
+Reporter	crowd
+Reseller	crowd
+Rhonda	f
+Ricardo	m
+Ricky	m
+Rider	crowd
+Rita	f
+Rob	m
+Robber	crowd
+Robot	crowd
+Robot Voice	crowd
+Rocco's Handler	crowd
+Rochelle	f
+Rocky	m
+Rodney	m
+Rolo	m
+Rondell	m
+Ronny	m
+Roxy	f
+Royce	m
+Rude Fan	crowd
+Runner	crowd
+Ryleigh	f
+Sahara AI	crowd
+Sal	m
+Salesman	crowd-m
+Saleswoman	crowd-f
+Sam	m
+Sam B	m
+Samantha	f
+Santiago	m
+Santino	m
+Sasha	f
+Savon	m
+Saxophonist	crowd
+Scarlett	f
+Scav	crowd
+Scientist	crowd
+Scumbag	crowd
+Seashark Dog	crowd
+Security	crowd
+Security System	crowd
+Self Driving Car	crowd
+Selina	crowd
+Seller	crowd
+Sergeant Quacks	m
+Server	crowd
+Sexyy Red	f
+Shayna	f
+Shirley	f
+Shooter	crowd
+Silas	m
+Sir Todd Bancroft	m
+Smoker	crowd
+Smuggler	crowd
+Smuggler Leader	crowd
+Sniper	crowd
+Snitch	crowd
+Soap Woman	f
+Soldier	crowd
+Spectator	crowd
+Spirit	crowd
+Sprunk Scientist	crowd
+Sprunk Security	crowd
+Stefanie	f
+Stefanie Gates	f
+Steve	m
+Stevie J	m
+Store Manager	crowd
+Store Owner	crowd
+Stranaer	crowd
+Stripper	crowd
+Supervisor	crowd
+Suspect	crowd
+Suzette	f
+Swamp Creature	crowd
+Swamp Witch	f
+SWAT	crowd
+SWAT Leader	crowd
+Synthol User	crowd
+Table Lady	f
+Taxi Driver	crowd
+Teller	crowd
+The Gentrifier	crowd
+The Man	crowd-m
+The Other Man	crowd-m
+Thiago	m
+Thief	crowd
+Thug	crowd
+Tiger	crowd
+Tip Dollaz	m
+Tipline	crowd
+Todd	m
+Tommy	m
+Tough Guy	crowd-m
+Tow Truck Driver	crowd
+Trafficker	crowd
+Trainer	crowd
+Trapped Driver	crowd
+Troy	m
+Truck Driver	crowd
+Truckdriver	crowd
+Trucker	crowd
+Trunk Challenger	crowd
+Tyler	m
+Uason	=jason
+Undercover Cop	crowd
+Undercover Guard	crowd
+Uucia	=lucia
+Valentina	f
+Valet	crowd
+Vault Manager	crowd
+Vet	crowd
+Victim	crowd
+Vinny	m
+VIP	crowd
+Visitor	crowd
+Vocalist	crowd
+Voice	crowd
+Voicemail	crowd
+Voiceover	crowd
+Vucia	=lucia
+Vypertec	crowd
+Wade Howard	m
+Waiter	crowd
+Waitress	crowd-f
+Wanda	f
+Watcher	crowd
+Wells	m
+Wendy	f
+Wesley	m
+Wife	crowd-f
+Willy	m
+Woman	crowd-f
+Writer	crowd
+Yago	m
+Yard Sale Owner	crowd
+Yarelis	f
+Yasmani	m
+Yolanda	f
+Yvonne	f
+Zach	m
+ZARIA	f
+Zeek	m
+Zeitman	m
+Zeke	m
+Zoe	f
+Zoey	f
