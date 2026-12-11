@@ -266,6 +266,7 @@ class StreamActivity : AppCompatActivity()
 	override fun onResume()
 	{
 		super.onResume()
+		leftPip = false // back on screen full size
 		applyGameSound()
 		hideSystemUI()
 		viewModel.session.resume()
@@ -273,10 +274,17 @@ class StreamActivity : AppCompatActivity()
 
 	// the stream stops only when the app can't be seen: a window over it (the phone's volume warning, the
 	// notifications pulled down) or the small floating window leave it going
+	// the small window: shown now; left it (closed or opened back) and not yet back on screen
+	private var inPipWindow = false
+	private var leftPip = false
+
 	override fun onStop()
 	{
 		super.onStop()
 		viewModel.session.pause()
+		// the small window closed: some phones stop the screen before saying the window is gone, some after (that
+		// case: onPictureInPictureModeChanged). Either way it ends here, its task too
+		if(inPipWindow || leftPip) finishAndRemoveTask()
 	}
 
 	// ---- leaving the app (home, another app): the stream becomes a small floating window, like a video, and the
@@ -299,6 +307,8 @@ class StreamActivity : AppCompatActivity()
 	override fun onPictureInPictureModeChanged(inPip: Boolean, newConfig: android.content.res.Configuration)
 	{
 		super.onPictureInPictureModeChanged(inPip, newConfig)
+		inPipWindow = inPip
+		if(!inPip) leftPip = true
 		// the small window was closed (not opened back to full screen): the stream screen and its own task go with it.
 		// Left stopped, its empty task was what came back when you opened the app again (a blank screen)
 		if(!inPip && lifecycle.currentState == androidx.lifecycle.Lifecycle.State.CREATED) { finishAndRemoveTask(); return }
