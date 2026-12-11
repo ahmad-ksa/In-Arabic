@@ -1310,15 +1310,29 @@ class CaptionEngine(
 		val cell = 8
 		val w = frame.width / cell; val h = minOf(bottom, frame.height) / cell
 		if(w < 8 || h < 4) return emptyList()
-		// 4 × 4 points of each cell; a whole row of the picture at a time
+		// 4 × 4 points of each cell; a whole row of the picture at a time. A cell's colour: its dark points' average
 		val count = IntArray(w * h)
+		val rs = IntArray(w * h); val gs = IntArray(w * h); val bs = IntArray(w * h)
 		val row = IntArray(frame.width)
 		for(cy in 0 until h) for(sy in 0 until 4)
 		{
 			frame.getPixels(row, 0, frame.width, 0, cy * cell + sy * 2 + 1, frame.width, 1)
-			for(cx in 0 until w) for(sx in 0 until 4) if(lum(row[cx * cell + sx * 2 + 1]) < 110) count[cy * w + cx]++
+			for(cx in 0 until w) for(sx in 0 until 4)
+			{
+				val c = row[cx * cell + sx * 2 + 1]
+				if(lum(c) >= 110) continue
+				val i = cy * w + cx
+				count[i]++; rs[i] += android.graphics.Color.red(c); gs[i] += android.graphics.Color.green(c); bs[i] += android.graphics.Color.blue(c)
+			}
 		}
 		val dark = BooleanArray(w * h) { count[it] >= 7 }
+		// a box is one colour: next cells join it only when theirs is close (a tip over a dark picture, the dark blue
+		// of a painting behind it, stays apart from it)
+		fun near(i: Int, j: Int): Boolean
+		{
+			val ni = count[i]; val nj = count[j]
+			return kotlin.math.abs(rs[i] / ni - rs[j] / nj) < 20 && kotlin.math.abs(gs[i] / ni - gs[j] / nj) < 20 && kotlin.math.abs(bs[i] / ni - bs[j] / nj) < 20
+		}
 		val seen = BooleanArray(w * h)
 		val out = ArrayList<android.graphics.RectF>()
 		val stack = IntArray(w * h)
@@ -1333,7 +1347,7 @@ class CaptionEngine(
 				val i = stack[--top]; n++
 				val x = i % w; val y = i / w
 				x0 = minOf(x0, x); x1 = maxOf(x1, x); y0 = minOf(y0, y); y1 = maxOf(y1, y)
-				fun push(j: Int) { if(dark[j] && !seen[j]) { seen[j] = true; stack[top++] = j } }
+				fun push(j: Int) { if(dark[j] && !seen[j] && near(i, j)) { seen[j] = true; stack[top++] = j } }
 				if(x > 0) push(i - 1); if(x < w - 1) push(i + 1); if(y > 0) push(i - w); if(y < h - 1) push(i + w)
 			}
 			val bw = x1 - x0 + 1; val bh = y1 - y0 + 1

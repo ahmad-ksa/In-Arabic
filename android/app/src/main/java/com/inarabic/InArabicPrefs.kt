@@ -93,7 +93,7 @@ class InArabicPrefs(context: Context)
 	val scanScreen get() = mode == "menus" || mode == "tasks" || mode == "all"
 	/** reading the whole picture keeps only game words and button prompts (no signs, no shop boards) */
 	val scanOnlyPrompts get() = mode == "menus"
-	/** «الحوار + المهمات»: of the dialogue, only what someone named says; of the picture, only its dark boxes */
+	/** «الحوار + المهمات + التعليمات»: of the dialogue, only what someone named says; of the picture, only its dark boxes */
 	val namedAndBoxes get() = mode == "tasks"
 	/** game sound on the phone (off: the TV plays it) */
 	var phoneAudio

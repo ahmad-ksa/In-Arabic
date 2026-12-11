@@ -14,7 +14,7 @@
     </string-array>
     <!-- what is translated (InArabicPrefs.mode): the settings and the menu in the stream show this one list -->
     <string-array name="ia_mode_names">
-        <item>الحوار بس</item><item>مربعات القراءة بس (الحوار والمربعات اللي رسمتها)</item><item>الحوار + المهمات (الحوار اللي قبله اسم المتكلم + المربعات السوداء)</item><item>الحوار + القوائم (مربعاتك + الأزرار والتعليمات في الشاشة)</item><item>كل الشاشة (حتى اللوحات)</item>
+        <item>الحوار بس</item><item>مربعات القراءة بس (الحوار والمربعات اللي رسمتها)</item><item>الحوار + المهمات + التعليمات (الحوار اللي قبله اسم المتكلم + المربعات السوداء: مهمات الخريطة ونصائح اللعبة)</item><item>الحوار + القوائم (مربعاتك + الأزرار والتعليمات في الشاشة)</item><item>كل الشاشة (حتى اللوحات)</item>
     </string-array>
     <string-array name="ia_mode_values" translatable="false">
         <item>dialog</item><item>zones</item><item>tasks</item><item>menus</item><item>all</item>
