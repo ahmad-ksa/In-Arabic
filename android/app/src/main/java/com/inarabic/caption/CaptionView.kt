@@ -37,6 +37,14 @@ class CaptionView @JvmOverloads constructor(context: Context, attrs: android.uti
 	class Side(val text: String, val box: FloatArray, val spans: List<IntArray> = emptyList(), val fg: Int = Color.WHITE, val bg: Int = Color.BLACK)
 	var sides: List<Side> = emptyList()
 		set(v) { field = v; invalidate() }
+	/** «الحوار + المهمات»: the game's dark boxes, each drawn whole in Arabic (right to left), with the game's icons and
+	 * values cut from the picture */
+	class BoxEl(val r: FloatArray, val text: String?, val img: android.graphics.Bitmap?, val fg: Int, val lineH: Float, val para: Boolean, val icons: List<android.graphics.Bitmap>)
+	class Box(val r: FloatArray, val bg: Int, val els: List<BoxEl>)
+	var boxes: List<Box> = emptyList()
+		set(v) { field = v; invalidate() }
+	private val hideBoxes = Runnable { boxes = emptyList() }
+
 	/** the lens's translations: each over its English, with the English's own letter and background colours */
 	class Lens(val text: String, val box: FloatArray, val color: Int, val bg: Int, val spans: List<IntArray>)
 	var lens: List<Lens> = emptyList()
@@ -197,6 +205,26 @@ class CaptionView @JvmOverloads constructor(context: Context, attrs: android.uti
 			}
 			"notice" -> banner(o.optString("text"))
 			"sideclear" -> { timers.removeCallbacks(hideSide); sides = emptyList() }
+			"boxes" ->
+			{
+				fun png(b64: String) = try { val a = android.util.Base64.decode(b64, 0); android.graphics.BitmapFactory.decodeByteArray(a, 0, a.size) } catch(e: Exception) { null }
+				fun rect(a: org.json.JSONArray?) = a?.takeIf { it.length() >= 4 }?.let { FloatArray(4) { i -> it.optDouble(i).toFloat() } }
+				fun c(o: org.json.JSONObject, k: String, d: Int) = try { Color.parseColor(o.optString(k)) } catch(e: Exception) { d }
+				val arr = o.optJSONArray("boxes")
+				boxes = if(arr == null) emptyList() else (0 until arr.length()).mapNotNull { i ->
+					val b = arr.optJSONObject(i) ?: return@mapNotNull null
+					val els = b.optJSONArray("els")
+					Box(rect(b.optJSONArray("r")) ?: return@mapNotNull null, c(b, "bg", Color.BLACK), if(els == null) emptyList() else (0 until els.length()).mapNotNull { j ->
+						val e = els.optJSONObject(j) ?: return@mapNotNull null
+						val icons = e.optJSONArray("icons")
+						BoxEl(rect(e.optJSONArray("r")) ?: return@mapNotNull null, e.optString("ar").takeIf { e.has("ar") }, e.optString("img").takeIf { it.isNotEmpty() }?.let(::png),
+							c(e, "fg", Color.WHITE), e.optDouble("lh", 0.03).toFloat(), e.optBoolean("para"),
+							if(icons == null) emptyList() else (0 until icons.length()).mapNotNull { k -> png(icons.optString(k)) })
+					})
+				}
+				timers.removeCallbacks(hideBoxes); timers.postDelayed(hideBoxes, 15000)
+			}
+			"boxesclear" -> { timers.removeCallbacks(hideBoxes); boxes = emptyList() }
 			"panel" ->
 			{
 				panelTitle = o.optString("title")
@@ -528,6 +556,51 @@ class CaptionView @JvmOverloads constructor(context: Context, attrs: android.uti
 			// its look: the game's own background, your background, or none with a black edge
 			val bp = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = when(mLook) { "special" -> sd.bg; "box" -> mBg; else -> Color.TRANSPARENT } }
 			drawItem(canvas, sd.text, sd.spans, menuBox(sd.box), size, sd.fg, bp, mLook == "outline")
+		}
+
+		// the dark boxes: the box in its own colour over the English, then each thing in it where it goes
+		for(bx in boxes)
+		{
+			fun px(b: FloatArray) = menuBox(b).let { RectF(it[0] * w, it[1] * h, (it[0] + it[2]) * w, (it[1] + it[3]) * h) }
+			val area = px(bx.r)
+			canvas.drawRoundRect(area, h * 0.004f, h * 0.004f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = (bx.bg and 0xFFFFFF) or (0xF2 shl 24) })
+			for(e in bx.els)
+			{
+				val r = px(e.r)
+				if(e.img != null) { canvas.drawBitmap(e.img, null, r, Paint(Paint.FILTER_BITMAP_FLAG)); continue }
+				val t = e.text ?: continue
+				val k = menuBox(floatArrayOf(0f, 0f, 0f, e.lineH))[3]
+				val size0 = k * h * 0.8f * menuScale
+				fun styledWithIcons(size: Float): CharSequence
+				{
+					if(e.icons.isEmpty()) return t
+					val sb = android.text.SpannableStringBuilder(t)
+					for(ic in e.icons)
+					{
+						sb.append(" \uFFFC")
+						val d = android.graphics.drawable.BitmapDrawable(resources, ic)
+						val ih = (size * 1.1f).toInt().coerceAtLeast(1)
+						d.setBounds(0, 0, (ih * ic.width / ic.height.toFloat()).toInt().coerceAtLeast(1), ih)
+						sb.setSpan(android.text.style.ImageSpan(d, android.text.style.DynamicDrawableSpan.ALIGN_BASELINE), sb.length - 1, sb.length, 0)
+					}
+					return sb
+				}
+				textPaint.color = e.fg
+				val width = r.width().toInt().coerceAtLeast(20)
+				val l = if(e.para) fitLayout(styledWithIcons(size0), size0, width, area.bottom - r.top, Layout.Alignment.ALIGN_NORMAL, 0.5f)
+				else
+				{
+					// one line: smaller letters until it fits its place
+					var size = size0
+					textPaint.textSize = size
+					while(size > size0 * 0.5f && android.text.Layout.getDesiredWidth(styledWithIcons(size), textPaint) > width) { size *= 0.92f; textPaint.textSize = size }
+					layout(styledWithIcons(size), width, Layout.Alignment.ALIGN_NORMAL)
+				}
+				canvas.save()
+				canvas.translate(r.left, if(e.para) r.top else r.centerY() - l.height / 2f)
+				l.draw(canvas)
+				canvas.restore()
+			}
 		}
 
 		// panel (story summary): centred card
