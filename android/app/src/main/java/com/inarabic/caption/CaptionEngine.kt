@@ -326,12 +326,15 @@ class CaptionEngine(
 						val found = ArrayList<OcrRead>()
 						readArea(frame, Rect(0, 0, frame.width, (top * frame.height).toInt()), 0.014f, found, everyLine = true)
 						screenLineCount = lastLineCount
+						val boxes = if(prefs.namedAndBoxes) darkBoxes(frame, (top * frame.height).toInt()) else emptyList()
 						// "menus": only what the game draws for you (OPEN, Hold to skip, a button next to a word),
 						// not the world (restaurant boards, shop signs, posters)
 						all += when
 						{
 							// «الحوار + المهمات»: only the game's dark boxes (a place, a task on the map)
-							prefs.namedAndBoxes -> found.filter { r -> r.box?.let { inDarkBox(frame, it, r.bg) } == true }
+							prefs.namedAndBoxes -> found.filter { r -> r.box?.let { b -> boxes.any { it.contains(b[0] + b[2] / 2, b[1] + b[3] / 2) } } == true }
+								// a map full of names is not a PlayStation menu: what is counted is what is kept
+								.also { kept -> screenLineCount = kept.sumOf { it.text.count { c -> c == '\n' } + 1 } }
 							!prefs.scanOnlyPrompts -> found
 							else -> found.filter { r ->
 								val st = SideText.clean(r.text)
@@ -1061,19 +1064,52 @@ class CaptionEngine(
 		return (if(plainBehind(bmp, r)) fg else brightLetters(bmp, r)) to bg
 	}
 
-	/** a text ([b]: x, y, w, h of the picture; [bg]: the colour around it) in one of the game's dark boxes: an even
-	 * dark colour around it, not the scene; a band across the whole width (the tabs at the top) is not a box */
-	private fun inDarkBox(frame: Bitmap, b: FloatArray, bg: Int): Boolean
+	/**
+	 * The game's dark boxes in the picture above [bottom] (a place or a task on the map: «Janjak's Garage»,
+	 * «Speak with Tyrone»), in 0..1 of the picture. The picture in cells of 8 px: a cell is dark if most of it is
+	 * (letters are thin: a cell with a word in it stays dark); a box is a block of dark cells that fills its own
+	 * rectangle and touches no side of the picture (the band of tabs at the top does, and the sea, not square, does
+	 * not fill its rectangle).
+	 */
+	private fun darkBoxes(frame: Bitmap, bottom: Int): List<android.graphics.RectF>
 	{
-		if(lum(bg) > 70) return false
-		val r = Rect((b[0] * frame.width).toInt(), (b[1] * frame.height).toInt(), ((b[0] + b[2]) * frame.width).toInt(), ((b[1] + b[3]) * frame.height).toInt())
-		if(!plainBehind(frame, r)) return false
-		// the band the text lies on: as far as the same dark colour goes on its line, each way
-		val y = r.centerY().coerceIn(0, frame.height - 1)
-		fun same(x: Int) = kotlin.math.abs(lum(frame.getPixel(x, y)) - lum(bg)) < 20
-		var left = r.left.coerceIn(0, frame.width - 1); while(left > 0 && same(left - 1)) left -= 4.coerceAtMost(left)
-		var right = r.right.coerceIn(0, frame.width - 1); while(right < frame.width - 1 && same(right + 1)) right = minOf(frame.width - 1, right + 4)
-		return right - left < frame.width * 0.9f
+		val cell = 8
+		val w = frame.width / cell; val h = minOf(bottom, frame.height) / cell
+		if(w < 8 || h < 4) return emptyList()
+		// 4 × 4 points of each cell; a whole row of the picture at a time
+		val count = IntArray(w * h)
+		val row = IntArray(frame.width)
+		for(cy in 0 until h) for(sy in 0 until 4)
+		{
+			frame.getPixels(row, 0, frame.width, 0, cy * cell + sy * 2 + 1, frame.width, 1)
+			for(cx in 0 until w) for(sx in 0 until 4) if(lum(row[cx * cell + sx * 2 + 1]) < 75) count[cy * w + cx]++
+		}
+		val dark = BooleanArray(w * h) { count[it] >= 7 }
+		val seen = BooleanArray(w * h)
+		val out = ArrayList<android.graphics.RectF>()
+		val stack = IntArray(w * h)
+		for(start in dark.indices)
+		{
+			if(!dark[start] || seen[start]) continue
+			var top = 0; var n = 0
+			var x0 = w; var x1 = -1; var y0 = h; var y1 = -1
+			stack[top++] = start; seen[start] = true
+			while(top > 0)
+			{
+				val i = stack[--top]; n++
+				val x = i % w; val y = i / w
+				x0 = minOf(x0, x); x1 = maxOf(x1, x); y0 = minOf(y0, y); y1 = maxOf(y1, y)
+				fun push(j: Int) { if(dark[j] && !seen[j]) { seen[j] = true; stack[top++] = j } }
+				if(x > 0) push(i - 1); if(x < w - 1) push(i + 1); if(y > 0) push(i - w); if(y < h - 1) push(i + w)
+			}
+			val bw = x1 - x0 + 1; val bh = y1 - y0 + 1
+			if(x0 == 0 || x1 == w - 1 || y0 == 0) continue
+			if(bw < w * 0.08f || bw > w * 0.9f || bh < 4) continue
+			if(n < bw * bh * 0.8f) continue
+			out += android.graphics.RectF(x0 * cell / frame.width.toFloat(), y0 * cell / frame.height.toFloat(),
+				(x1 + 1) * cell / frame.width.toFloat(), (y1 + 1) * cell / frame.height.toFloat())
+		}
+		return out
 	}
 
 	/** the text has a background of its own (one even colour around it: a band, a box), not the moving scene */
