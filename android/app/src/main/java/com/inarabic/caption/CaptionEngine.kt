@@ -1081,6 +1081,9 @@ class CaptionEngine(
 	private class BoxPanel(var rect: android.graphics.RectF, val text: String, var agree: Int, val bg: Int, val els: List<BoxEl>)
 	{
 		val fixed get() = agree >= 2
+		val ready get() = els.all { it.english == null || it.arabic != null }
+		/** the same box read less fully, shown until this one is in Arabic (no gap, no flicker) */
+		var before: BoxPanel? = null
 	}
 	private val panels = ArrayList<BoxPanel>()
 	private var panelsSent = ""
@@ -1108,12 +1111,15 @@ class CaptionEngine(
 				lines += reads.size
 				val text = reads.joinToString("\n") { it.text.replace('\n', ' ') }
 				val old = panels.firstOrNull { overlap(it.rect, box) > 0.7f }
-				val keep = old != null && (text.isBlank() || old.fixed || sameWords(text, old.text) && text.length <= old.text.length)
+				val same = old != null && sameWords(text, old.text)
+				// the same box: kept (agreeing readings fix it); rebuilt only from a clearly fuller reading (a line the
+				// first one missed), before it is fixed
+				val fuller = same && !old!!.fixed && text.length > old.text.length * 1.25f
 				val panel = when
 				{
-					keep -> old!!.also { if(text == it.text) it.agree++ }
+					old != null && (text.isBlank() || same && !fuller) -> old.also { if(same) it.agree++ }
 					text.isBlank() -> continue
-					else -> panelOf(frame, box, reads, text).also { p -> if(old != null && sameWords(text, old.text)) p.agree = 1; translatePanel(p) }
+					else -> panelOf(frame, box, reads, text).also { p -> if(fuller) p.before = old!!.takeIf { it.ready } ?: old.before; translatePanel(p) }
 				}
 				panel.rect = box
 				now += panel
@@ -1144,7 +1150,12 @@ class CaptionEngine(
 		val els = ArrayList<BoxEl>()
 		for((i, p) in parts.withIndex())
 		{
-			if(!p.isText) { els += BoxEl(mirror(p.r), null, crop(frame, px(p.r)), p.read.fg, lineH(p.read.box!!), false, emptyList()); continue }
+			if(!p.isText)
+			{
+				// a value («$4,500», «1.02 mi») as the game draws it; a speck read as a letter, nothing
+				if(p.read.text.any { it.isDigit() || it == '$' }) els += BoxEl(mirror(p.r), null, crop(frame, px(p.r)), p.read.fg, lineH(p.read.box!!), false, emptyList())
+				continue
+			}
 			val own = inText[i].orEmpty().sortedWith(compareBy({ it.top }, { it.left })).mapNotNull { crop(frame, px(it)) }
 			els += BoxEl(mirror(p.r), p.read.text.replace('\n', ' '), null, p.read.fg, lineH(p.read.box!!), p.r.height() > lineH(p.read.box!!) * 1.6f, own)
 		}
@@ -1199,7 +1210,7 @@ class CaptionEngine(
 				val inside = texts.firstOrNull { it.first.contains(px, py) }
 				ink[y * w + x] = when
 				{
-					inside == null -> kotlin.math.abs(lum(c) - bl) > 45 || colored(c)
+					inside == null -> kotlin.math.abs(lum(c) - bl) > 80 || colored(c)
 					// a value («$4,500») is cut whole: nothing in it is an icon
 					!inside.second -> false
 					// in a text: a colour that is not its letters'
@@ -1213,13 +1224,14 @@ class CaptionEngine(
 		for(start in ink.indices)
 		{
 			if(!ink[start] || seen[start]) continue
-			var top = 0; var n = 0
+			var top = 0; var n = 0; var hue = 0
 			var ax = w; var bx = -1; var ay = h; var by = -1
 			stack[top++] = start; seen[start] = true
 			while(top > 0)
 			{
 				val i = stack[--top]; n++
 				val x = i % w; val y = i / w
+				if(colored(frame.getPixel(x0 + x * step, y0 + y * step))) hue++
 				ax = minOf(ax, x); bx = maxOf(bx, x); ay = minOf(ay, y); by = maxOf(by, y)
 				// 8 neighbours: an icon's thin parts hold together
 				for(dy in -1..1) for(dx in -1..1)
@@ -1232,6 +1244,8 @@ class CaptionEngine(
 			}
 			val bw = bx - ax + 1; val bh = by - ay + 1
 			if(bw < min || bh < min || bw > bh * 5 || bh > bw * 5 || bw > w / 2 || n < bw * bh / 6) continue
+			// white marks the size of a line are letters (read or not), not an icon; a picture (a face) is big
+			if(hue < n / 4 && bh * step < lineH * 1.8f) continue
 			out += Rect(x0 + ax * step, y0 + ay * step, x0 + (bx + 1) * step, y0 + (by + 1) * step)
 		}
 		return out
@@ -1256,7 +1270,7 @@ class CaptionEngine(
 	/** the boxes to the screens, when all of a box is in Arabic (and something changed) */
 	@Synchronized private fun sendPanels()
 	{
-		val ready = synchronized(panels) { panels.filter { p -> p.els.all { it.english == null || it.arabic != null } } }
+		val ready = synchronized(panels) { panels.mapNotNull { p -> if(p.ready) p.also { it.before = null } else p.before } }
 		val sig = ready.joinToString("|") { p -> p.text + "@" + (p.rect.left * 100).toInt() + "," + (p.rect.top * 100).toInt() }
 		if(sig == panelsSent) return
 		panelsSent = sig
