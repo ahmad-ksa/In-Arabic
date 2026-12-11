@@ -301,6 +301,10 @@ class CaptionEngine(
 				subSmall += lastSmall
 				if(read.text.isBlank() && got.text.isNotBlank()) { read = got; subGroups = lastGroups }
 			}
+			// «الحوار + المهمات»: only the lines someone named says («Jason: …»); anything else in the dialogue's place
+			// (an area's name, a notice, a task) is left
+			if(prefs.namedAndBoxes && read.text.isNotBlank())
+				read = read.copy(text = read.text.split('\n').filter { com.inarabic.voice.DubLines.speaker(it) != null }.joinToString("\n"))
 			// side frames (tasks, prompts, messages) and, if on, the whole picture: read less often
 			val t1 = System.currentTimeMillis()
 			if(t1 - lastScreenRead > 400)
@@ -324,10 +328,16 @@ class CaptionEngine(
 						screenLineCount = lastLineCount
 						// "menus": only what the game draws for you (OPEN, Hold to skip, a button next to a word),
 						// not the world (restaurant boards, shop signs, posters)
-						all += if(!prefs.scanOnlyPrompts) found else found.filter { r ->
-							val st = SideText.clean(r.text)
-							st != null && (st.button != null || com.inarabic.translate.Glossary.lookup(st.text) != null ||
-								st.text.split(Regex("\\s+")).size >= 8) // a help box or a description, not a sign
+						all += when
+						{
+							// «الحوار + المهمات»: only the game's dark boxes (a place, a task on the map)
+							prefs.namedAndBoxes -> found.filter { r -> r.box?.let { inDarkBox(frame, it, r.bg) } == true }
+							!prefs.scanOnlyPrompts -> found
+							else -> found.filter { r ->
+								val st = SideText.clean(r.text)
+								st != null && (st.button != null || com.inarabic.translate.Glossary.lookup(st.text) != null ||
+									st.text.split(Regex("\\s+")).size >= 8) // a help box or a description, not a sign
+							}
 						}
 					}
 				}
@@ -1049,6 +1059,21 @@ class CaptionEngine(
 	{
 		val (fg, bg) = lineColors(bmp, r)
 		return (if(plainBehind(bmp, r)) fg else brightLetters(bmp, r)) to bg
+	}
+
+	/** a text ([b]: x, y, w, h of the picture; [bg]: the colour around it) in one of the game's dark boxes: an even
+	 * dark colour around it, not the scene; a band across the whole width (the tabs at the top) is not a box */
+	private fun inDarkBox(frame: Bitmap, b: FloatArray, bg: Int): Boolean
+	{
+		if(lum(bg) > 70) return false
+		val r = Rect((b[0] * frame.width).toInt(), (b[1] * frame.height).toInt(), ((b[0] + b[2]) * frame.width).toInt(), ((b[1] + b[3]) * frame.height).toInt())
+		if(!plainBehind(frame, r)) return false
+		// the band the text lies on: as far as the same dark colour goes on its line, each way
+		val y = r.centerY().coerceIn(0, frame.height - 1)
+		fun same(x: Int) = kotlin.math.abs(lum(frame.getPixel(x, y)) - lum(bg)) < 20
+		var left = r.left.coerceIn(0, frame.width - 1); while(left > 0 && same(left - 1)) left -= 4.coerceAtMost(left)
+		var right = r.right.coerceIn(0, frame.width - 1); while(right < frame.width - 1 && same(right + 1)) right = minOf(frame.width - 1, right + 4)
+		return right - left < frame.width * 0.9f
 	}
 
 	/** the text has a background of its own (one even colour around it: a band, a box), not the moving scene */
