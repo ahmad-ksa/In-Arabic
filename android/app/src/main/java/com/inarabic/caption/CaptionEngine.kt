@@ -332,7 +332,7 @@ class CaptionEngine(
 						all += when
 						{
 							// «الحوار + المهمات»: only the game's dark boxes (a place, a task on the map)
-							prefs.namedAndBoxes -> found.filter { r -> r.box?.let { b -> boxes.any { it.contains(b[0] + b[2] / 2, b[1] + b[3] / 2) } } == true }
+							prefs.namedAndBoxes -> boxReads(boxes, found)
 								// a map full of names is not a PlayStation menu: what is counted is what is kept
 								.also { kept -> screenLineCount = kept.sumOf { it.text.count { c -> c == '\n' } + 1 } }
 							!prefs.scanOnlyPrompts -> found
@@ -1062,6 +1062,49 @@ class CaptionEngine(
 	{
 		val (fg, bg) = lineColors(bmp, r)
 		return (if(plainBehind(bmp, r)) fg else brightLetters(bmp, r)) to bg
+	}
+
+	/** what one dark box says: its first line ([title]: which place or task it is) and all of it, read whole ([fixed]) */
+	private class BoxText(var rect: android.graphics.RectF, var title: String, var text: String, var agree: Int, val fg: Int, val bg: Int, val lineH: Float)
+	{
+		val fixed get() = agree >= 2
+	}
+	private val boxTexts = ArrayList<BoxText>()
+
+	/**
+	 * Each dark box as one text: all the lines read inside it, top to bottom, drawn over the whole box. A reading
+	 * may miss a line (the map moves behind it): the box keeps the fullest reading, and once two readings agree it is
+	 * fixed, not read again, while the box is there with the same first line (another place: read anew).
+	 */
+	private fun boxReads(boxes: List<android.graphics.RectF>, found: List<OcrRead>): List<OcrRead>
+	{
+		fun overlap(a: android.graphics.RectF, b: android.graphics.RectF): Float
+		{
+			val i = android.graphics.RectF()
+			if(!i.setIntersect(a, b)) return 0f
+			return i.width() * i.height() / minOf(a.width() * a.height(), b.width() * b.height())
+		}
+		val now = ArrayList<BoxText>()
+		for(box in boxes)
+		{
+			val lines = found.filter { r -> r.box?.let { b -> box.contains(b[0] + b[2] / 2, b[1] + b[3] / 2) } == true }.sortedBy { it.box!![1] }
+			val text = lines.joinToString("\n") { it.text.replace('\n', ' ') }
+			val title = lines.firstOrNull()?.let { SubtitleTracker.key(it.text) }.orEmpty()
+			val old = boxTexts.firstOrNull { overlap(it.rect, box) > 0.7f }
+			val st = when
+			{
+				old == null || (title.isNotEmpty() && title != old.title) ->
+					if(text.isBlank()) continue else BoxText(box, title, text, 1, lines[0].fg, lines[0].bg, lineH(lines[0].box!!))
+				old.fixed || text.isBlank() -> old
+				text == old.text -> old.also { it.agree++ }
+				text.length > old.text.length -> old.also { it.text = text; it.agree = 1 }
+				else -> old
+			}
+			st.rect = box
+			now += st
+		}
+		boxTexts.clear(); boxTexts += now
+		return now.map { OcrRead(it.text, floatArrayOf(it.rect.left, it.rect.top, it.rect.width(), it.rect.height(), it.lineH), fg = it.fg, bg = it.bg) }
 	}
 
 	/**
