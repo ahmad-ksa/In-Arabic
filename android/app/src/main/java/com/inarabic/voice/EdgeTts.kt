@@ -145,7 +145,7 @@ object EdgeTts
 	fun warm(n: Int)
 	{
 		val missing = n - idle.count { !it.closed && it.isOpen && System.currentTimeMillis() - it.openedAt < KEEP_MS }
-		repeat(missing.coerceAtLeast(0)) { Thread { open(8000)?.let { idle.add(it) } }.start() }
+		repeat(missing.coerceAtLeast(0)) { com.inarabic.Safe.thread("voice connect") { open(8000)?.let { idle.add(it) } } }
 	}
 
 	/**

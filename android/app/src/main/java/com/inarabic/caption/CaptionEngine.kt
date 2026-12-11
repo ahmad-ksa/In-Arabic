@@ -59,7 +59,8 @@ class CaptionEngine(
 			// window is read as well as the full screen
 			val scale = maxWidth.toFloat() / w
 			val bmp = Bitmap.createBitmap((w * scale).toInt(), (h * scale).toInt(), Bitmap.Config.ARGB_8888)
-			suspendCancellableCoroutine { c ->
+			// a picture going away (the app left, the stream stopped) may never answer: the reading would wait for ever
+			kotlinx.coroutines.withTimeoutOrNull(1500) { suspendCancellableCoroutine { c ->
 				try
 				{
 					PixelCopy.request(surfaceView, bmp, { result ->
@@ -67,7 +68,7 @@ class CaptionEngine(
 					}, copyHandler)
 				}
 				catch(e: Exception) { bmp.recycle(); if(c.isActive) c.resume(null) }
-			}
+			} }
 		}
 	}
 

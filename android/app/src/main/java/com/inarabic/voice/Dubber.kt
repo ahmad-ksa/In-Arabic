@@ -86,7 +86,7 @@ object Dubber
 			PhoneTts.start(c)
 			if(InArabicPrefs(c).voiceOn) EdgeTts.warm(2)
 			val gen = ++generation
-			thread = Thread({ loop(gen) }, "dub").also { it.isDaemon = true; it.start() }
+			thread = com.inarabic.Safe.thread("dub") { loop(gen) }
 		}
 	}
 
@@ -271,18 +271,21 @@ object Dubber
 			val toScreens = p.voiceOut != "phone" && LinkServer.screens.isNotEmpty()
 			val toPhone = p.voiceOut != "tv" || !toScreens
 			// the screens get the whole line (when it has all come); the phone plays it as it comes
-			if(toScreens) Thread {
-				while(!sound.finished && gen == generation) Thread.sleep(20)
-				if(sound.ok && gen == generation) LinkServer.sendVoice(sound.mime, sound.bytes())
-			}.start()
-			if(toPhone) PhoneAudio.play(sound) { gen != generation }
-			else
-			{
-				// only the screens: the next one when this one is over there
-				while(!sound.finished && gen == generation) Thread.sleep(20)
-				val gap = maxOf(busyUntil, System.currentTimeMillis()) + sound.ms() + 150 - System.currentTimeMillis()
-				busyUntil = System.currentTimeMillis() + gap
-				if(gap > 0) Thread.sleep(gap)
+			// a fault playing one line ends that line only, not the dub
+			com.inarabic.Safe.run("dub play") {
+				if(toScreens) com.inarabic.Safe.thread("dub to screens") {
+					while(!sound.finished && gen == generation) Thread.sleep(20)
+					if(sound.ok && gen == generation) LinkServer.sendVoice(sound.mime, sound.bytes())
+				}
+				if(toPhone) PhoneAudio.play(sound) { gen != generation }
+				else
+				{
+					// only the screens: the next one when this one is over there
+					while(!sound.finished && gen == generation) Thread.sleep(20)
+					val gap = maxOf(busyUntil, System.currentTimeMillis()) + sound.ms() + 150 - System.currentTimeMillis()
+					busyUntil = System.currentTimeMillis() + gap
+					if(gap > 0) Thread.sleep(gap)
+				}
 			}
 		}
 	}
@@ -336,11 +339,11 @@ object Dubber
 	/** the settings: hear [voice] once on the phone */
 	fun preview(c: Context, voice: Voices.V)
 	{
-		Thread {
+		com.inarabic.Safe.thread("voice preview") {
 			PhoneTts.start(c)
 			var sound: Sound? = null
 			speak(c.applicationContext, "أهلًا، هذا صوتي في الترجمة", voice, InArabicPrefs(c).voiceRate) { sound = it }
 			sound?.let { PhoneAudio.play(it) { false } } ?: Diag.add("dub preview failed (${EdgeTts.lastError})")
-		}.start()
+		}
 	}
 }

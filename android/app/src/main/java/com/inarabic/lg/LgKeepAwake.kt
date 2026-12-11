@@ -67,7 +67,7 @@ object LgKeepAwake
 	@Synchronized fun pressNow(context: Context)
 	{
 		appContext = context.applicationContext
-		if(tvs.isNotEmpty()) { for(tv in tvs.values) timer.execute { tv.press() }; return }
+		if(tvs.isNotEmpty()) { for(tv in tvs.values) timer.execute { com.inarabic.Safe.run("LG press") { tv.press() } }; return }
 		prefs().getString("last_ip", null)?.let { start(context, it) } // the pointer socket presses once it opens
 	}
 
@@ -80,7 +80,7 @@ object LgKeepAwake
 	{
 		appContext = context.applicationContext
 		if(com.inarabic.link.LinkServer.hasLgScreen()) return
-		Thread {
+		com.inarabic.Safe.thread("find LG TVs") {
 			val ips = LinkedHashSet<String>()
 			hint?.takeIf { it.isNotBlank() }?.let { ips += it }
 			prefs().getString("last_ip", null)?.let { ips += it }
@@ -94,7 +94,7 @@ object LgKeepAwake
 					tv.wantLaunch(foregroundOnly)
 				}
 			}
-		}.start()
+		}
 	}
 
 	/** LG TVs on the home network: they answer an SSDP search for their second-screen service */

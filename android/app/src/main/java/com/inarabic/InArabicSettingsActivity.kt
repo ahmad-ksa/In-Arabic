@@ -252,7 +252,7 @@ class InArabicSettingsActivity : AppCompatActivity()
 			if(lines.isEmpty()) { Toast.makeText(ctx, "لا توجد أسطر محفوظة من آخر جلسة", Toast.LENGTH_LONG).show(); return }
 			val wait = AlertDialog.Builder(ctx).setMessage("جارٍ تلخيص القصة…").show()
 			lifecycleScope.launch {
-				val text = withContext(Dispatchers.Default) {
+				val text = withContext(Dispatchers.Default) { runCatching {
 					val t = Translator(prefs)
 					val r = t.ask(
 						"أنت تلخّص قصة لعبة فيديو للاعب عربي. اكتب ملخصًا عربيًا واضحًا في 5 إلى 8 جمل لما حدث في هذه الجلسة " +
@@ -260,7 +260,7 @@ class InArabicSettingsActivity : AppCompatActivity()
 						lines.takeLast(250).joinToString("\n") { it.first })
 					t.close()
 					r
-				} ?: ("آخر ما قيل في الجلسة:\n\n" + lines.takeLast(12).joinToString("\n") { "• " + it.second })
+				}.getOrNull() } ?: ("آخر ما قيل في الجلسة:\n\n" + lines.takeLast(12).joinToString("\n") { "• " + it.second })
 				wait.dismiss()
 				AlertDialog.Builder(ctx).setTitle("ملخص آخر جلسة")
 					.setView(ScrollView(ctx).apply { addView(TextView(ctx).apply { this.text = text; textSize = 17f; setPadding(48, 32, 48, 32) }) })

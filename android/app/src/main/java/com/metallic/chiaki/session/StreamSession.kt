@@ -38,17 +38,28 @@ class StreamSession(val connectInfo: ConnectInfo, val logManager: LogManager, va
 		}
 	}
 
+	// ---- the native session is opened and closed on its own thread, one after another: closing waits for its
+	// threads (seconds when the network is slow), which on the screen's thread froze the app («لا يستجيب») ----
+	private val worker = java.util.concurrent.Executors.newSingleThreadExecutor()
+	private val main = android.os.Handler(android.os.Looper.getMainLooper())
+	/** a session being opened on [worker] (not yet in [session]) */
+	private var opening = false
+	/** it was stopped while being opened: closed as soon as it is open */
+	private var stopWhenOpen = false
+
 	fun shutdown()
 	{
+		_state.value = StreamStateIdle
+		if(opening) { stopWhenOpen = true; return }
+		val s = session ?: return
+		session = null
 		// a stop asked for here is not the console ending the stream: its quit, coming later, would close the
 		// stream screen (or end the new connection a reconnect just made)
-		session?.eventCallback = null
-		session?.stop()
-		session?.dispose()
-		session = null
-		_state.value = StreamStateIdle
-		//surfaceTexture?.release()
+		s.eventCallback = null
+		close(s)
 	}
+
+	private fun close(s: Session) = worker.execute { s.stop(); s.dispose() }
 
 	fun pause()
 	{
@@ -57,22 +68,35 @@ class StreamSession(val connectInfo: ConnectInfo, val logManager: LogManager, va
 
 	fun resume()
 	{
-		if(session != null)
+		stopWhenOpen = false
+		if(session != null || opening)
 			return
-		try
-		{
-			val session = Session(connectInfo, logManager.createNewFile().file.absolutePath, logVerbose)
-			_state.value = StreamStateConnecting
-			session.eventCallback = this::eventCallback
-			session.start()
-			val surface = surface
-			if(surface != null)
-				session.setSurface(surface)
-			this.session = session
-		}
-		catch(e: CreateError)
-		{
-			_state.value = StreamStateCreateError(e)
+		opening = true
+		_state.value = StreamStateConnecting
+		// after the one before is closed (the console takes one connection at a time)
+		worker.execute {
+			val opened: Any = try
+			{
+				Session(connectInfo, logManager.createNewFile().file.absolutePath, logVerbose).also {
+					it.eventCallback = this::eventCallback
+					it.start()
+				}
+			}
+			catch(e: CreateError) { e }
+			main.post {
+				opening = false
+				when
+				{
+					opened is CreateError -> _state.value = StreamStateCreateError(opened)
+					stopWhenOpen -> { stopWhenOpen = false; (opened as Session).eventCallback = null; close(opened) }
+					else ->
+					{
+						val session = opened as Session
+						surface?.let { session.setSurface(it) }
+						this.session = session
+					}
+				}
+			}
 		}
 	}
 
