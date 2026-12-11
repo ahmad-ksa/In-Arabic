@@ -58,5 +58,10 @@ class DubLinesTest
 	{
 		val p = DubLines.parts(listOf("Lucia: one", "two"), listOf("لوسيا: واحد اثنان"), DubLines.Speech.SAID)
 		assertEquals(1, p.size); assertEquals("واحد اثنان", p[0].arabic); assertEquals(2, p[0].end)
+
+		// the language a line is said in is shown, not said
+		val lang = DubLines.parts(listOf("Lucia: In Spanish: Let's go."), listOf("لوسيا: بالإسبانية: هيا بنا."), DubLines.Speech.SAID)
+		assertEquals("هيا بنا.", lang[0].arabic)
+		assertEquals("ماذا؟", DubLines.parts(listOf("Unknown Language: What?"), listOf("لغة غير معروفة: ماذا؟"), DubLines.Speech.SAID)[0].arabic)
 	}
 }
