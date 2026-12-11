@@ -1187,66 +1187,13 @@ class CaptionEngine(
 		return x.intersect(y).size >= minOf(x.size, y.size) * 0.6f
 	}
 
-	/**
-	 * The game's dark boxes in the picture above [bottom] (a place or a task on the map: «Janjak's Garage»,
-	 * «Speak with Tyrone»), in 0..1 of the picture. The picture in cells of 8 px: a cell is dark if most of it is
-	 * (letters are thin: a cell with a word in it stays dark); a box is a block of dark cells that fills its own
-	 * rectangle and touches no side of the picture (the band of tabs at the top does, and the sea, not square, does
-	 * not fill its rectangle).
-	 */
+	/** the game's dark boxes in the picture above [bottom] (px), in 0..1 of the picture ([DarkBoxes]) */
 	private fun darkBoxes(frame: Bitmap, bottom: Int): List<android.graphics.RectF>
 	{
-		val cell = 8
-		val w = frame.width / cell; val h = minOf(bottom, frame.height) / cell
-		if(w < 8 || h < 4) return emptyList()
-		// 4 × 4 points of each cell; a whole row of the picture at a time. A cell's colour: its dark points' average
-		val count = IntArray(w * h)
-		val rs = IntArray(w * h); val gs = IntArray(w * h); val bs = IntArray(w * h)
-		val row = IntArray(frame.width)
-		for(cy in 0 until h) for(sy in 0 until 4)
-		{
-			frame.getPixels(row, 0, frame.width, 0, cy * cell + sy * 2 + 1, frame.width, 1)
-			for(cx in 0 until w) for(sx in 0 until 4)
-			{
-				val c = row[cx * cell + sx * 2 + 1]
-				if(lum(c) >= 110) continue
-				val i = cy * w + cx
-				count[i]++; rs[i] += android.graphics.Color.red(c); gs[i] += android.graphics.Color.green(c); bs[i] += android.graphics.Color.blue(c)
-			}
-		}
-		val dark = BooleanArray(w * h) { count[it] >= 7 }
-		// a box is one colour: next cells join it only when theirs is close (a tip over a dark picture, the dark blue
-		// of a painting behind it, stays apart from it)
-		fun near(i: Int, j: Int): Boolean
-		{
-			val ni = count[i]; val nj = count[j]
-			return kotlin.math.abs(rs[i] / ni - rs[j] / nj) < 20 && kotlin.math.abs(gs[i] / ni - gs[j] / nj) < 20 && kotlin.math.abs(bs[i] / ni - bs[j] / nj) < 20
-		}
-		val seen = BooleanArray(w * h)
-		val out = ArrayList<android.graphics.RectF>()
-		val stack = IntArray(w * h)
-		for(start in dark.indices)
-		{
-			if(!dark[start] || seen[start]) continue
-			var top = 0; var n = 0
-			var x0 = w; var x1 = -1; var y0 = h; var y1 = -1
-			stack[top++] = start; seen[start] = true
-			while(top > 0)
-			{
-				val i = stack[--top]; n++
-				val x = i % w; val y = i / w
-				x0 = minOf(x0, x); x1 = maxOf(x1, x); y0 = minOf(y0, y); y1 = maxOf(y1, y)
-				fun push(j: Int) { if(dark[j] && !seen[j] && near(i, j)) { seen[j] = true; stack[top++] = j } }
-				if(x > 0) push(i - 1); if(x < w - 1) push(i + 1); if(y > 0) push(i - w); if(y < h - 1) push(i + w)
-			}
-			val bw = x1 - x0 + 1; val bh = y1 - y0 + 1
-			if(x0 == 0 || x1 == w - 1 || y0 == 0) continue
-			if(bw < w * 0.08f || bw > w * 0.9f || bh < 4) continue
-			if(n < bw * bh * 0.8f) continue
-			out += android.graphics.RectF(x0 * cell / frame.width.toFloat(), y0 * cell / frame.height.toFloat(),
-				(x1 + 1) * cell / frame.width.toFloat(), (y1 + 1) * cell / frame.height.toFloat())
-		}
-		return out
+		val rows = minOf(bottom, frame.height)
+		val px = IntArray(frame.width * rows)
+		frame.getPixels(px, 0, frame.width, 0, 0, frame.width, rows)
+		return DarkBoxes.find(px, frame.width, frame.height, rows).map { android.graphics.RectF(it[0], it[1], it[2], it[3]) }
 	}
 
 	/** the text has a background of its own (one even colour around it: a band, a box), not the moving scene */
