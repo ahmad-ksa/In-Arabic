@@ -33,6 +33,8 @@ class CaptionView @JvmOverloads constructor(context: Context, attrs: android.uti
 	/** texts found off to the side (mission title, button prompts): each drawn over its English one */
 	class Side(val text: String, val box: FloatArray, val spans: List<IntArray> = emptyList(), val fg: Int = Color.WHITE, val bg: Int = Color.BLACK)
 	var sides: List<Side> = emptyList()
+		// drawn as soon as they come (without it they waited for the next line or the clock: the menus came late)
+		set(v) { field = v; invalidate() }
 	/** «الحوار + المهمات»: the game's dark boxes, each drawn whole in Arabic (right to left), with the game's icons and
 	 * values cut from the picture (as the phone sends them) */
 	class BoxEl(val r: FloatArray, val text: String?, val img: android.graphics.Bitmap?, val fg: Int, val lineH: Float, val para: Boolean, val icons: List<android.graphics.Bitmap>)
