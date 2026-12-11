@@ -645,7 +645,7 @@ class CaptionEngine(
 	 */
 	private suspend fun itemArabic(text: String): String?
 	{
-		if(prefs.viMenus) com.inarabic.translate.Games.menu(text)?.let { return it }
+		com.inarabic.translate.Games.menu(text, prefs.viMenus)?.let { return it }
 		if(prefs.newSystem) return translator.quick(text)?.let { com.inarabic.translate.NewTranslator.plain(it) }
 		val g = com.inarabic.translate.Glossary.lookup(text)
 		val known = TranslationMemory.get(text)

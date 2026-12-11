@@ -307,9 +307,13 @@ class GamesTest
 		assertSame(Games.person("lucia"), Games.person("Lucip"))
 		assertEquals("ar-LB-LaylaNeural", Games.person("Lucia")?.voice)
 		// VI Translator's menus and help, as they wrote them
-		assertEquals("انتهى أمرك", Games.menu("WASTED"))
-		assertEquals("إعادة المحاولة من نقطة الحفظ", Games.menu("Retry checkpoint"))
-		assertEquals(null, Games.menu("Where are you going?"))
+		assertEquals("انتهى أمرك", Games.menu("WASTED", true))
+		assertEquals("إعادة المحاولة من نقطة الحفظ", Games.menu("Retry checkpoint", true))
+		assertEquals(null, Games.menu("Where are you going?", true))
+		// who can take a task, with the game's letter in a circle read before it, with VI Translator's menus off too
+		assertEquals("لجيسون فقط", Games.menu("J Jason only", false))
+		assertEquals("للوسيا فقط", Games.menu("Lucia only", false))
+		assertEquals("لجيسون ولوسيا مع بعض", Games.menu("J & L Jason & Lucia", false))
 	}
 
 	@Test fun speakerNameWrittenNotTranslated()

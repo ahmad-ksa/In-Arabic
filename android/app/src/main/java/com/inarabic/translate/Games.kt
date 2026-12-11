@@ -52,7 +52,10 @@ object Games
 		val voice: Map<String, String>,
 		/** the game's menus and help, hand-written in Arabic by VI Translator (by SubtitleTracker.key of the English),
 		 * used when «ترجمة القوائم من VI Translator» is on */
-		val menus: Map<String, String> = emptyMap())
+		val menus: Map<String, String> = emptyMap(),
+		/** the game's own words on screen that a translator gets wrong, always as written here (by SubtitleTracker.key
+		 * of the English): a task only Jason can do («Jason only», not «جايسون فقط» read as a name) */
+		val screen: Map<String, String> = emptyMap())
 
 	/** [people] and, where they have none, the game's other people listed in [path] (Name<TAB>m or f; =jason: the
 	 * name as the game's letters are sometimes read, the same person) */
@@ -620,7 +623,11 @@ object Games
 		voice = mapOf(
 			"دنك" to "دَنْك", "فيكي" to "فِيكِي", "لوسيا" to "لُوسِيَا", "جيسون" to "جَيْسُون", "فرانكي" to "فْرانْكِي",
 			"مارتن" to "مارْتِن", "براين" to "بْرايِن", "ديلايتس" to "دِيلايْتْس", "جيلهورن" to "جِيلْهُورْن", "ليلى" to "لَيْلى", "موزس" to "مُوزِس"),
-		menus = table("games/gta6_menus_ar.tsv").associate { (en, ar) -> SubtitleTracker.key(en) to ar })
+		menus = table("games/gta6_menus_ar.tsv").associate { (en, ar) -> SubtitleTracker.key(en) to ar },
+		screen = mapOf(
+			// who can take a task on the map
+			"jasononly" to "لجيسون فقط", "luciaonly" to "للوسيا فقط",
+			"jasonlucia" to "لجيسون ولوسيا مع بعض", "jasonandlucia" to "لجيسون ولوسيا مع بعض"))
 
 	/** the game being played (GTA VI also when no game is chosen: the only one so far) */
 	@Volatile var active: Game? = GTA6
@@ -636,10 +643,12 @@ object Games
 
 	/** VI Translator's Arabic for a menu entry or a help text of the game, if it has it (a button icon read as a
 	 * letter at either end aside) */
-	fun menu(text: String): String?
+	fun menu(text: String, vi: Boolean): String?
 	{
-		val m = active?.menus?.takeIf { it.isNotEmpty() } ?: return null
-		return m[SubtitleTracker.key(text)] ?: m[SubtitleTracker.key(Glossary.norm(text))]
+		val g = active ?: return null
+		// a letter the game draws before it (the «J» in a circle) read as text, aside
+		val keys = listOf(SubtitleTracker.key(text), SubtitleTracker.key(Glossary.norm(text)), SubtitleTracker.key(text.replace(Regex("^[A-Z&\\s]{1,5}\\s(?=[A-Z][a-z])"), "")))
+		return keys.firstNotNullOfOrNull { g.screen[it] } ?: if(vi) keys.firstNotNullOfOrNull { g.menus[it] } else null
 	}
 
 	/** «Vicki: text» → (vicki, text); no name → (null, line) */

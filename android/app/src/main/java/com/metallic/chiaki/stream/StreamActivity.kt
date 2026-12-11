@@ -299,6 +299,9 @@ class StreamActivity : AppCompatActivity()
 	override fun onPictureInPictureModeChanged(inPip: Boolean, newConfig: android.content.res.Configuration)
 	{
 		super.onPictureInPictureModeChanged(inPip, newConfig)
+		// the small window was closed (not opened back to full screen): the stream screen and its own task go with it.
+		// Left stopped, its empty task was what came back when you opened the app again (a blank screen)
+		if(!inPip && lifecycle.currentState == androidx.lifecycle.Lifecycle.State.CREATED) { finishAndRemoveTask(); return }
 		// the small window shows only the game: our buttons and the phone's own translations are hidden
 		val v = if(inPip) View.GONE else View.VISIBLE
 		binding.iaMenu.visibility = v
