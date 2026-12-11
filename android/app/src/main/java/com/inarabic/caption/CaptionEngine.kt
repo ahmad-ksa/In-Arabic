@@ -580,7 +580,10 @@ class CaptionEngine(
 			{
 				val st = SideText.clean(r.text) ?: continue
 				val box = r.box ?: continue
-				val same = sideItems.firstOrNull { overlap(it.box, box) > 0.5f }
+				var same = sideItems.firstOrNull { overlap(it.box, box) > 0.5f }
+				// the same place saying something else (the next place on the map, another task): a new item, not the
+				// old translation kept until it goes
+				if(same != null && !sameWords(st.text, same.st.text)) { sideItems.remove(same); same = null }
 				if(same != null)
 				{
 					same.seen = screenReads
@@ -1064,8 +1067,8 @@ class CaptionEngine(
 		return (if(plainBehind(bmp, r)) fg else brightLetters(bmp, r)) to bg
 	}
 
-	/** what one dark box says: its first line ([title]: which place or task it is) and all of it, read whole ([fixed]) */
-	private class BoxText(var rect: android.graphics.RectF, var title: String, var text: String, var agree: Int, val fg: Int, val bg: Int, val lineH: Float)
+	/** what one dark box says, read whole ([fixed]) */
+	private class BoxText(var rect: android.graphics.RectF, var text: String, var agree: Int, val fg: Int, val bg: Int, val lineH: Float)
 	{
 		val fixed get() = agree >= 2
 	}
@@ -1074,7 +1077,8 @@ class CaptionEngine(
 	/**
 	 * Each dark box as one text: all the lines read inside it, top to bottom, drawn over the whole box. A reading
 	 * may miss a line (the map moves behind it): the box keeps the fullest reading, and once two readings agree it is
-	 * fixed, not read again, while the box is there with the same first line (another place: read anew).
+	 * fixed, not read again, while the box is there saying the same (another place, mostly other words: read anew;
+	 * not by its first line: the gang's logo read as «S» starts many of them).
 	 */
 	private fun boxReads(boxes: List<android.graphics.RectF>, found: List<OcrRead>): List<OcrRead>
 	{
@@ -1089,12 +1093,11 @@ class CaptionEngine(
 		{
 			val lines = found.filter { r -> r.box?.let { b -> box.contains(b[0] + b[2] / 2, b[1] + b[3] / 2) } == true }.sortedBy { it.box!![1] }
 			val text = lines.joinToString("\n") { it.text.replace('\n', ' ') }
-			val title = lines.firstOrNull()?.let { SubtitleTracker.key(it.text) }.orEmpty()
 			val old = boxTexts.firstOrNull { overlap(it.rect, box) > 0.7f }
 			val st = when
 			{
-				old == null || (title.isNotEmpty() && title != old.title) ->
-					if(text.isBlank()) continue else BoxText(box, title, text, 1, lines[0].fg, lines[0].bg, lineH(lines[0].box!!))
+				old == null || (text.isNotBlank() && !sameWords(text, old.text)) ->
+					if(text.isBlank()) continue else BoxText(box, text, 1, lines[0].fg, lines[0].bg, lineH(lines[0].box!!))
 				old.fixed || text.isBlank() -> old
 				text == old.text -> old.also { it.agree++ }
 				text.length > old.text.length -> old.also { it.text = text; it.agree = 1 }
@@ -1105,6 +1108,16 @@ class CaptionEngine(
 		}
 		boxTexts.clear(); boxTexts += now
 		return now.map { OcrRead(it.text, floatArrayOf(it.rect.left, it.rect.top, it.rect.width(), it.rect.height(), it.lineH), fg = it.fg, bg = it.bg) }
+	}
+
+	/** two readings of a box say the same: most words of the shorter one are in the other (a line missed, a letter
+	 * misread), not another place's */
+	private fun sameWords(a: String, b: String): Boolean
+	{
+		fun words(t: String) = t.lowercase().split(Regex("[^a-z0-9$]+")).filter { it.length > 1 }.toSet()
+		val x = words(a); val y = words(b)
+		if(x.isEmpty() || y.isEmpty()) return SubtitleTracker.key(a) == SubtitleTracker.key(b)
+		return x.intersect(y).size >= minOf(x.size, y.size) * 0.6f
 	}
 
 	/**
@@ -1125,7 +1138,7 @@ class CaptionEngine(
 		for(cy in 0 until h) for(sy in 0 until 4)
 		{
 			frame.getPixels(row, 0, frame.width, 0, cy * cell + sy * 2 + 1, frame.width, 1)
-			for(cx in 0 until w) for(sx in 0 until 4) if(lum(row[cx * cell + sx * 2 + 1]) < 75) count[cy * w + cx]++
+			for(cx in 0 until w) for(sx in 0 until 4) if(lum(row[cx * cell + sx * 2 + 1]) < 110) count[cy * w + cx]++
 		}
 		val dark = BooleanArray(w * h) { count[it] >= 7 }
 		val seen = BooleanArray(w * h)

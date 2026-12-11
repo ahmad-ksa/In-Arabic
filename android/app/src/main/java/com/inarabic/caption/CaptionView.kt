@@ -321,8 +321,9 @@ class CaptionView @JvmOverloads constructor(context: Context, attrs: android.uti
 		val cy = (b[1] + b[3] / 2) * h
 		// [own] (the lens): exactly the English text's area, as tight as its own bubble
 		val padX = lineH * (if(own) 0.08f else 0.15f); val padY = lineH * (if(own) 0.04f else 0.08f)
-		// a paragraph (a message, a description): wraps inside the English width; a list or a prompt: one line each
-		val para = ownH > lineH * 1.6f && '\n' !in text
+		// a paragraph (a message, a description, a dark box: its title over its text): wraps inside the English width;
+		// a list or a prompt: one line each (as the Android TV app draws it)
+		val para = ownH > lineH * 1.6f && ('\n' !in text || text.split('\n').any { it.length > 30 })
 		val start0 = size ?: (lineH * 0.82f * scale)
 		textPaint.color = fg
 		var inner = 0

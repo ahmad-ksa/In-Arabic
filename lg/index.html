@@ -255,7 +255,8 @@
     var cx = (b[0] + b[2] / 2) * 1920, cy = (b[1] + b[3] / 2) * 1080;
     // own (the lens): exactly the English text's area, as tight as its own bubble
     var padX = lineH * (own ? 0.08 : 0.15), padY = lineH * (own ? 0.04 : 0.08);
-    var para = ownH > lineH * 1.6 && ar.indexOf('\n') < 0;
+    // a paragraph (a description, a dark box: its title over its text) wraps; a list or a prompt does not
+    var para = ownH > lineH * 1.6 && (ar.indexOf('\n') < 0 || ar.split('\n').some(function (l) { return l.length > 30; }));
     var d = document.createElement('div');
     d.className = 'item';
     paint(d, ar, spans);
