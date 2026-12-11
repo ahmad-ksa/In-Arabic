@@ -153,7 +153,7 @@ object EdgeTts
 	 * each piece of it as it comes (it can be played before the rest has come). Interrupted (the line was
 	 * replaced): null, and the thread stays interrupted so the caller knows it was not a failure.
 	 */
-	fun say(text: String, voice: String, rate: String = "+0%", volume: String = "+0%", timeoutMs: Long = 8000,
+	fun say(text: String, voice: String, rate: String = "+0%", volume: String = "+0%", pitch: String = "+0%", timeoutMs: Long = 8000,
 		onAudio: (ByteArray) -> Unit = {}): Pair<ByteArray, Timing>?
 	{
 		val t0 = System.currentTimeMillis()
@@ -161,7 +161,7 @@ object EdgeTts
 		val name = voice.split('-').drop(2).joinToString("-")
 		val ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'>" +
 			"<voice name='Microsoft Server Speech Text to Speech Voice ($lang, $name)'>" +
-			"<prosody pitch='+0Hz' rate='$rate' volume='$volume'>${escape(text)}</prosody></voice></speak>"
+			"<prosody pitch='$pitch' rate='$rate' volume='$volume'>${escape(text)}</prosody></voice></speak>"
 		// a kept connection may have been closed by Microsoft meanwhile: then once more on a new one
 		for(attempt in 0..1)
 		{

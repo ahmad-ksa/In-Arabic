@@ -17,7 +17,9 @@ import com.inarabic.caption.SubtitleTracker
 object Games
 {
 	/** a person of the game: a woman or a man, and the voice that says their lines (Voices ids) */
-	class Person(val female: Boolean, val voice: String? = null)
+	/** one of the game's people: a woman or a man, the voice kept for them, and how much higher or lower than the
+	 * voice's own it is said ([pitch], %: Jason's a little deeper; Lucia's her own, like no one else's) */
+	class Person(val female: Boolean, val voice: String? = null, val pitch: Int = 0)
 
 	/** a corrected line: [toMan] said to a man, [toWoman] to a woman; [usual] when it is not known to whom */
 	class Fix(val toMan: String, val toWoman: String = toMan, val usual: Char = 'm')
@@ -88,13 +90,13 @@ object Games
 	val GTA6 = Game(
 		title = "Grand Theft Auto VI",
 		people = mapOf(
-			"lucia" to Person(true, "ar-LB-LaylaNeural"), "jason" to Person(false, "ar-SA-HamedNeural"),
+			"lucia" to Person(true, "ar-LB-LaylaNeural", pitch = 6), "jason" to Person(false, "ar-SA-HamedNeural", pitch = -10),
 			"vicki" to Person(true, "ar-KW-NouraNeural"), "dunk" to Person(false, "ar-KW-FahedNeural"),
 			"frankie" to Person(false, "ar-AE-HamdanNeural"), "martin" to Person(false, "ar-QA-MoazNeural"),
 			"brian" to Person(false, "ar-JO-TaimNeural"), "cal" to Person(false, "ar-BH-AliNeural"),
 			"boobie" to Person(false, "ar-OM-AbdullahNeural"), "raul" to Person(false, "ar-LB-RamiNeural"),
 			"layla" to Person(true, "ar-AE-FatimaNeural"), "dancer" to Person(true, "ar-QA-AmalNeural"),
-			"bartender" to Person(false, "ar-IQ-BasselNeural"), "moses" to Person(false, "ar-SY-LaithNeural"),
+			"bartender" to Person(true, "ar-EG-SalmaNeural"), "moses" to Person(false, "ar-SY-LaithNeural"),
 			"billy" to Person(false, "ar-LY-OmarNeural"), "bud" to Person(false, "ar-EG-ShakirNeural"),
 			"dre'quan" to Person(false, "ar-TN-HediNeural"), "wyman" to Person(false, "ar-DZ-IsmaelNeural"),
 			"linda" to Person(true, "ar-JO-SanaNeural"),

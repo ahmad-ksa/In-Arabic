@@ -217,7 +217,10 @@ object Dubber
 		job.estMs = (letters / voiceCps * 1000 * 100 / rate).toLong()
 		job.info = "${job.part.speaker ?: "?"} heard=${heard ?: '-'} → ${voice.label} ${rate}%: ${text.take(50)}"
 		var sound: Sound? = null
-		val made = speak(c, text, voice, rate) { sound = it; job.sound = it; job.started.countDown() }
+		// one of the game's people may be said higher or lower than their voice (Jason deeper, Lucia her own); not one
+		// you gave another voice
+		val pitch = if(Voices.fixed(c, job.part.speaker.orEmpty())) 0 else games.person(job.part.speaker)?.pitch ?: 0
+		val made = speak(c, text, voice, rate, pitch) { sound = it; job.sound = it; job.started.countDown() }
 		Diag.add("dub: made ($made): ${text.take(30)}")
 		// the voice's own speed, learnt from what it said
 		val s = sound
@@ -295,7 +298,7 @@ object Dubber
 	 * own when that does not answer. [begin] gets the sound as soon as it starts; the answer is where the time
 	 * went (for the log).
 	 */
-	private fun speak(c: Context, text: String, voice: Voices.V, rate: Int, begin: (Sound) -> Unit): String
+	private fun speak(c: Context, text: String, voice: Voices.V, rate: Int, pitch: Int, begin: (Sound) -> Unit): String
 	{
 		// «صوت الدبلجة»: Microsoft's voices, or the phone's own (at once, but less natural)
 		if(InArabicPrefs(c).voiceEngine != "phone" && System.currentTimeMillis() > edgeDownUntil)
@@ -303,7 +306,7 @@ object Dubber
 			val s = Sound("audio/mpeg")
 			var begun = false
 			// a shout is said louder
-			val r = EdgeTts.say(text, voice.id, (if(rate >= 100) "+" else "") + (rate - 100) + "%", if(text.trimEnd().endsWith("!")) "+20%" else "+0%") { piece ->
+			val r = EdgeTts.say(text, voice.id, (if(rate >= 100) "+" else "") + (rate - 100) + "%", if(text.trimEnd().endsWith("!")) "+20%" else "+0%", (if(pitch >= 0) "+" else "") + pitch + "%") { piece ->
 				s.add(piece)
 				if(!begun) { begun = true; begin(s) }
 			}
@@ -321,7 +324,7 @@ object Dubber
 			Diag.add("dub: Microsoft voice failed (${EdgeTts.lastError}), phone voice for a minute")
 		}
 		val t0 = System.currentTimeMillis()
-		val wav = PhoneTts.say(c, text, voice.male, Voices.all.indexOf(voice) / 2, rate / 100f) ?: return "no voice"
+		val wav = PhoneTts.say(c, text, voice.male, Voices.all.indexOf(voice) / 2, rate / 100f, 1f + pitch / 100f) ?: return "no voice"
 		val s = Sound("audio/wav")
 		s.add(wav); s.end(true)
 		begin(s)
@@ -342,7 +345,7 @@ object Dubber
 		com.inarabic.Safe.thread("voice preview") {
 			PhoneTts.start(c)
 			var sound: Sound? = null
-			speak(c.applicationContext, "أهلًا، هذا صوتي في الترجمة", voice, InArabicPrefs(c).voiceRate) { sound = it }
+			speak(c.applicationContext, "أهلًا، هذا صوتي في الترجمة", voice, InArabicPrefs(c).voiceRate, 0) { sound = it }
 			sound?.let { PhoneAudio.play(it) { false } } ?: Diag.add("dub preview failed (${EdgeTts.lastError})")
 		}
 	}

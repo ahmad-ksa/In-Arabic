@@ -63,5 +63,7 @@ class DubLinesTest
 		val lang = DubLines.parts(listOf("Lucia: In Spanish: Let's go."), listOf("لوسيا: بالإسبانية: هيا بنا."), DubLines.Speech.SAID)
 		assertEquals("هيا بنا.", lang[0].arabic)
 		assertEquals("ماذا؟", DubLines.parts(listOf("Unknown Language: What?"), listOf("لغة غير معروفة: ماذا؟"), DubLines.Speech.SAID)[0].arabic)
+		// what is done, not said
+		assertEquals("كل ما تحتاجه هو أن تنجو.", DubLines.parts(listOf("Man: All you need... is to survive. [laughs]"), listOf("رجل: كل ما تحتاجه هو أن تنجو. [يضحك]"), DubLines.Speech.SAID)[0].arabic)
 	}
 }

@@ -52,8 +52,12 @@ object DubLines
 	{
 		var a = if(named) withoutName(ar) else ar.trim()
 		if(LANGUAGE.containsMatchIn(en)) a = withoutName(a)
+		// what the game says is done, not said («[laughs]», «(sighs)»): shown, not read out
+		if(CUE.containsMatchIn(en)) a = a.replace(Regex("\\s*[\\[(（][^\\])）]{1,30}[\\])）]\\s*"), " ").trim()
 		return a
 	}
+
+	private val CUE = Regex("[\\[(][A-Za-z ]{2,30}[\\])]")
 
 	fun lines(text: String) = text.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
 
