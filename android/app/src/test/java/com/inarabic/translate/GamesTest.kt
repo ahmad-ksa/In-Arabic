@@ -303,6 +303,7 @@ class GamesTest
 		assertEquals(true, Games.person("Wendy")?.female)
 		assertEquals(false, Games.person("Hank")?.female)
 		assertEquals(true, Games.person("Andy")?.female) // a woman in the game, not the man's name
+		assertEquals(true, Games.person("Bailey")?.female); assertEquals(false, Games.person("Sandy")?.female) // as the wikis say
 		assertEquals('f', Games.crowdGender("Mother"))
 		assertEquals(true, Games.crowd("Bank Teller"))
 		assertSame(Games.person("lucia"), Games.person("Lucip"))
