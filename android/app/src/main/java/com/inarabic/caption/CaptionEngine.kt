@@ -182,11 +182,9 @@ class CaptionEngine(
 	fun start()
 	{
 		if(loop != null || !prefs.enabled) return
-		TranslationMemory.load(context)
 		// a new session: the new system's translator starts without the last session's dialogue
 		com.inarabic.translate.NewTranslator.reset()
 		TranslationMemory.engine = prefs.engine
-		SessionLog.begin(context, prefs.gameName)
 		com.inarabic.translate.Games.select(prefs.gameName)
 		LinkServer.start(context)
 		LinkServer.sendStyle(prefs)
@@ -201,6 +199,9 @@ class CaptionEngine(
 		}
 		if(prefs.secondReader) scope.launch { paddle = PaddleReader.open(context) }
 		loop = scope.launch {
+			// the files (the translations kept, a new session's log) are read and made here, not on the screen's thread
+			TranslationMemory.load(context)
+			SessionLog.begin(context, prefs.gameName)
 			while(isActive)
 			{
 				val t0 = System.currentTimeMillis()
@@ -216,7 +217,7 @@ class CaptionEngine(
 
 	fun stop()
 	{
-		loop?.cancel()
+		val reading = loop
 		loop = null
 		com.inarabic.voice.Dubber.stop()
 		sound?.stop(); sound = null
@@ -227,10 +228,16 @@ class CaptionEngine(
 		LinkServer.sendBox2Clear()
 		LinkServer.sendSideClear()
 		LinkServer.sendBoxesClear()
-		scope.cancel()
-		recognizer.close()
-		translator.close()
-		paddle?.close()
+		// the readers are closed once the reading in hand is over (closing one while it reads waits for it, or
+		// breaks it), and off the screen's thread: leaving the stream froze the app («لا يستجيب»)
+		val p = paddle; paddle = null
+		CoroutineScope(Dispatchers.IO).launch {
+			reading?.cancelAndJoin()
+			scope.cancel()
+			com.inarabic.Safe.run("close readers") { recognizer.close() }
+			com.inarabic.Safe.run("close translator") { translator.close() }
+			com.inarabic.Safe.run("close second reader") { p?.close() }
+		}
 	}
 
 	// ---- finding the subtitle area by itself: watch the whole picture for a few seconds ----
