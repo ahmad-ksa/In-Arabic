@@ -170,29 +170,11 @@ object LinkServer
 		broadcast("{\"t\":\"sideclear\"}")
 	}
 
-	/** one thing in a dark box: where (0..1 of the picture), its Arabic (with [icons] after it, PNG base64) or a piece
-	 * of the picture ([png]: an icon, a value as the game draws it), its letters' colour, line height, a paragraph */
-	class BoxElOut(val r: android.graphics.RectF, val arabic: String?, val png: String?, val fg: Int, val lineH: Float, val para: Boolean, val icons: List<String>)
-	/** a dark box drawn whole: where, its colour, what is in it */
-	class BoxOut(val r: android.graphics.RectF, val bg: Int, val els: List<BoxElOut>)
-
-	private fun rectJson(r: android.graphics.RectF) = org.json.JSONArray().put(Math.round(r.left * 10000) / 10000.0).put(Math.round(r.top * 10000) / 10000.0)
-		.put(Math.round(r.width() * 10000) / 10000.0).put(Math.round(r.height() * 10000) / 10000.0)
-
-	/** the dark boxes («الحوار + المهمات»), each drawn whole in Arabic: {"t":"boxes","boxes":[{"r","bg","els":[…]}]} */
-	fun sendBoxes(boxes: List<BoxOut>)
+	/** the dark boxes («الحوار + المهمات + التعليمات»): each of their texts as a lens item (drawn the same way, over
+	 * its English with its own colours) */
+	fun sendBoxes(items: List<LensOut>)
 	{
-		val arr = org.json.JSONArray()
-		for(b in boxes)
-		{
-			val els = org.json.JSONArray()
-			for(e in b.els) els.put(JSONObject().put("r", rectJson(e.r)).put("fg", hex(e.fg)).put("lh", Math.round(e.lineH * 10000) / 10000.0).apply {
-				if(e.png != null) put("img", e.png)
-				else { put("ar", e.arabic.orEmpty()); if(e.para) put("para", true); if(e.icons.isNotEmpty()) put("icons", org.json.JSONArray(e.icons)) }
-			})
-			arr.put(JSONObject().put("r", rectJson(b.r)).put("bg", hex(b.bg)).put("els", els))
-		}
-		val msg = JSONObject().put("t", "boxes").put("boxes", arr).toString()
+		val msg = JSONObject().put("t", "boxes").put("items", lensItems(items)).toString()
 		lastBoxes = msg
 		broadcast(msg)
 	}
@@ -222,14 +204,16 @@ object LinkServer
 	fun sendClock() = broadcast(clockMsg())
 
 	/** the lens's translations: each drawn over its English, same size and colours */
-	fun sendLens(items: List<LensOut>)
-	{
-		val arr = org.json.JSONArray()
+	private fun lensItems(items: List<LensOut>) = org.json.JSONArray().apply {
 		for(it in items)
-			arr.put(JSONObject().put("ar", it.arabic).put("box", boxJson(it.box))
+			put(JSONObject().put("ar", it.arabic).put("box", boxJson(it.box))
 				.put("color", hex(it.color)).put("bg", hex(it.bg))
 				.apply { if(it.spans.isNotEmpty()) put("spans", spansJson(it.spans)) })
-		val msg = JSONObject().put("t", "lens").put("items", arr).toString()
+	}
+
+	fun sendLens(items: List<LensOut>)
+	{
+		val msg = JSONObject().put("t", "lens").put("items", lensItems(items)).toString()
 		lastLens = msg
 		broadcast(msg)
 	}

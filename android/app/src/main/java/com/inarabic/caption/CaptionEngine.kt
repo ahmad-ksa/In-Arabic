@@ -343,7 +343,7 @@ class CaptionEngine(
 							// «الحوار + المهمات»: only the game's dark boxes (a place, a task on the map)
 							// (drawn whole, not as side texts); a map full of names is not a PlayStation menu: what is counted is
 							// what is in the boxes
-							prefs.namedAndBoxes -> emptyList<OcrRead>().also { screenLineCount = boxPanels(frame, boxes, found) }
+							prefs.namedAndBoxes -> emptyList<OcrRead>().also { screenLineCount = boxPanels(boxes, found) }
 							!prefs.scanOnlyPrompts -> found
 							else -> found.filter { r ->
 								val st = SideText.clean(r.text)
@@ -1076,32 +1076,34 @@ class CaptionEngine(
 		return (if(plainBehind(bmp, r)) fg else brightLetters(bmp, r)) to bg
 	}
 
-	/** one thing in a dark box, where it goes in the Arabic (the English's place mirrored, right to left): an English
-	 * text to translate ([english]; its icons, cut from the picture, after it), or an icon or a value («$4,500»)
-	 * cut from the picture as it is ([png]) */
-	private class BoxEl(val r: android.graphics.RectF, val english: String?, val png: String?, val fg: Int, val lineH: Float, val para: Boolean, val icons: List<String>)
+	/** a text in a dark box: drawn over its English as the lens draws (its own size, letters' and background colours;
+	 * the game's icons and values around it stay as the game shows them) */
+	private class BoxEl(val read: OcrRead)
 	{
 		@Volatile var arabic: String? = null
+		@Volatile var spans: List<ColorSpan> = emptyList()
 	}
 
-	/** a dark box drawn whole in Arabic: what it says ([text]; [fixed] once two readings agree) and its elements */
-	private class BoxPanel(var rect: android.graphics.RectF, val text: String, var agree: Int, val bg: Int, val els: List<BoxEl>)
+	/** a dark box: what it says ([text]; [fixed] once two readings agree) and its texts */
+	private class BoxPanel(var rect: android.graphics.RectF, val text: String, var agree: Int, val els: List<BoxEl>)
 	{
 		val fixed get() = agree >= 2
-		val ready get() = els.all { it.english == null || it.arabic != null }
-		/** the same box read less fully, shown until this one is in Arabic (no gap, no flicker) */
+		val ready get() = els.all { it.arabic != null }
+		/** readings in a row it was not found in (a reading missed it): it stays for one */
+		var missed = 0
+		/** the same box read before, shown until this one is in Arabic (no gap, no flicker) */
 		var before: BoxPanel? = null
 	}
 	private val panels = ArrayList<BoxPanel>()
 	private var panelsSent = ""
 
 	/**
-	 * «الحوار + المهمات»: each dark box drawn whole in Arabic, laid out as the game's but right to left. A reading may
-	 * miss a line (the map moves behind the box): the fullest reading stays, and once two readings agree the box is
-	 * fixed, not read again, while it is there saying the same (another place, mostly other words: read anew). The
-	 * number of lines in the boxes is returned (what this screen has to translate).
+	 * «الحوار + المهمات + التعليمات»: each dark box in Arabic, each of its texts over its English. A reading may miss
+	 * a line or the box (the map moves behind it): the fullest reading stays, a box missed once stays, and once two
+	 * readings agree it is fixed, not read again, while it is there saying the same (another place, mostly other
+	 * words: read anew, the one before shown until then). The number of lines in the boxes is returned.
 	 */
-	private fun boxPanels(frame: Bitmap, boxes: List<android.graphics.RectF>, found: List<OcrRead>): Int
+	private fun boxPanels(boxes: List<android.graphics.RectF>, found: List<OcrRead>): Int
 	{
 		fun overlap(a: android.graphics.RectF, b: android.graphics.RectF): Float
 		{
@@ -1109,153 +1111,39 @@ class CaptionEngine(
 			if(!i.setIntersect(a, b)) return 0f
 			return i.width() * i.height() / minOf(a.width() * a.height(), b.width() * b.height())
 		}
+		val letters = Regex("[A-Za-z]{2,}")
 		val now = ArrayList<BoxPanel>()
 		var lines = 0
 		synchronized(panels) {
 			for(box in boxes)
 			{
-				val reads = found.filter { r -> r.box?.let { b -> box.contains(b[0] + b[2] / 2, b[1] + b[3] / 2) } == true }.sortedBy { it.box!![1] }
+				// its texts (a value, «$4,500», stays the game's)
+				val reads = found.filter { r -> r.box?.let { b -> box.contains(b[0] + b[2] / 2, b[1] + b[3] / 2) } == true && letters.containsMatchIn(r.text) }
+					.sortedBy { it.box!![1] }
 				lines += reads.size
 				val text = reads.joinToString("\n") { it.text.replace('\n', ' ') }
 				val old = panels.firstOrNull { overlap(it.rect, box) > 0.7f }
 				val same = old != null && sameWords(text, old.text)
-				// the same box: kept (agreeing readings fix it); rebuilt only from a clearly fuller reading (a line the
-				// first one missed), before it is fixed
+				// rebuilt only from a clearly fuller reading (a line the first one missed), before it is fixed
 				val fuller = same && !old!!.fixed && text.length > old.text.length * 1.25f
 				val panel = when
 				{
 					old != null && (text.isBlank() || same && !fuller) -> old.also { if(same) it.agree++ }
 					text.isBlank() -> continue
-					else -> panelOf(frame, box, reads, text).also { p -> if(fuller) p.before = old!!.takeIf { it.ready } ?: old.before; translatePanel(p) }
+					else -> BoxPanel(box, text, 1, reads.map { BoxEl(it) }).also { p ->
+						p.before = old?.takeIf { it.ready } ?: old?.before
+						translatePanel(p)
+					}
 				}
-				panel.rect = box
+				panel.rect = box; panel.missed = 0
 				now += panel
 			}
+			// a box not found this time: kept once (a reading that missed it), then gone
+			for(p in panels) if(p !in now && p.missed < 1 && now.none { overlap(it.rect, p.rect) > 0.3f }) { p.missed++; now += p }
 			panels.clear(); panels += now
 		}
 		sendPanels()
 		return lines
-	}
-
-	/** the box's elements, read off [frame] now */
-	private fun panelOf(frame: Bitmap, box: android.graphics.RectF, reads: List<OcrRead>, text: String): BoxPanel
-	{
-		val fw = frame.width.toFloat(); val fh = frame.height.toFloat()
-		fun px(r: android.graphics.RectF) = Rect((r.left * fw).toInt(), (r.top * fh).toInt(), (r.right * fw).toInt(), (r.bottom * fh).toInt())
-		fun mirror(r: android.graphics.RectF) = android.graphics.RectF(box.left + box.right - r.right, r.top, box.left + box.right - r.left, r.bottom)
-		val letters = Regex("[A-Za-z]{2,}")
-		val bg = reads.firstOrNull()?.bg ?: android.graphics.Color.rgb(30, 30, 36)
-		val lineH = reads.map { lineH(it.box!!) }.sorted().getOrNull(reads.size / 2) ?: (box.height() / 6)
-		// the texts and the values: where the English is
-		class Part(val r: android.graphics.RectF, val read: OcrRead, val isText: Boolean)
-		val parts = reads.map { rd -> val b = rd.box!!; Part(android.graphics.RectF(b[0], b[1], b[0] + b[2], b[1] + b[3]), rd, letters.containsMatchIn(rd.text)) }
-		// the icons: what stands out of the box's colour and is no text read (inside a text, only what is coloured:
-		// the white letters are the text)
-		val icons = boxIcons(frame, px(box), parts.map { Triple(px(it.r), it.isText, it.read.fg) }, bg, (lineH * fh).toInt())
-			.map { android.graphics.RectF(it.left / fw, it.top / fh, it.right / fw, it.bottom / fh) }
-		val inText = icons.groupBy { ic -> parts.indexOfFirst { it.isText && it.r.contains(ic.centerX(), ic.centerY()) } }
-		val els = ArrayList<BoxEl>()
-		for((i, p) in parts.withIndex())
-		{
-			if(!p.isText)
-			{
-				// a value («$4,500», «1.02 mi») as the game draws it; a speck read as a letter, nothing
-				if(p.read.text.any { it.isDigit() || it == '$' }) els += BoxEl(mirror(p.r), null, crop(frame, px(p.r)), p.read.fg, lineH(p.read.box!!), false, emptyList())
-				continue
-			}
-			val own = inText[i].orEmpty().sortedWith(compareBy({ it.top }, { it.left })).mapNotNull { crop(frame, px(it)) }
-			els += BoxEl(mirror(p.r), p.read.text.replace('\n', ' '), null, p.read.fg, lineH(p.read.box!!), p.r.height() > lineH(p.read.box!!) * 1.6f, own)
-		}
-		for(ic in inText[-1].orEmpty()) crop(frame, px(ic))?.let { els += BoxEl(mirror(ic), null, it, 0, ic.height(), false, emptyList()) }
-		// a one-line text may run to its left, up to what is next to it on its row (or the box's edge): Arabic is longer
-		val pad = box.width() * 0.02f
-		val laid = els.map { e ->
-			if(e.english == null || e.para) return@map e
-			val left = els.filter { o -> o !== e && o.r.right <= e.r.left + 1e-4f && minOf(o.r.bottom, e.r.bottom) - maxOf(o.r.top, e.r.top) > minOf(o.r.height(), e.r.height()) * 0.5f }
-				.maxOfOrNull { it.r.right + pad } ?: (box.left + pad)
-			BoxEl(android.graphics.RectF(minOf(left, e.r.left), e.r.top, e.r.right, e.r.bottom), e.english, null, e.fg, e.lineH, false, e.icons)
-		}
-		return BoxPanel(box, text, 1, bg, laid)
-	}
-
-	/** a piece of the picture as a PNG (base64): an icon, a value as the game draws it */
-	private fun crop(frame: Bitmap, r: Rect): String?
-	{
-		val c = Rect(r.left - 2, r.top - 2, r.right + 2, r.bottom + 2)
-		if(!c.intersect(0, 0, frame.width, frame.height) || c.width() < 3 || c.height() < 3) return null
-		val b = Bitmap.createBitmap(frame, c.left, c.top, c.width(), c.height())
-		val out = java.io.ByteArrayOutputStream()
-		b.compress(Bitmap.CompressFormat.PNG, 100, out); b.recycle()
-		return android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP)
-	}
-
-	/**
-	 * The icons in a dark box ([box], px): blocks of points that stand out of its colour ([bg]: another lightness, or a
-	 * colour), not in a text read ([texts]: where, a text or a value, its letters' colour); inside a text only coloured
-	 * points count (an icon among the words, «cards 🃏»), the text's own letters aside. Thin lines (the box's edge)
-	 * and specks are not icons.
-	 */
-	private fun boxIcons(frame: Bitmap, box: Rect, texts: List<Triple<Rect, Boolean, Int>>, bg: Int, lineH: Int): List<Rect>
-	{
-		val step = 2
-		val x0 = box.left.coerceAtLeast(0); val y0 = box.top.coerceAtLeast(0)
-		val w = (box.right.coerceAtMost(frame.width) - x0) / step; val h = (box.bottom.coerceAtMost(frame.height) - y0) / step
-		if(w < 4 || h < 4) return emptyList()
-		val hsv = FloatArray(3)
-		fun colored(c: Int): Boolean { android.graphics.Color.colorToHSV(c, hsv); return hsv[1] > 0.4f && hsv[2] > 0.35f }
-		val bl = lum(bg)
-		val ink = BooleanArray(w * h)
-		val row = IntArray(w * step)
-		for(y in 0 until h)
-		{
-			val py = y0 + y * step
-			frame.getPixels(row, 0, w * step, x0, py, w * step, 1)
-			for(x in 0 until w)
-			{
-				val px = x0 + x * step
-				val c = row[x * step]
-				val inside = texts.firstOrNull { it.first.contains(px, py) }
-				ink[y * w + x] = when
-				{
-					inside == null -> kotlin.math.abs(lum(c) - bl) > 80 || colored(c)
-					// a value («$4,500») is cut whole: nothing in it is an icon
-					!inside.second -> false
-					// in a text: a colour that is not its letters'
-					else -> colored(c) && kotlin.math.abs(lum(c) - lum(inside.third)) > 30
-				}
-			}
-		}
-		val seen = BooleanArray(w * h); val stack = IntArray(w * h)
-		val out = ArrayList<Rect>()
-		val min = maxOf(3, lineH * 4 / 10 / step)
-		for(start in ink.indices)
-		{
-			if(!ink[start] || seen[start]) continue
-			var top = 0; var n = 0; var hue = 0
-			var ax = w; var bx = -1; var ay = h; var by = -1
-			stack[top++] = start; seen[start] = true
-			while(top > 0)
-			{
-				val i = stack[--top]; n++
-				val x = i % w; val y = i / w
-				if(colored(frame.getPixel(x0 + x * step, y0 + y * step))) hue++
-				ax = minOf(ax, x); bx = maxOf(bx, x); ay = minOf(ay, y); by = maxOf(by, y)
-				// 8 neighbours: an icon's thin parts hold together
-				for(dy in -1..1) for(dx in -1..1)
-				{
-					val nx = x + dx; val ny = y + dy
-					if(nx < 0 || ny < 0 || nx >= w || ny >= h) continue
-					val j = ny * w + nx
-					if(ink[j] && !seen[j]) { seen[j] = true; stack[top++] = j }
-				}
-			}
-			val bw = bx - ax + 1; val bh = by - ay + 1
-			if(bw < min || bh < min || bw > bh * 5 || bh > bw * 5 || bw > w / 2 || n < bw * bh / 6) continue
-			// white marks the size of a line are letters (read or not), not an icon; a picture (a face) is big
-			if(hue < n / 4 && bh * step < lineH * 1.8f) continue
-			out += Rect(x0 + ax * step, y0 + ay * step, x0 + (bx + 1) * step, y0 + (by + 1) * step)
-		}
-		return out
 	}
 
 	/** no box shown (another choice of what to translate, a PlayStation screen) */
@@ -1265,27 +1153,28 @@ class CaptionEngine(
 		sendPanels()
 	}
 
-	/** what one box element shows in Arabic, translated once */
+	/** each text of a box in Arabic, translated once, with the game's colours of its words */
 	private fun translatePanel(p: BoxPanel)
 	{
-		for(e in p.els) if(e.english != null) scope.launch {
-			e.arabic = itemArabic(e.english) ?: e.english
+		for(e in p.els) scope.launch {
+			val en = e.read.text.replace('\n', ' ')
+			val ar = itemArabic(en) ?: en
+			e.spans = gameSpans(en, ar, e.read.colored)
+			e.arabic = ar
 			sendPanels()
 		}
 	}
 
-	/** the boxes to the screens, when all of a box is in Arabic (and something changed) */
+	/** the boxes to the screens (each box once all of it is in Arabic), when something changed */
 	@Synchronized private fun sendPanels()
 	{
-		val ready = synchronized(panels) { panels.mapNotNull { p -> if(p.ready) p.also { it.before = null } else p.before } }
-		val sig = ready.joinToString("|") { p -> p.text + "@" + (p.rect.left * 100).toInt() + "," + (p.rect.top * 100).toInt() }
+		val shown = synchronized(panels) { panels.mapNotNull { p -> if(p.ready) p.also { it.before = null } else p.before } }
+		val sig = shown.joinToString("|") { p -> p.text + "@" + (p.rect.left * 100).toInt() + "," + (p.rect.top * 100).toInt() }
 		if(sig == panelsSent) return
 		panelsSent = sig
-		if(ready.isEmpty()) { LinkServer.sendBoxesClear(); return }
-		Diag.add("boxes show: " + ready.joinToString(" | ") { p -> p.els.mapNotNull { it.arabic }.joinToString(" / ") })
-		LinkServer.sendBoxes(ready.map { p ->
-			LinkServer.BoxOut(p.rect, p.bg, p.els.map { LinkServer.BoxElOut(it.r, it.arabic, it.png, it.fg, it.lineH, it.para, it.icons) })
-		})
+		if(shown.isEmpty()) { LinkServer.sendBoxesClear(); return }
+		Diag.add("boxes show: " + shown.joinToString(" | ") { p -> p.els.mapNotNull { it.arabic }.joinToString(" / ") })
+		LinkServer.sendBoxes(shown.flatMap { p -> p.els.map { e -> LinkServer.LensOut(e.arabic!!, e.read.box!!, e.read.fg, e.read.bg, e.spans) } })
 	}
 
 	/** two readings of a box say the same: most words of the shorter one are in the other (a line missed, a letter

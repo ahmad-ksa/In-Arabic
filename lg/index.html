@@ -311,44 +311,17 @@
     relayout();
     sideTimer = setTimeout(function () { host.style.display = 'none'; }, 15000);
   }
-  // «الحوار + المهمات»: the game's dark boxes, each drawn whole in Arabic (right to left), with the game's icons and
-  // values cut from the picture (as the phone sends them)
+  // «الحوار + المهمات + التعليمات»: the texts of the game's dark boxes, each over its English as the lens draws
   var boxesTimer = 0;
-  function boxes(list) {
+  function boxes(items) {
     var host = $('boxes');
     clearTimeout(boxesTimer);
     host.innerHTML = '';
-    var mk = style.mscale == null ? 1 : style.mscale;
-    function px(r) { var b = menuBox([r[0], r[1], r[2], r[3]]); return { l: b[0] * 1920, t: b[1] * 1080, w: b[2] * 1920, h: b[3] * 1080 }; }
-    function at(el, p) { el.style.position = 'absolute'; el.style.left = p.l + 'px'; el.style.top = p.t + 'px'; el.style.width = p.w + 'px'; }
-    (list || []).forEach(function (bx) {
-      var a = px(bx.r), d = document.createElement('div');
-      // the dialogue's background as you set it (its colour and how see-through); with no background of yours, the
-      // box's own colour, solid: the English under it never shows
-      at(d, a); d.style.height = a.h + 'px'; d.style.background = style.dlook === 'box' ? css(style.dbg) : (bx.bg || '#000000'); d.style.borderRadius = '4px';
-      host.appendChild(d);
-      (bx.els || []).forEach(function (e) {
-        var p = px(e.r);
-        if (e.img) { var im = document.createElement('img'); im.src = 'data:image/png;base64,' + e.img; at(im, p); im.style.height = p.h + 'px'; host.appendChild(im); return; }
-        if (e.ar == null) return;
-        var t = document.createElement('div');
-        at(t, p); t.dir = 'rtl'; t.style.color = e.fg || '#FFFFFF'; t.style.textAlign = 'right'; t.style.lineHeight = '1.15';
-        t.style.whiteSpace = e.para ? 'normal' : 'nowrap';
-        t.textContent = e.ar;
-        (e.icons || []).forEach(function (ic) {
-          var im = document.createElement('img'); im.src = 'data:image/png;base64,' + ic;
-          im.style.height = '1.1em'; im.style.verticalAlign = 'middle'; im.style.marginRight = '0.25em';
-          t.appendChild(im);
-        });
-        var s0 = menuBox([0, 0, 0, e.lh || 0.03])[3] * 1080 * 0.8 * mk, s = s0;
-        t.style.fontSize = s + 'px';
-        host.appendChild(t);
-        // a paragraph: smaller letters until it fits down to the box's bottom; one line: until it fits its place
-        var room = a.t + a.h - p.t;
-        while (s > s0 * 0.5 && (e.para ? t.offsetHeight > room : t.scrollWidth > p.w)) { s *= 0.92; t.style.fontSize = s + 'px'; }
-        if (!e.para) t.style.top = (p.t + p.h / 2 - t.offsetHeight / 2) + 'px';
-      });
+    (items || []).forEach(function (it) {
+      var b = fit(it.box); if (!it.ar || !b) return;
+      placeItem(host, it.ar, it.spans, b, 0, it.color || '#FFFFFF', it.bg || '#000000', false, true);
     });
+    relayout();
     boxesTimer = setTimeout(function () { host.innerHTML = ''; }, 15000);
   }
   var lensTimer = 0;
@@ -377,11 +350,12 @@
     var els = [], placed = [];
     var c = $('cap'); if (c.style.display === 'block') els.push(c);
     els = els.concat([].slice.call($('lens').children));
+    els = els.concat([].slice.call($('boxes').children));
     if ($('side').style.display !== 'none') els = els.concat([].slice.call($('side').children));
     els.forEach(function (el) {
       // the lens's texts stay exactly on their English (each fits in its own area; a tilted one's level outline is
       // bigger than it, and moving by it pushed neighbours away): only counted, never moved
-      if (el.parentNode === $('lens')) { var lr = el.getBoundingClientRect(); placed.push({ l: lr.left, t: lr.top, r: lr.right, b: lr.bottom }); return; }
+      if (el.parentNode === $('lens') || el.parentNode === $('boxes')) { var lr = el.getBoundingClientRect(); placed.push({ l: lr.left, t: lr.top, r: lr.right, b: lr.bottom }); return; }
       if (el.getAttribute('data-top') == null) el.setAttribute('data-top', parseFloat(el.style.top) || 0);
       var top0 = parseFloat(el.getAttribute('data-top'));
       el.style.top = top0 + 'px';
@@ -469,7 +443,7 @@
       else if (o.t === 'box2clear') box2(null);
       else if (o.t === 'side') side(o.items);
       else if (o.t === 'sideclear') side(null);
-      else if (o.t === 'boxes') boxes(o.boxes);
+      else if (o.t === 'boxes') boxes(o.items);
       else if (o.t === 'boxesclear') boxes(null);
       else if (o.t === 'lens') lens(o.items);
       else if (o.t === 'lensclear') lens(null);
