@@ -10,9 +10,16 @@ class DarkBoxesTest
 {
 	private fun boxes(name: String): List<FloatArray>
 	{
-		val img = javax.imageio.ImageIO.read(javaClass.getResourceAsStream("/boxes/$name.jpg")!!)
-		val px = img.getRGB(0, 0, img.width, img.height, null, 0, img.width)
-		return DarkBoxes.find(px, img.width, 720, (0.62f * 720).toInt())
+		// the computer's own JPEG reader (javax.imageio: there when the tests run, not in the phone's library the
+		// tests are built against)
+		val img = Class.forName("javax.imageio.ImageIO").getMethod("read", java.io.InputStream::class.java)
+			.invoke(null, javaClass.getResourceAsStream("/boxes/$name.jpg")!!)!!
+		val w = img.javaClass.getMethod("getWidth").invoke(img) as Int
+		val h = img.javaClass.getMethod("getHeight").invoke(img) as Int
+		val px = IntArray(w * h)
+		img.javaClass.getMethod("getRGB", Int::class.java, Int::class.java, Int::class.java, Int::class.java, IntArray::class.java, Int::class.java, Int::class.java)
+			.invoke(img, 0, 0, w, h, px, 0, w)
+		return DarkBoxes.find(px, w, 720, (0.62f * 720).toInt())
 	}
 
 	/** one box, the card (left, top, right, bottom) */
