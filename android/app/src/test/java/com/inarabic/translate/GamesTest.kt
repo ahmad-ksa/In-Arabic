@@ -302,6 +302,7 @@ class GamesTest
 		// who speaks, from VI Translator's names: a woman, a man, a role that says a woman, Lucia as sometimes read
 		assertEquals(true, Games.person("Wendy")?.female)
 		assertEquals(false, Games.person("Hank")?.female)
+		assertEquals(true, Games.person("Andy")?.female) // a woman in the game, not the man's name
 		assertEquals('f', Games.crowdGender("Mother"))
 		assertEquals(true, Games.crowd("Bank Teller"))
 		assertSame(Games.person("lucia"), Games.person("Lucip"))
