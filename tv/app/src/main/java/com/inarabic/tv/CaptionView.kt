@@ -433,7 +433,9 @@ class CaptionView @JvmOverloads constructor(context: Context, attrs: android.uti
 		{
 			fun px(b: FloatArray) = menuBox(b).let { RectF(it[0] * w, it[1] * h, (it[0] + it[2]) * w, (it[1] + it[3]) * h) }
 			val area = px(bx.r)
-			canvas.drawRoundRect(area, h * 0.004f, h * 0.004f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = (bx.bg and 0xFFFFFF) or (0xF2 shl 24) })
+			// the dialogue's background as you set it (its colour and how see-through); with no background of yours,
+			// the box's own colour, solid: the English under it never shows
+			canvas.drawRoundRect(area, h * 0.004f, h * 0.004f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = if(dLook == "box") dBg else (bx.bg or (0xFF shl 24)) })
 			for(e in bx.els)
 			{
 				val r = px(e.r)

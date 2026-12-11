@@ -323,7 +323,9 @@
     function at(el, p) { el.style.position = 'absolute'; el.style.left = p.l + 'px'; el.style.top = p.t + 'px'; el.style.width = p.w + 'px'; }
     (list || []).forEach(function (bx) {
       var a = px(bx.r), d = document.createElement('div');
-      at(d, a); d.style.height = a.h + 'px'; d.style.background = bx.bg || '#000000'; d.style.opacity = '0.95'; d.style.borderRadius = '4px';
+      // the dialogue's background as you set it (its colour and how see-through); with no background of yours, the
+      // box's own colour, solid: the English under it never shows
+      at(d, a); d.style.height = a.h + 'px'; d.style.background = style.dlook === 'box' ? css(style.dbg) : (bx.bg || '#000000'); d.style.borderRadius = '4px';
       host.appendChild(d);
       (bx.els || []).forEach(function (e) {
         var p = px(e.r);
