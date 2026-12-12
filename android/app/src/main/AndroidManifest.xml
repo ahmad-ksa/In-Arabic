@@ -10,6 +10,10 @@
         android:required="false" />
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- the app updates itself from the release page (Updater) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- «صوت اللعبة»: Android's speech recognition asks for it; the microphone itself is never opened (the sound is the stream's) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -43,6 +47,10 @@
                 />
         </provider>
 
+        <receiver android:name="com.inarabic.Updater$Status" android:exported="false" />
+        <receiver android:name="com.inarabic.Updater$Done" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
+        </receiver>
         <activity android:name=".main.MainActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
             android:exported="true">
