@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-AGPL-3.0-only-OpenSSL
 
 #include "audio-output.h"
-#include "recorder.h"
 
 #include "circular-buf.hpp"
 
@@ -103,7 +102,6 @@ extern "C" void android_chiaki_audio_output_settings(uint32_t channels, uint32_t
 		tap_rate = rate;
 		tap_filled = 0;
 	}
-	android_chiaki_rec_audio_settings(channels, rate);
 
 	oboe::AudioStreamBuilder builder;
 	builder.setPerformanceMode(oboe::PerformanceMode::LowLatency)
@@ -159,7 +157,6 @@ extern "C" void android_chiaki_audio_output_frame(int16_t *buf, size_t samples_c
 {
 	auto ao = reinterpret_cast<AudioOutput *>(audio_output);
 	tap_push(buf, samples_count);
-	android_chiaki_rec_audio(buf, samples_count); // the recording takes the game's sound (also when muted here)
 	if(android_chiaki_audio_muted)
 		memset(buf, 0, samples_count * sizeof(int16_t));
 

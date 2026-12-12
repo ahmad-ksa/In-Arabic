@@ -72,9 +72,6 @@ class InArabicPrefs(context: Context)
 	/** Second reader (PaddleOCR) for lines the first one is unsure about. */
 	val secondReader get() = p.getBoolean("ia_paddle", true)
 
-	/** recording the stream: the game's sound in it too */
-	val recAudio get() = p.getBoolean("ia_rec_audio", true)
-
 	/** Show the Arabic line on the phone too (over the stream). */
 	val showOnPhone get() = p.getBoolean("ia_show_on_phone", true)
 

@@ -104,7 +104,7 @@ class InArabicSettingsActivity : AppCompatActivity()
 
 		// each kind of setting on its own colour, to know it at a glance: a category's key starts with its kind.
 		// See-through, so the text stays readable on a light or dark theme; the category's title a little stronger
-		private val SHADES = listOf("cat_tr" to 0xD8C3A0, "cat_dub" to 0x9E9E9E, "cat_screen" to 0x90B4D8, "cat_general" to 0xA8C8A0, "cat_rec" to 0xD8A0A0)
+		private val SHADES = listOf("cat_tr" to 0xD8C3A0, "cat_dub" to 0x9E9E9E, "cat_screen" to 0x90B4D8, "cat_general" to 0xA8C8A0)
 
 		private fun shade(p: Preference?): Int
 		{
