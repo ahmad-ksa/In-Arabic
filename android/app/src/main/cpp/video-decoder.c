@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-AGPL-3.0-only-OpenSSL
 
 #include "video-decoder.h"
+#include "recorder.h"
 
 #include <jni.h>
 
@@ -144,6 +145,8 @@ bool android_chiaki_video_decoder_video_sample(uint8_t *buf, size_t buf_size, in
 	bool r = true;
 	AndroidChiakiVideoDecoder *decoder = user;
 	chiaki_mutex_lock(&decoder->codec_mutex);
+	// In Arabic: the frame as it came, to the recording (when on)
+	android_chiaki_rec_video(buf, buf_size, chiaki_codec_is_h265(decoder->target_codec), decoder->target_width, decoder->target_height);
 
 	if(!decoder->codec)
 	{

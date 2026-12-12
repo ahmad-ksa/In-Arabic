@@ -86,7 +86,6 @@ class StreamActivity : AppCompatActivity()
 		}
 		binding.iaLens.rect?.let { captionEngine?.setLens(it) }
 		// tap the Arabic line on the phone to correct it: remembered, and replaced on the TV at once
-		binding.iaLogUpload.visibility = View.VISIBLE
 		binding.iaLogUpload.setOnClickListener {
 			notice("أرفع السجل…", 2000)
 			com.inarabic.DiagUpload.now(this) { msg -> runOnUiThread { notice(msg, 4000) } }
@@ -210,6 +209,7 @@ class StreamActivity : AppCompatActivity()
 		viewModel.setOnScreenControlsEnabled(false)
 		viewModel.setTouchpadOnlyEnabled(false)
 		binding.iaMenu.setOnClickListener { showIaMenu(iaPrefs) }
+		binding.iaRecord.setOnClickListener { if(com.inarabic.record.Recorder.on) stopRecording() else startRecording(); showButtons() }
 
 		viewModel.session.attachToSurfaceView(binding.surfaceView)
 		viewModel.session.state.observe(this, Observer { this.stateChanged(it) })
@@ -270,6 +270,13 @@ class StreamActivity : AppCompatActivity()
 		applyGameSound()
 		hideSystemUI()
 		viewModel.session.resume()
+		listenForCommands()
+	}
+
+	override fun onPause()
+	{
+		super.onPause()
+		voiceCommands?.stop()
 	}
 
 	// the stream stops only when the app can't be seen: a window over it (the phone's volume warning, the
@@ -281,6 +288,8 @@ class StreamActivity : AppCompatActivity()
 	override fun onStop()
 	{
 		super.onStop()
+		// the stream stops: so does the recording (saved as it is)
+		stopRecording()
 		viewModel.session.pause()
 		// the small window closed: some phones stop the screen before saying the window is gone, some after (that
 		// case: onPictureInPictureModeChanged). Either way it ends here, its task too
@@ -314,9 +323,8 @@ class StreamActivity : AppCompatActivity()
 		if(!inPip && lifecycle.currentState == androidx.lifecycle.Lifecycle.State.CREATED) { finishAndRemoveTask(); return }
 		// the small window shows only the game: our buttons and the phone's own translations are hidden
 		val v = if(inPip) View.GONE else View.VISIBLE
-		binding.iaMenu.visibility = v
+		if(inPip) setButtons(false, now = true)
 		binding.iaLens.visibility = v
-		if(captionEngine != null) binding.iaLogUpload.visibility = v
 		binding.iaOverlay.visibility = if(inPip || !com.inarabic.InArabicPrefs(this).showOnPhone) View.GONE else View.VISIBLE
 		if(inPip) { binding.iaCaption.visibility = View.GONE; binding.iaNotice.visibility = View.GONE; binding.overlay.isVisible = false }
 		else { hideSystemUI(); viewModel.session.resume() }
@@ -324,9 +332,91 @@ class StreamActivity : AppCompatActivity()
 
 	override fun onDestroy()
 	{
+		stopRecording()
+		voiceCommands?.stop()
 		stopCaptions()
 		super.onDestroy()
 		controlsJob?.cancel()
+	}
+
+	// ---- In Arabic: a clean screen; a tap shows our buttons (menu, record, «ارفع السجل»), gone 2 s later ----
+	private val hideButtons = Runnable { setButtons(false) }
+	private fun buttons() = listOfNotNull(binding.iaMenu, binding.iaRecord, binding.iaLogUpload.takeIf { captionEngine != null })
+
+	private fun setButtons(show: Boolean, now: Boolean = false)
+	{
+		if(!show) uiVisibilityHandler.removeCallbacks(hideButtons)
+		for(v in listOf(binding.iaMenu, binding.iaRecord, binding.iaLogUpload))
+		{
+			v.animate().cancel()
+			if(show && v in buttons()) { if(v.visibility != View.VISIBLE) { v.alpha = 0f; v.visibility = View.VISIBLE }; v.animate().alpha(if(v === binding.iaMenu) 0.85f else 1f).setDuration(150).start() }
+			else if(now || v.visibility != View.VISIBLE) { v.visibility = View.GONE }
+			else v.animate().alpha(0f).setDuration(200).withEndAction { v.visibility = View.GONE }.start()
+		}
+	}
+
+	private fun showButtons()
+	{
+		if(inPipWindow) return
+		setButtons(true)
+		uiVisibilityHandler.removeCallbacks(hideButtons)
+		uiVisibilityHandler.postDelayed(hideButtons, 2000)
+	}
+
+	// ---- In Arabic: recording the stream (the game only, as it comes: com.inarabic.record.Recorder) ----
+	private var voiceCommands: com.inarabic.record.VoiceCommands? = null
+	private var askedMic = false
+
+	private fun startRecording()
+	{
+		if(com.inarabic.record.Recorder.on) return
+		if(viewModel.session.state.value != StreamStateConnected) { notice("البث مو شغال", 2000); return }
+		if(!com.inarabic.record.Recorder.start(this, viewModel.session.session)) { notice("ما قدرت أبدأ التسجيل", 3000); return }
+		notice("بدأ التسجيل", 1500)
+		binding.iaRecord.setBackgroundResource(R.drawable.ia_rec_stop)
+		recTick.run()
+	}
+
+	private fun stopRecording()
+	{
+		uiVisibilityHandler.removeCallbacks(recTick)
+		binding.iaRecTime.visibility = View.GONE
+		binding.iaRecord.setBackgroundResource(R.drawable.ia_rec_button)
+		val msg = com.inarabic.record.Recorder.stop(this) ?: return
+		notice(msg, 5000)
+	}
+
+	/** the time while recording; the first key frame asked for again until it comes */
+	private val recTick = object : Runnable
+	{
+		override fun run()
+		{
+			if(!com.inarabic.record.Recorder.on) return
+			val sec = (System.currentTimeMillis() - com.inarabic.record.Recorder.startedAt) / 1000
+			binding.iaRecTime.text = "● " + "%d:%02d".format(sec / 60, sec % 60)
+			binding.iaRecTime.visibility = if(inPipWindow) View.GONE else View.VISIBLE
+			if(sec % 2 == 1L) com.inarabic.record.Recorder.nudge(viewModel.session.session)
+			uiVisibilityHandler.postDelayed(this, 1000)
+		}
+	}
+
+	/** «ابدأ التسجيل» / «وقف التسجيل» said aloud (الإعدادات ← تسجيل البث) */
+	private fun listenForCommands()
+	{
+		if(!com.inarabic.InArabicPrefs(this).recVoice) { voiceCommands?.stop(); return }
+		if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+		{
+			if(!askedMic) { askedMic = true; requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 31) }
+			return
+		}
+		val v = voiceCommands ?: com.inarabic.record.VoiceCommands(this, onStart = { startRecording() }, onStop = { stopRecording() }).also { voiceCommands = it }
+		v.start()
+	}
+
+	override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray)
+	{
+		super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+		if(requestCode == 31) listenForCommands()
 	}
 
 	// ---- In Arabic: notices, network watch, reconnecting by itself ----
@@ -715,7 +805,7 @@ class StreamActivity : AppCompatActivity()
 	{
 		if(binding.iaZone.visibility == View.VISIBLE) return true
 		// (the overlay itself fills the screen: only its bar of switches counts)
-		for(v in listOf<View>(binding.iaMenu, binding.iaCaption, binding.iaLogUpload, binding.iaZoneBar, binding.iaNotice, binding.iaAudioSwitch.parent as View))
+		for(v in listOf<View>(binding.iaMenu, binding.iaRecord, binding.iaCaption, binding.iaLogUpload, binding.iaZoneBar, binding.iaNotice, binding.iaAudioSwitch.parent as View))
 		{
 			if(v.visibility != View.VISIBLE || !v.isShown) continue
 			val at = IntArray(2); v.getLocationOnScreen(at)
@@ -742,6 +832,8 @@ class StreamActivity : AppCompatActivity()
 	private val tapStart = FloatArray(4)
 	override fun dispatchTouchEvent(e: MotionEvent): Boolean
 	{
+		// a quick tap anywhere off our buttons: they show for a moment
+		if(e.actionMasked == MotionEvent.ACTION_UP && !held && !tapTwo && tapSingle && !tapMoved && e.eventTime - tapDownAt < 250) showButtons()
 		when(e.actionMasked)
 		{
 			MotionEvent.ACTION_DOWN ->

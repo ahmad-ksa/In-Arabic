@@ -104,7 +104,7 @@ class InArabicSettingsActivity : AppCompatActivity()
 
 		// each kind of setting on its own colour, to know it at a glance: a category's key starts with its kind.
 		// See-through, so the text stays readable on a light or dark theme; the category's title a little stronger
-		private val SHADES = listOf("cat_tr" to 0xD8C3A0, "cat_dub" to 0x9E9E9E, "cat_screen" to 0x90B4D8, "cat_general" to 0xA8C8A0)
+		private val SHADES = listOf("cat_tr" to 0xD8C3A0, "cat_dub" to 0x9E9E9E, "cat_screen" to 0x90B4D8, "cat_general" to 0xA8C8A0, "cat_rec" to 0xD8A0A0)
 
 		private fun shade(p: Preference?): Int
 		{
@@ -220,8 +220,9 @@ class InArabicSettingsActivity : AppCompatActivity()
 			if(key in styleKeys) LinkServer.sendStyle(prefs)
 			if(key == "ia_dialog_look" || key == "ia_menu_look") showLookSettings()
 			if(key == "ia_voice" || key == "ia_voice_who" || key == "ia_voice_auto_rate") showVoiceSettings()
-			// «صوت اللعبة»: Android's speech recognition needs the microphone permission (the mic itself stays off)
-			if(key == "ia_dialog_source" && prefs.dialogFromSound &&
+			// Android's speech recognition needs the microphone permission: «صوت اللعبة» (the mic itself stays off) and
+			// the recording said aloud (the mic listens while streaming)
+			if(((key == "ia_dialog_source" && prefs.dialogFromSound) || (key == "ia_rec_voice" && prefs.recVoice)) &&
 				requireContext().checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED)
 				requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 7)
 		}

@@ -20,6 +20,7 @@
 #include "audio-decoder.h"
 #include "audio-output.h"
 #include "log.h"
+#include "recorder.h"
 #include "chiaki-jni.h"
 
 static char *strdup_jni(const char *str)
@@ -429,6 +430,32 @@ JNIEXPORT jlongArray JNICALL JNI_FCN(audioFrom)(JNIEnv *env, jobject obj, jlong 
 	jlong v[4] = { (jlong)start, (jlong)got, (jlong)rate, (jlong)total };
 	E->SetLongArrayRegion(env, r, 0, 4, v);
 	return r;
+}
+
+/** In Arabic: record the stream into [fd] (the picture from its next key frame) */
+JNIEXPORT jboolean JNICALL JNI_FCN(recStart)(JNIEnv *env, jobject obj, jint fd, jboolean audio)
+{
+	return android_chiaki_rec_start(fd, audio) ? JNI_TRUE : JNI_FALSE;
+}
+
+/** how long the recording is (ms; 0: nothing written) */
+JNIEXPORT jlong JNICALL JNI_FCN(recStop)(JNIEnv *env, jobject obj)
+{
+	return (jlong)android_chiaki_rec_stop();
+}
+
+/** 0 off, 1 waiting for a key frame, 2 recording */
+JNIEXPORT jint JNICALL JNI_FCN(recState)(JNIEnv *env, jobject obj)
+{
+	return android_chiaki_rec_state();
+}
+
+/** ask the console for a key frame now (a recording begins with one) */
+JNIEXPORT void JNICALL JNI_FCN(sessionRequestIdr)(JNIEnv *env, jobject obj, jlong ptr)
+{
+	AndroidChiakiSession *session = (AndroidChiakiSession *)ptr;
+	if(session)
+		chiaki_session_request_idr(&session->session);
 }
 
 /** [measured bitrate in Mbit/s, packet loss 0..1] */

@@ -96,6 +96,10 @@ private class ChiakiNative
 		@JvmStatic external fun setAudioMuted(muted: Boolean)
 		@JvmStatic external fun audioFrom(from: Long, out: ShortArray): LongArray
 		@JvmStatic external fun sessionGetStats(ptr: Long): DoubleArray
+		@JvmStatic external fun sessionRequestIdr(ptr: Long)
+		@JvmStatic external fun recStart(fd: Int, audio: Boolean): Boolean
+		@JvmStatic external fun recStop(): Long
+		@JvmStatic external fun recState(): Int
 		@JvmStatic external fun discoveryServiceCreate(result: CreateResult, options: DiscoveryServiceOptions, javaService: DiscoveryService)
 		@JvmStatic external fun discoveryServiceFree(ptr: Long)
 		@JvmStatic external fun discoveryServiceWakeup(ptr: Long, host: String, userCredential: Long, ps5: Boolean)
@@ -346,6 +350,8 @@ class Session(connectInfo: ConnectInfo, logFile: String?, logVerbose: Boolean)
 	fun start() = ErrorCode(ChiakiNative.sessionStart(nativePtr))
 	/** In Arabic: [Mbit/s, packet loss 0..1] while streaming */
 	fun stats(): DoubleArray = if(nativePtr == 0L) DoubleArray(2) else ChiakiNative.sessionGetStats(nativePtr)
+	/** In Arabic: a key frame from the console now (a recording begins with one) */
+	fun requestKeyFrame() { if(nativePtr != 0L) ChiakiNative.sessionRequestIdr(nativePtr) }
 	companion object
 	{
 		fun setAudioMuted(muted: Boolean) = ChiakiNative.setAudioMuted(muted)
@@ -354,6 +360,12 @@ class Session(connectInfo: ConnectInfo, logFile: String?, logVerbose: Boolean)
 		 * [out]; returns [first sample copied, how many, sample rate, samples so far]
 		 */
 		fun audioFrom(from: Long, out: ShortArray): LongArray = ChiakiNative.audioFrom(from, out)
+		/** In Arabic: recording the stream into [fd] (com.inarabic.record.Recorder) */
+		fun recordStart(fd: Int, audio: Boolean) = ChiakiNative.recStart(fd, audio)
+		/** how long it is (ms; 0: nothing written) */
+		fun recordStop() = ChiakiNative.recStop()
+		/** 0 off, 1 waiting for a key frame, 2 recording */
+		fun recordState() = ChiakiNative.recState()
 	}
 	fun stop() = ErrorCode(ChiakiNative.sessionStop(nativePtr))
 
