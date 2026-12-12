@@ -110,8 +110,6 @@
     <PreferenceCategory app:key="cat_rec" app:title="٩. تسجيل البث" app:iconSpaceReserved="false">
         <SwitchPreference app:key="ia_rec_audio" app:defaultValue="true" app:iconSpaceReserved="false"
             app:title="صوت اللعبة في التسجيل" app:summary="الفيديو بصورة البث نفسها (بدون الترجمة)، ويتحفظ في الاستوديو: Movies/InArabic" />
-        <SwitchPreference app:key="ia_rec_voice" app:defaultValue="true" app:iconSpaceReserved="false"
-            app:title="التسجيل بالصوت" app:summary="وقت البث قل «ابدأ التسجيل» أو «وقف التسجيل» (يحتاج الميكروفون)" />
     </PreferenceCategory>
 
     <PreferenceCategory app:key="cat_more" app:title="متقدم" app:iconSpaceReserved="false" app:initialExpandedChildrenCount="0">

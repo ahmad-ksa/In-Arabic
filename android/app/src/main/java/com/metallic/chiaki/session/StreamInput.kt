@@ -40,7 +40,20 @@ class StreamInput(val context: Context, val preferences: Preferences)
 		if(motionControllerState.r2State > 0U)
 			controllerState.r2State = motionControllerState.r2State
 
-		return controllerState or touchControllerState
+		return controllerState or touchControllerState or pressedControllerState
+	}
+
+	/** In Arabic: a console button pressed for you ([times] quick presses: the Create button twice saves recent
+	 * gameplay) */
+	private val pressedControllerState = ControllerState()
+	private val presser = android.os.Handler(android.os.Looper.getMainLooper())
+	fun press(button: UInt, times: Int = 1)
+	{
+		for(k in 0 until times)
+		{
+			presser.postDelayed({ pressedControllerState.buttons = pressedControllerState.buttons or button; controllerStateUpdated() }, k * 250L)
+			presser.postDelayed({ pressedControllerState.buttons = pressedControllerState.buttons and button.inv(); controllerStateUpdated() }, k * 250L + 120)
+		}
 	}
 
 	private val sensorControllerState = ControllerState() // from Motion Sensors

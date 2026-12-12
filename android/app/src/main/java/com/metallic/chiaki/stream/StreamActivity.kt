@@ -210,6 +210,8 @@ class StreamActivity : AppCompatActivity()
 		viewModel.setTouchpadOnlyEnabled(false)
 		binding.iaMenu.setOnClickListener { showIaMenu(iaPrefs) }
 		binding.iaRecord.setOnClickListener { if(com.inarabic.record.Recorder.on) stopRecording() else startRecording(); showButtons() }
+		binding.iaPsCreate.setOnClickListener { pressCreate(twice = false) }
+		binding.iaPsClip.setOnClickListener { pressCreate(twice = true); showButtons() }
 
 		viewModel.session.attachToSurfaceView(binding.surfaceView)
 		viewModel.session.state.observe(this, Observer { this.stateChanged(it) })
@@ -270,13 +272,6 @@ class StreamActivity : AppCompatActivity()
 		applyGameSound()
 		hideSystemUI()
 		viewModel.session.resume()
-		listenForCommands()
-	}
-
-	override fun onPause()
-	{
-		super.onPause()
-		voiceCommands?.stop()
 	}
 
 	// the stream stops only when the app can't be seen: a window over it (the phone's volume warning, the
@@ -333,7 +328,6 @@ class StreamActivity : AppCompatActivity()
 	override fun onDestroy()
 	{
 		stopRecording()
-		voiceCommands?.stop()
 		stopCaptions()
 		super.onDestroy()
 		controlsJob?.cancel()
@@ -341,12 +335,12 @@ class StreamActivity : AppCompatActivity()
 
 	// ---- In Arabic: a clean screen; a tap shows our buttons (menu, record, «ارفع السجل»), gone 2 s later ----
 	private val hideButtons = Runnable { setButtons(false) }
-	private fun buttons() = listOfNotNull(binding.iaMenu, binding.iaRecord, binding.iaLogUpload.takeIf { captionEngine != null })
+	private fun buttons() = listOfNotNull(binding.iaMenu, binding.iaRecord, binding.iaPsCreate, binding.iaPsClip, binding.iaLogUpload.takeIf { captionEngine != null })
 
 	private fun setButtons(show: Boolean, now: Boolean = false)
 	{
 		if(!show) uiVisibilityHandler.removeCallbacks(hideButtons)
-		for(v in listOf(binding.iaMenu, binding.iaRecord, binding.iaLogUpload))
+		for(v in listOf(binding.iaMenu, binding.iaRecord, binding.iaPsCreate, binding.iaPsClip, binding.iaLogUpload))
 		{
 			v.animate().cancel()
 			if(show && v in buttons()) { if(v.visibility != View.VISIBLE) { v.alpha = 0f; v.visibility = View.VISIBLE }; v.animate().alpha(if(v === binding.iaMenu) 0.85f else 1f).setDuration(150).start() }
@@ -364,9 +358,6 @@ class StreamActivity : AppCompatActivity()
 	}
 
 	// ---- In Arabic: recording the stream (the game only, as it comes: com.inarabic.record.Recorder) ----
-	private var voiceCommands: com.inarabic.record.VoiceCommands? = null
-	private var askedMic = false
-
 	private fun startRecording()
 	{
 		if(com.inarabic.record.Recorder.on) return
@@ -400,23 +391,13 @@ class StreamActivity : AppCompatActivity()
 		}
 	}
 
-	/** «ابدأ التسجيل» / «وقف التسجيل» said aloud (الإعدادات ← تسجيل البث) */
-	private fun listenForCommands()
+	/** the console's own Create button, pressed for you: once (its create menu: «Start New Recording»…) or twice
+	 * (it saves your recent gameplay on its storage; how long: its settings, Captures ← Shortcuts for Create Button) */
+	private fun pressCreate(twice: Boolean)
 	{
-		if(!com.inarabic.InArabicPrefs(this).recVoice) { voiceCommands?.stop(); return }
-		if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED)
-		{
-			if(!askedMic) { askedMic = true; requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 31) }
-			return
-		}
-		val v = voiceCommands ?: com.inarabic.record.VoiceCommands(this, onStart = { startRecording() }, onStop = { stopRecording() }).also { voiceCommands = it }
-		v.start()
-	}
-
-	override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray)
-	{
-		super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-		if(requestCode == 31) listenForCommands()
+		if(viewModel.session.state.value != StreamStateConnected) { notice("البث مو شغال", 2000); return }
+		viewModel.input.press(com.metallic.chiaki.lib.ControllerState.BUTTON_SHARE, if(twice) 2 else 1)
+		notice(if(twice) "البلايستيشن يحفظ آخر لعبك على هارديسكه" else "قائمة Create في البلايستيشن: اختر Start New Recording", 2500)
 	}
 
 	// ---- In Arabic: notices, network watch, reconnecting by itself ----
@@ -805,7 +786,7 @@ class StreamActivity : AppCompatActivity()
 	{
 		if(binding.iaZone.visibility == View.VISIBLE) return true
 		// (the overlay itself fills the screen: only its bar of switches counts)
-		for(v in listOf<View>(binding.iaMenu, binding.iaRecord, binding.iaCaption, binding.iaLogUpload, binding.iaZoneBar, binding.iaNotice, binding.iaAudioSwitch.parent as View))
+		for(v in listOf<View>(binding.iaMenu, binding.iaRecord, binding.iaPsCreate, binding.iaPsClip, binding.iaCaption, binding.iaLogUpload, binding.iaZoneBar, binding.iaNotice, binding.iaAudioSwitch.parent as View))
 		{
 			if(v.visibility != View.VISIBLE || !v.isShown) continue
 			val at = IntArray(2); v.getLocationOnScreen(at)

@@ -332,6 +332,42 @@
         android:contentDescription="تسجيل"
         android:visibility="gone"/>
 
+    <!-- the console's Create button: once (its menu: Start New Recording, on its own storage), twice (it saves your
+         recent gameplay) -->
+    <TextView
+        android:id="@+id/iaPsCreate"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="top|start"
+        android:layout_marginTop="136dp"
+        android:layout_marginStart="80dp"
+        android:background="@drawable/ia_ps_create"
+        android:gravity="center"
+        android:text="Create"
+        android:textColor="#FFFFFFFF"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone"/>
+
+    <TextView
+        android:id="@+id/iaPsClip"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="top|start"
+        android:layout_marginTop="136dp"
+        android:layout_marginStart="146dp"
+        android:background="@drawable/ia_ps_clip"
+        android:gravity="center"
+        android:text="احفظ\nاللي فات"
+        android:textColor="#FFFFFFFF"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone"/>
+
     <!-- while recording: a small red dot and the time -->
     <TextView
         android:id="@+id/iaRecTime"

@@ -74,8 +74,6 @@ class InArabicPrefs(context: Context)
 
 	/** recording the stream: the game's sound in it too */
 	val recAudio get() = p.getBoolean("ia_rec_audio", true)
-	/** recording the stream: «ابدأ التسجيل» / «وقف التسجيل» said aloud start and stop it */
-	val recVoice get() = p.getBoolean("ia_rec_voice", true)
 
 	/** Show the Arabic line on the phone too (over the stream). */
 	val showOnPhone get() = p.getBoolean("ia_show_on_phone", true)
