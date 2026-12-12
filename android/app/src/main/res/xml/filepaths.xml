@@ -6,4 +6,7 @@
     <cache-path
         name="export_settings"
         path="export_settings/"/> <!-- must be in sync with SerializedSettings.kt -->
+    <cache-path
+        name="update"
+        path="update/"/> <!-- the app's update, for the phone's installer (com.inarabic.Updater) -->
 </paths>

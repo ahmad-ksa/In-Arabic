@@ -11,7 +11,6 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -37,7 +36,6 @@ object Updater
 	private const val PAGE = "https://api.github.com/repos/ahmad-ksa/In-Arabic/releases/tags/latest"
 	private const val APK = "InArabic-phone.apk"
 	private const val RELEASES = "https://github.com/ahmad-ksa/In-Arabic/releases/latest"
-	private const val STATUS = "com.inarabic.UPDATE_STATUS"
 	private const val CHANNEL = "update"
 	private const val DONE_ID = 7
 
@@ -116,81 +114,56 @@ object Updater
 		this.box = box
 		val main = Handler(Looper.getMainLooper())
 		Safe.thread("update download") {
-			val installer = a.packageManager.packageInstaller
-			var id = -1
 			try
 			{
-				// an earlier try left unfinished
-				for(old in installer.mySessions) try { installer.abandonSession(old.sessionId) } catch(_: Exception) { }
-				val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
-				params.setAppPackageName(a.packageName)
-				// once this app installed itself, the next updates need no more taps (Android 12+)
-				if(Build.VERSION.SDK_INT >= 31) params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
-				id = installer.createSession(params)
-				installer.openSession(id).use { s ->
-					val c = URL(r.url).openConnection() as HttpURLConnection
-					c.connectTimeout = 10000; c.readTimeout = 20000
-					val total = c.contentLengthLong.takeIf { it > 0 } ?: r.size
-					c.inputStream.use { input ->
-						s.openWrite(APK, 0, total).use { out ->
-							val buf = ByteArray(64 * 1024)
-							var got = 0L; var shown = -1
-							while(true)
-							{
-								val n = input.read(buf); if(n < 0) break
-								out.write(buf, 0, n); got += n
-								val pct = if(total > 0) (got * 100 / total).toInt() else 0
-								if(pct != shown) { shown = pct; main.post { bar.progress = pct } }
-							}
-							s.fsync(out)
+				val dir = java.io.File(a.cacheDir, "update").apply { mkdirs() }
+				val file = java.io.File(dir, APK)
+				val c = URL(r.url).openConnection() as HttpURLConnection
+				c.connectTimeout = 10000; c.readTimeout = 20000
+				val total = c.contentLengthLong.takeIf { it > 0 } ?: r.size
+				c.inputStream.use { input ->
+					file.outputStream().use { out ->
+						val buf = ByteArray(64 * 1024)
+						var got = 0L; var shown = -1
+						while(true)
+						{
+							val n = input.read(buf); if(n < 0) break
+							out.write(buf, 0, n); got += n
+							val pct = if(total > 0) (got * 100 / total).toInt() else 0
+							if(pct != shown) { shown = pct; main.post { bar.progress = pct } }
 						}
 					}
-					// the installer's answer comes back to this screen (on screen, it may open the installer's «تثبيت»; a
-					// receiver in the back may not: the phone closed the installer, «INSTALL_FAILED_ABORTED: Permission denied»)
-					val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if(Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
-					val again = Intent(a, a.javaClass).setAction(STATUS).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
-					val opts = if(Build.VERSION.SDK_INT >= 34) android.app.ActivityOptions.makeBasic()
-						.setPendingIntentCreatorBackgroundActivityStartMode(android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED).toBundle() else null
-					val back = PendingIntent.getActivity(a, id, again, flags, opts)
-					main.post { box.setTitle("يثبّت…") }
-					s.commit(back.intentSender)
+				}
+				if(total > 0 && file.length() != total) throw java.io.IOException("downloaded ${file.length()} of $total")
+				// the phone's own installer opens it («تحديث»). Not PackageInstaller sessions: Xiaomi's system refuses
+				// those from apps («INSTALL_FAILED_ABORTED: Permission denied», MIUILOG assertCallerAndPackage)
+				val uri = androidx.core.content.FileProvider.getUriForFile(a, a.packageName + ".fileprovider", file)
+				main.post {
+					closeBox()
+					try
+					{
+						a.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
+							.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+					}
+					catch(e: Exception) { failed(a, e.toString()) }
 				}
 			}
 			catch(e: Exception)
 			{
-				if(id >= 0) try { installer.abandonSession(id) } catch(_: Exception) { }
 				Diag.add("update: $e")
-				main.post { closeBox(); Toast.makeText(a, "ما قدرت أحمّل التحديث، جرّب بعدين", Toast.LENGTH_LONG).show() }
+				main.post { closeBox(); failed(a, "ما قدرت أحمّل التحديث:\n$e") }
 			}
 		}
 	}
 
 	private fun closeBox() { try { box?.dismiss() } catch(_: Exception) { }; box = null }
 
-	/** what the installer says, back on the screen that asked ([a]'s new intent): it needs your «تثبيت» (the first
-	 * time), or it failed; true when [i] was that */
-	fun onStatus(a: Activity, i: Intent?): Boolean
+	private fun failed(a: Activity, why: String)
 	{
-		if(i?.action != STATUS) return false
-		closeBox()
-		when(i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE))
-		{
-			PackageInstaller.STATUS_PENDING_USER_ACTION ->
-			{
-				@Suppress("DEPRECATION") val ask = i.getParcelableExtra<Intent>(Intent.EXTRA_INTENT) ?: return true
-				a.startActivity(ask)
-			}
-			PackageInstaller.STATUS_SUCCESS -> { }
-			else ->
-			{
-				val why = i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE).orEmpty()
-				Diag.add("update failed: $why")
-				AlertDialog.Builder(a).setTitle("ما تم التحديث").setMessage(why)
-					.setPositiveButton("نزّله من الصفحة") { _, _ -> a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES))) }
-					.setNegativeButton("بعدين", null).show()
-			}
-		}
-		return true
+		Diag.add("update failed: $why")
+		AlertDialog.Builder(a).setTitle("ما تم التحديث").setMessage(why)
+			.setPositiveButton("نزّله من الصفحة") { _, _ -> a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES))) }
+			.setNegativeButton("بعدين", null).show()
 	}
 
 	/** the new version is in: open it again (and, where Android stops an app opening itself from the back, a
