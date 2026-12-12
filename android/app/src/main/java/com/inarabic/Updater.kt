@@ -36,6 +36,7 @@ object Updater
 {
 	private const val PAGE = "https://api.github.com/repos/ahmad-ksa/In-Arabic/releases/tags/latest"
 	private const val APK = "InArabic-phone.apk"
+	private const val RELEASES = "https://github.com/ahmad-ksa/In-Arabic/releases/latest"
 	private const val STATUS = "com.inarabic.UPDATE_STATUS"
 	private const val CHANNEL = "update"
 	private const val DONE_ID = 7
@@ -46,6 +47,8 @@ object Updater
 	private var asked = false
 	/** waiting for «allow from this source» in the phone's settings */
 	private var waiting: Release? = null
+	/** «يحمّل… / يثبّت…» on screen until the installer answers */
+	private var box: AlertDialog? = null
 
 	fun check(a: Activity)
 	{
@@ -110,12 +113,15 @@ object Updater
 	{
 		val bar = ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100; setPadding(60, 30, 60, 30) }
 		val box = AlertDialog.Builder(a).setTitle("يحمّل التحديث…").setView(bar).setCancelable(false).show()
+		this.box = box
 		val main = Handler(Looper.getMainLooper())
 		Safe.thread("update download") {
 			val installer = a.packageManager.packageInstaller
 			var id = -1
 			try
 			{
+				// an earlier try left unfinished
+				for(old in installer.mySessions) try { installer.abandonSession(old.sessionId) } catch(_: Exception) { }
 				val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
 				params.setAppPackageName(a.packageName)
 				// once this app installed itself, the next updates need no more taps (Android 12+)
@@ -139,8 +145,13 @@ object Updater
 							s.fsync(out)
 						}
 					}
+					// the installer's answer comes back to this screen (on screen, it may open the installer's «تثبيت»; a
+					// receiver in the back may not: the phone closed the installer, «INSTALL_FAILED_ABORTED: Permission denied»)
 					val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if(Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
-					val back = PendingIntent.getBroadcast(a, id, Intent(a, Status::class.java).setAction(STATUS), flags)
+					val again = Intent(a, a.javaClass).setAction(STATUS).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+					val opts = if(Build.VERSION.SDK_INT >= 34) android.app.ActivityOptions.makeBasic()
+						.setPendingIntentCreatorBackgroundActivityStartMode(android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED).toBundle() else null
+					val back = PendingIntent.getActivity(a, id, again, flags, opts)
 					main.post { box.setTitle("يثبّت…") }
 					s.commit(back.intentSender)
 				}
@@ -149,32 +160,37 @@ object Updater
 			{
 				if(id >= 0) try { installer.abandonSession(id) } catch(_: Exception) { }
 				Diag.add("update: $e")
-				main.post { box.dismiss(); Toast.makeText(a, "ما قدرت أحمّل التحديث، جرّب بعدين", Toast.LENGTH_LONG).show() }
+				main.post { closeBox(); Toast.makeText(a, "ما قدرت أحمّل التحديث، جرّب بعدين", Toast.LENGTH_LONG).show() }
 			}
 		}
 	}
 
-	/** what the installer says: it needs a tap (the first time), or it failed */
-	class Status : BroadcastReceiver()
+	private fun closeBox() { try { box?.dismiss() } catch(_: Exception) { }; box = null }
+
+	/** what the installer says, back on the screen that asked ([a]'s new intent): it needs your «تثبيت» (the first
+	 * time), or it failed; true when [i] was that */
+	fun onStatus(a: Activity, i: Intent?): Boolean
 	{
-		override fun onReceive(c: Context, i: Intent)
+		if(i?.action != STATUS) return false
+		closeBox()
+		when(i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE))
 		{
-			when(i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE))
+			PackageInstaller.STATUS_PENDING_USER_ACTION ->
 			{
-				PackageInstaller.STATUS_PENDING_USER_ACTION ->
-				{
-					@Suppress("DEPRECATION") val ask = i.getParcelableExtra<Intent>(Intent.EXTRA_INTENT) ?: return
-					c.startActivity(ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-				}
-				PackageInstaller.STATUS_SUCCESS -> { }
-				else ->
-				{
-					val why = i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE).orEmpty()
-					Diag.add("update failed: $why")
-					Toast.makeText(c, "ما تم التحديث: $why", Toast.LENGTH_LONG).show()
-				}
+				@Suppress("DEPRECATION") val ask = i.getParcelableExtra<Intent>(Intent.EXTRA_INTENT) ?: return true
+				a.startActivity(ask)
+			}
+			PackageInstaller.STATUS_SUCCESS -> { }
+			else ->
+			{
+				val why = i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE).orEmpty()
+				Diag.add("update failed: $why")
+				AlertDialog.Builder(a).setTitle("ما تم التحديث").setMessage(why)
+					.setPositiveButton("نزّله من الصفحة") { _, _ -> a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES))) }
+					.setNegativeButton("بعدين", null).show()
 			}
 		}
+		return true
 	}
 
 	/** the new version is in: open it again (and, where Android stops an app opening itself from the back, a

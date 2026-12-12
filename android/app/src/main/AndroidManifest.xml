@@ -47,7 +47,6 @@
                 />
         </provider>
 
-        <receiver android:name="com.inarabic.Updater$Status" android:exported="false" />
         <receiver android:name="com.inarabic.Updater$Done" android:exported="false">
             <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
         </receiver>

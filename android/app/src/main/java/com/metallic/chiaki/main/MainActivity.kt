@@ -40,6 +40,7 @@ class MainActivity : AppCompatActivity()
 		// every time the app opens: the old system or the new one
 		else if(savedInstanceState == null) com.inarabic.SystemChoice.ask(this)
 		com.inarabic.Updater.check(this) // a newer version on the release page: offered
+		com.inarabic.Updater.onStatus(this, intent) // opened by the installer's answer (this screen was not on top)
 		com.inarabic.link.LinkServer.start(this) // TVs can connect as soon as the app is open
 		// «بالعربي» already open on an LG TV but not linked (the phone's address changed): give it the address
 		com.inarabic.lg.LgKeepAwake.linkScreens(this, foregroundOnly = true)
@@ -128,6 +129,12 @@ class MainActivity : AppCompatActivity()
 				onBackPressedDispatcher.onBackPressed()
 			}
 		}
+	}
+
+	override fun onNewIntent(intent: Intent)
+	{
+		super.onNewIntent(intent)
+		com.inarabic.Updater.onStatus(this, intent) // the installer's answer to an update
 	}
 
 	override fun onResume()
