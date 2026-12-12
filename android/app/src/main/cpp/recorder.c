@@ -54,7 +54,17 @@ static bool is_param(int t, bool hevc) { return hevc ? (t >= 32 && t <= 34) : (t
 static bool is_vcl(int t, bool hevc) { return hevc ? t <= 31 : (t >= 1 && t <= 5); }
 static bool is_key(int t, bool hevc) { return hevc ? (t >= 16 && t <= 21) : t == 5; }
 
-/** whether the frame is a key frame; its headers (in front of the picture) are kept */
+/** keep the headers found in a frame */
+static void keep(const uint8_t *b, size_t from, size_t to, bool hevc)
+{
+	if(from == (size_t)-1 || to <= from || to - from > HDR_MAX) return;
+	memcpy(hdr, b + from, to - from);
+	hdr_len = to - from;
+	hdr_hevc = hevc;
+}
+
+/** whether the frame is a key frame. Its headers are kept: the console sends them on their own, once, at the start
+ * of the stream (and when the picture changes), as a sample with no picture in it (lib videoreceiver.c) */
 static bool look(const uint8_t *b, size_t n, bool hevc)
 {
 	size_t scan = n < SCAN_MAX ? n : SCAN_MAX;
@@ -73,16 +83,13 @@ static bool look(const uint8_t *b, size_t n, bool hevc)
 		}
 		else if(is_vcl(t, hevc))
 		{
-			if(params_from != (size_t)-1 && params_to > params_from && params_to - params_from <= HDR_MAX)
-			{
-				memcpy(hdr, b + params_from, params_to - params_from);
-				hdr_len = params_to - params_from;
-				hdr_hevc = hevc;
-			}
+			keep(b, params_from, params_to, hevc);
 			return is_key(t, hevc);
 		}
 		i = next; code = c2;
 	}
+	// headers only (to the end of the sample: it is short)
+	if(n <= SCAN_MAX) keep(b, params_from, params_to, hevc);
 	return false;
 }
 
